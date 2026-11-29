@@ -165,7 +165,6 @@ export default function ReservationWidget({}: Readonly<ReservationWidgetProps>) 
   return (
     <>
       <div className="reservation-widget">
-        <h1 className="font-heading mb-3 text-xl font-bold">{t("furpanel.booking.your_booking")}</h1>
         <Card
           className="reservation-card"
           style={{ "--reservation-card-background-url": `url('${EVENT_BANNER}')` } as CSSProperties}

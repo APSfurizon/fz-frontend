@@ -6,7 +6,6 @@ import { FursuitListResponse } from "./types";
 
 export interface BadgeStatusApiResponse extends ApiResponse {
   badgeEditingDeadline: string;
-  fursonaName: string;
   mainBadge?: UserData;
   allowedModifications: boolean;
   fursuits: FursuitListResponse;
