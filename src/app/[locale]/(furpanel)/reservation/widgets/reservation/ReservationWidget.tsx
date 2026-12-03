@@ -37,7 +37,7 @@ import {
 } from "@/lib/api/reservation";
 import { EVENT_BANNER, EVENT_LOGO, EVENT_MAIN_LOCATION_NAME, EVENT_NAME, GROUP_CHAT_URL } from "@/lib/constants";
 import { translateNullable } from "@/lib/translations";
-import "@/styles/furpanel/reservation/widgets/reservationWidget.scss";
+import "@/styles/furpanel/reservation/widgets/reservation/reservationWidget.scss";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
   AlertCircleIcon,

@@ -1,0 +1,9 @@
+.tiltable-badge {
+  perspective: 800px;
+  touch-action: none;
+
+  &__inner {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+}
