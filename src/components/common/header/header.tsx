@@ -1,4 +1,5 @@
 "use client";
+import { Logo } from "@/components/branding";
 import { useUser } from "@/components/context/userProvider";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { UserDisplayResponse } from "@/lib/api/user";
@@ -6,7 +7,6 @@ import { isMobile, UA } from "@/lib/userAgent";
 import { cn } from "@/lib/utils";
 import "@/styles/components/header.css";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { OSName } from "ua-parser-js/enums";
 import HeaderDrawer from "../drawer/headerDrawer";
@@ -97,14 +97,7 @@ export default function Header(props: Readonly<HeaderProps>) {
   return (
     <header ref={headerRef} className={cn("header z-10", collapsed ? "collapsed" : "")}>
       <div className="logo-container center">
-        <Image
-          className="header-logo"
-          src="/images/logo_light.svg"
-          alt={t("header.alt_logo")}
-          width={150}
-          height={33}
-          loading="eager"
-        />
+        <Logo width={150} height={33} alt={t("header.alt_logo")} />
       </div>
       <NavigationMenu className="mx-auto w-full max-w-7xl">
         <NavigationMenuList className="flex sm:hidden">

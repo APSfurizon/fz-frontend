@@ -4,21 +4,12 @@ import { useUser } from "@/components/context/userProvider";
 import ErrorMessage from "@/components/errorMessage";
 import useTitle from "@/components/hooks/useTitle";
 import Icon from "@/components/icon";
-import AutoInput from "@/components/input/autoInput";
 import DataForm from "@/components/input/dataForm";
 import FpButton from "@/components/input/fpButton";
-import FpInput from "@/components/input/fpInput";
 import Upload from "@/components/input/upload";
 import Modal from "@/components/modal";
 import NoticeBox, { NoticeTheme } from "@/components/noticeBox";
-import {
-  BadgeDataChangeFormAction,
-  BadgeStatusApiResponse,
-  DeleteBadgeAction,
-  GetBadgeStatusAction,
-  UploadBadgeAction,
-} from "@/lib/api/badge/badge";
-import { AutoInputCountriesManager } from "@/lib/api/geo";
+import { BadgeStatusApiResponse, DeleteBadgeAction, GetBadgeStatusAction, UploadBadgeAction } from "@/lib/api/badge/rest";
 import { runRequest } from "@/lib/api/networking/main";
 import { ApiErrorResponse } from "@/lib/api/networking/types";
 import { getFlagEmoji } from "@/lib/components/userPicture";
@@ -150,11 +141,11 @@ export default function BadgePage() {
             >
               {isEditExpired
                 ? t(`furpanel.badge.messages.badge_edit_deadline_end.description`, {
-                  lockDate: formatter.dateTime(new Date(badgeStatus?.badgeEditingDeadline), { dateStyle: "medium" }),
-                })
+                    lockDate: formatter.dateTime(new Date(badgeStatus?.badgeEditingDeadline), { dateStyle: "medium" }),
+                  })
                 : t(`furpanel.badge.messages.badge_edit_deadline.description`, {
-                  lockDate: formatter.dateTime(new Date(badgeStatus?.badgeEditingDeadline), { dateStyle: "medium" }),
-                })}
+                    lockDate: formatter.dateTime(new Date(badgeStatus?.badgeEditingDeadline), { dateStyle: "medium" }),
+                  })}
             </NoticeBox>
           </>
         )}
@@ -226,7 +217,7 @@ export default function BadgePage() {
         onClose={() => setChangeDataModalOpen(false)}
         busy={loading}
       >
-        <DataForm
+        {/*<DataForm
           action={new BadgeDataChangeFormAction()}
           busy={loading}
           setBusy={setLoading}
@@ -246,20 +237,14 @@ export default function BadgePage() {
             fieldName="locale"
             required
             minDecodeSize={2}
-            manager={new AutoInputCountriesManager()}
+            manager={new CountriesWebCombobox()}
             label={t("furpanel.badge.input.new_locale.label")}
             placeholder={t("furpanel.badge.input.new_locale.placeholder")}
             helpText={t("furpanel.badge.input.new_locale.help")}
             initialData={badgeStatus?.mainBadge?.locale ? [badgeStatus?.mainBadge?.locale] : undefined}
           />
           <div className="horizontal-list gap-4mm">
-            <FpButton
-              type="button"
-              className="danger"
-              icon="CANCEL"
-              busy={loading}
-              onClick={() => setChangeDataModalOpen(false)}
-            >
+            <FpButton type="button" className="danger" icon="CANCEL" busy={loading} onClick={() => setChangeDataModalOpen(false)}>
               {t("common.cancel")}
             </FpButton>
             <div className="spacer"></div>
@@ -267,7 +252,7 @@ export default function BadgePage() {
               {t("common.confirm")}
             </FpButton>
           </div>
-        </DataForm>
+        </DataForm>*/}
       </Modal>
     </>
   );

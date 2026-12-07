@@ -7,7 +7,7 @@ import FpInput from "@/components/input/fpInput";
 import Upload from "@/components/input/upload";
 import Modal from "@/components/modal";
 import { GetUserAdminViewResponse, ShowInNosecountApiAction, ShowInNosecountApiInput } from "@/lib/api/admin/userView";
-import { BadgeDataChangeFormAction, DeleteBadgeAdminAction, UploadBadgeAdminAction } from "@/lib/api/badge/badge";
+import { BadgeDataChangeFormAction, DeleteBadgeAdminAction, UploadBadgeAdminAction } from "@/lib/api/badge/rest";
 import { AutoInputCountriesManager } from "@/lib/api/geo";
 import { runRequest } from "@/lib/api/networking";
 import { ApiErrorResponse } from "@/lib/api/networking/types";
@@ -57,12 +57,7 @@ export default function UserViewBadge({
             {t("common.cancel")}
           </FpButton>
           <div className="spacer"></div>
-          <FpButton
-            type="submit"
-            className="success"
-            icon="CHECK"
-            onClick={() => deleteBadge(userData.personalInfo.userId!)}
-          >
+          <FpButton type="submit" className="success" icon="CHECK" onClick={() => deleteBadge(userData.personalInfo.userId!)}>
             {t("common.confirm")}
           </FpButton>
         </div>

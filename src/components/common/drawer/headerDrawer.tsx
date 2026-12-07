@@ -1,10 +1,9 @@
 import { Drawer, DrawerClose, DrawerContent, DrawerFooter, DrawerHeader, DrawerTrigger } from "@/components/dialogs";
-import Icon from "@/components/icon";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { UserDisplayResponse } from "@/lib/api/user";
 import { APP_LINKS, SHOW_APP_BANNER } from "@/lib/constants";
-import { Menu, X } from "lucide-react";
+import { LogIn, LogOut, Menu, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
@@ -54,29 +53,16 @@ export default function HeaderDrawer(props: Readonly<{ userData?: UserDisplayRes
                 <span className="color-subtitle font-sans text-sm text-nowrap">{t("header.app_badge")}</span>
                 <div className="spacer"></div>
                 <a target="_blank" href={APP_LINKS[deviceTypeLower] ?? ""}>
-                  <Image
-                    className="app-badge"
-                    src={appBadgeSrc}
-                    width={135}
-                    height={40}
-                    alt={t("header.alt_app_badge")}
-                  ></Image>
+                  <Image className="app-badge" src={appBadgeSrc} width={135} height={40} alt={t("header.alt_app_badge")}></Image>
                 </a>
               </div>
             </>
           )}
           {/* User */}
           <div className="user-container flex flex-row items-center">
-            <DrawerClose
-              nativeButton={false}
-              className="flex flex-row items-center gap-0.5"
-              render={<Link href="/user" />}
-            >
+            <DrawerClose nativeButton={false} className="flex flex-row items-center gap-0.5" render={<Link href="/user" />}>
               <Avatar size="lg">
-                <AvatarImage
-                  src={props.userData?.display?.propic?.mediaUrl}
-                  alt={props.userData?.display?.fursonaName}
-                />
+                <AvatarImage src={props.userData?.display?.propic?.mediaUrl} alt={props.userData?.display?.fursonaName} />
                 <AvatarFallback>{getUsernameFallback(props.userData?.display?.fursonaName ?? "")}</AvatarFallback>
               </Avatar>
               &nbsp;
@@ -103,7 +89,7 @@ export default function HeaderDrawer(props: Readonly<{ userData?: UserDisplayRes
                 )
               }
             >
-              <Icon icon={props.userData ? "LOGOUT" : "KEY"} />
+              {props.userData ? <LogOut /> : <LogIn />}
               {!props.userData ? t("header.links.login.title") : ""}
             </DrawerClose>
           </div>

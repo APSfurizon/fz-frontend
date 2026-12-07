@@ -1,3 +1,6 @@
+@reference "#styles/global.css";
+@reference "tailwindcss";
+
 .reservation-card {
   position: relative;
   &::before {

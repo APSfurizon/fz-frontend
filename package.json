@@ -11,6 +11,9 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
+  "imports": {
+    "#styles/*": "./src/styles/*"
+  },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
     "@next/env": "16.2.4",
@@ -37,6 +40,7 @@
     "next": "^16.2.12",
     "next-intl": "4.5.0",
     "next-qrcode": "^2.5.1",
+    "next-themes": "^0.4.6",
     "next-translate": "^2.6.2",
     "postcss": "^8.5.28",
     "react": "^19.2.8",

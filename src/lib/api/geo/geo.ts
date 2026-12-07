@@ -1,5 +1,5 @@
-import { CSSProperties } from "react";
-import { CACHED_COUNTRIES, CACHED_STATES } from "../cache/cache";
+import { ApiAction, ApiErrorResponse, ApiResponse, RequestType } from "@/lib/api/networking";
+import { CACHED_COUNTRIES, CACHED_STATES } from "@/lib/cache/cache";
 import {
   AutoInputFilter,
   AutoInputManager,
@@ -7,15 +7,10 @@ import {
   filterLoaded,
   filterSearchResult,
   SearchType,
-} from "../components/autoInput";
-import { getFlagEmoji } from "../components/userPicture";
-import { ApiAction } from "./networking/types";
-import { ApiErrorResponse } from "./networking/types";
-import { ApiResponse } from "./networking/types";
-import { RequestType } from "./networking/types";
-import { TranslatableString } from "../translations";
-import { firstOrEmpty, toError } from "../utils";
-import { MaterialIcon } from "@/components/icon";
+} from "@/lib/components/autoInput";
+import { TranslatableString } from "@/lib/translations";
+import { firstOrEmpty, toError } from "@/lib/utils";
+import { CSSProperties } from "react";
 
 /**Either a country or a region */
 export interface Place {
@@ -53,7 +48,6 @@ export function getAutoInputCountries(showNumber?: boolean): Promise<CountrySear
             toReturn.id = index;
             toReturn.code = place.code;
             toReturn.description = `${place.name}${showNumber ? ` (${place.phonePrefix})` : ""}`;
-            toReturn.icon = getFlagEmoji(place.code) as MaterialIcon;
             toReturn.phonePrefix = place.phonePrefix;
             toReturn.translatedDescription = place.translatedDescription;
             return toReturn;

@@ -1,8 +1,8 @@
-import { FormApiAction, FormDTOBuilder, getData } from "../../components/dataForm";
+import { FormDTOBuilder, getData } from "../../components/dataForm";
 import { MediaData } from "../media";
 import { ApiAction, ApiErrorResponse, ApiResponse, RequestType } from "../networking/types";
 import { UserData } from "../user/main";
-import { FursuitListResponse } from "./types";
+import { ChangeBadgeInfoApiData, FursuitListResponse } from "./types";
 
 export interface BadgeStatusApiResponse extends ApiResponse {
   badgeEditingDeadline: string;
@@ -45,13 +45,7 @@ export class DeleteBadgeAdminAction extends ApiAction<boolean, ApiErrorResponse>
   urlAction = "badge/user/{id}";
 }
 
-export interface BadgeDataChangeData {
-  userId?: number;
-  fursonaName: string;
-  locale: string;
-}
-
-export class BadgeDataChangeDTOBuilder implements FormDTOBuilder<BadgeDataChangeData> {
+export class BadgeDataChangeDTOBuilder implements FormDTOBuilder<ChangeBadgeInfoApiData> {
   mapToDTO = (data: FormData) => {
     return {
       userId: parseInt(getData(data, "userId")?.toString() ?? ""),
@@ -61,9 +55,8 @@ export class BadgeDataChangeDTOBuilder implements FormDTOBuilder<BadgeDataChange
   };
 }
 
-export class BadgeDataChangeFormAction extends FormApiAction<BadgeDataChangeData, boolean, ApiErrorResponse> {
+export class ChangeBadgeInfoApiAction extends ApiAction<boolean, ApiErrorResponse> {
   method = RequestType.POST;
   authenticated = true;
-  dtoBuilder = new BadgeDataChangeDTOBuilder();
   urlAction = "badge/update-user-badge-info";
 }

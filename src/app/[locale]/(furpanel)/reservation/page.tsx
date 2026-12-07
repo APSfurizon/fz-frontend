@@ -1,4 +1,4 @@
-import { GetBadgeStatusAction } from "@/lib/api/badge/badge";
+import { GetBadgeStatusAction } from "@/lib/api/badge/rest";
 import { runRequest } from "@/lib/api/networking/main";
 import { BookingOrderApiAction, calculateReservationData } from "@/lib/api/reservation";
 import "@/styles/furpanel/booking.css";
@@ -26,9 +26,7 @@ export default async function ReservationPage() {
   const reservationData = await queryClient.query({
     queryKey: ["reservation-widget"],
     queryFn: ({ signal }) =>
-      runRequest({ action: new BookingOrderApiAction(), cookieStore, signal }).then((result) =>
-        calculateReservationData(result)
-      ),
+      runRequest({ action: new BookingOrderApiAction(), cookieStore, signal }).then((result) => calculateReservationData(result)),
     staleTime: 10_000,
   });
   // Badge data

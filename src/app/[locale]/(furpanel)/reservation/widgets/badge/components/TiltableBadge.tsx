@@ -39,7 +39,7 @@ export default function TiltableBadge({
       <div
         className="tiltable-badge__inner"
         style={{
-          transform: `perspective(800px) rotateX(${coordinates?.x ?? 0}deg) rotateY(${coordinates?.y ?? 0}deg)`,
+          transform: `perspective(400px) rotateX(${coordinates?.x ?? 0}deg) rotateY(${coordinates?.y ?? 0}deg)`,
           transition: coordinates ? "none" : "all 0.5s ease",
         }}
       >

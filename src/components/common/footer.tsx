@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import "@/styles/components/footer.css";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
+import { Logo } from "../branding";
 
 export default async function Footer() {
   const t = await getTranslations();
@@ -13,33 +14,15 @@ export default async function Footer() {
   return (
     <footer className={"footer mt-5 px-15 py-12"}>
       <div className="footer__container mx-auto max-w-7xl">
-        <picture>
-          <source srcSet="/images/logo_dark.svg" media="(prefers-color-scheme: dark)" />
-          <Image
-            className="footer__logo -translate-x-9"
-            src="/images/logo_light.svg"
-            alt={t("common.header.alt_logo")}
-            width={200}
-            height={44}
-            loading="eager"
-          />
-        </picture>
+        <Logo width={200} height={44} alt={t("common.header.alt_logo")} />
         {/* Main content */}
         <div className="mt-10 flex flex-col gap-4 md:flex-row">
           <div className="title flex flex-col gap-2">
             <p className="bold text-xl">{t("common.header.organizer.title")}</p>
-            <a
-              href={t("common.footer.organizer.terms_of_service.link")}
-              target="_blank"
-              rel="noopener noreferrer external"
-            >
+            <a href={t("common.footer.organizer.terms_of_service.link")} target="_blank" rel="noopener noreferrer external">
               {t("common.footer.organizer.terms_of_service.title")}
             </a>
-            <a
-              href={t("common.footer.organizer.code_of_conduct.link")}
-              target="_blank"
-              rel="noopener noreferrer external"
-            >
+            <a href={t("common.footer.organizer.code_of_conduct.link")} target="_blank" rel="noopener noreferrer external">
               {t("common.footer.organizer.code_of_conduct.title")}
             </a>
             <a href="https://furizon.net/join-furizon-staff/" target="_blank" rel="noopener noreferrer external">

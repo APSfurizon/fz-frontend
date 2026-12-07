@@ -143,10 +143,7 @@ export default function ReservationWidget({}: Readonly<ReservationWidgetProps>) 
   /** The venue's location on google maps */
   const geoLink = new URL("/maps/search/", "https://www.google.com");
   geoLink.searchParams.append("api", "1");
-  geoLink.searchParams.append(
-    "query",
-    `${EVENT_MAIN_LOCATION_NAME},${query.data?.geoLatitude},${query.data?.geoLongitude}`
-  );
+  geoLink.searchParams.append("query", `${EVENT_MAIN_LOCATION_NAME},${query.data?.geoLatitude},${query.data?.geoLongitude}`);
 
   const hasGeoData = query.data?.geoLatitude && query.data?.geoLongitude;
 
@@ -193,14 +190,14 @@ export default function ReservationWidget({}: Readonly<ReservationWidgetProps>) 
               ) : (
                 <>
                   <div className="flex items-center gap-4">
-                    <p className="text-secondary drop-shadow-l text-l xs:text-xl font-medium sm:text-2xl">
+                    <p className="drop-shadow-l text-l xs:text-xl font-medium text-white sm:text-2xl">
                       {translateTicket(query.data?.ticketType ?? "NONE")}
                     </p>
                     <Badge variant={mapOrderStatusToBadgeVariant(query.data.order.orderStatus)}>
                       {translateOrderStatus(t, query.data.order.orderStatus)}
                     </Badge>
                   </div>
-                  <p className="text-secondary drop-shadow-l font-mono">#{query.data.order.code}</p>
+                  <p className="drop-shadow-l font-mono text-white">#{query.data.order.code}</p>
                 </>
               )}
             </CardDescription>
@@ -239,47 +236,49 @@ export default function ReservationWidget({}: Readonly<ReservationWidgetProps>) 
           <CardContent className="mt-6">
             {/** Reservation errors */}
             {hasErrors && <ReservationErrors errors={query.data!.errors} />}
-            {/** Edit lock notice */}
-            {query.data?.editBookEndDate && (
-              <Alert>
-                <AlertCircleIcon />
-                <AlertTitle>
-                  {orderEditingLocked
-                    ? t("furpanel.booking.messages.editing_locked.title")
-                    : t("furpanel.booking.messages.editing_locked_warning.title")}
-                </AlertTitle>
-                <AlertDescription>
-                  {orderEditingLocked
-                    ? t("furpanel.booking.messages.editing_locked.description", {
-                        lockDate: formatter.dateTime(query.data.editBookEndDate),
-                      })
-                    : t("furpanel.booking.messages.editing_locked_warning.description", {
-                        lockDate: formatter.dateTime(query.data.editBookEndDate),
-                      })}
-                </AlertDescription>
-              </Alert>
-            )}
-            {/** Join chat notice */}
-            {GROUP_CHAT_URL && query.data?.order && (
-              <Alert>
-                <Send />
-                <AlertTitle>{t("furpanel.booking.messages.invite_group.title")}</AlertTitle>
-                <AlertDescription>
-                  {t.rich("furpanel.booking.messages.invite_group.description", {
-                    link: () => (
-                      <a className="highlight" target="_blank" href={new URL(GROUP_CHAT_URL!).toString()}>
-                        {GROUP_CHAT_URL}
-                      </a>
-                    ),
-                  })}
-                </AlertDescription>
-              </Alert>
-            )}
+            <div className="reservation-card__notices grid-two-cols gap-3">
+              {/** Edit lock notice */}
+              {query.data?.editBookEndDate && (
+                <Alert>
+                  <AlertCircleIcon />
+                  <AlertTitle>
+                    {orderEditingLocked
+                      ? t("furpanel.booking.messages.editing_locked.title")
+                      : t("furpanel.booking.messages.editing_locked_warning.title")}
+                  </AlertTitle>
+                  <AlertDescription>
+                    {orderEditingLocked
+                      ? t("furpanel.booking.messages.editing_locked.description", {
+                          lockDate: formatter.dateTime(query.data.editBookEndDate),
+                        })
+                      : t("furpanel.booking.messages.editing_locked_warning.description", {
+                          lockDate: formatter.dateTime(query.data.editBookEndDate),
+                        })}
+                  </AlertDescription>
+                </Alert>
+              )}
+              {/** Join chat notice */}
+              {GROUP_CHAT_URL && query.data?.order && (
+                <Alert>
+                  <Send />
+                  <AlertTitle>{t("furpanel.booking.messages.invite_group.title")}</AlertTitle>
+                  <AlertDescription>
+                    {t.rich("furpanel.booking.messages.invite_group.description", {
+                      link: () => (
+                        <a className="highlight" target="_blank" href={new URL(GROUP_CHAT_URL!).toString()}>
+                          {GROUP_CHAT_URL}
+                        </a>
+                      ),
+                    })}
+                  </AlertDescription>
+                </Alert>
+              )}
+            </div>
 
             {/** Reservation overview information */}
             <div className="reservation-card__overview flex flex-col gap-3">
               <h2 className="font-heading text-l mb-3 font-bold">{t("furpanel.booking.information.title")}</h2>
-              <div className="flex flex-col gap-3 sm:flex-row">
+              <div className="grid-two-cols gap-3">
                 {query.data?.order?.checkinDate && (
                   <Item variant="outline">
                     <ItemMedia>
@@ -310,119 +309,116 @@ export default function ReservationWidget({}: Readonly<ReservationWidgetProps>) 
                     </ItemContent>
                   </Item>
                 )}
+                <div className="flex flex-row gap-3">
+                  {hasGeoData && (
+                    <Item variant="outline">
+                      <ItemMedia>
+                        <MapPinned />
+                      </ItemMedia>
+                      <ItemContent>
+                        <ItemTitle>{t("furpanel.booking.information.convention_venue")}</ItemTitle>
+                        <ItemDescription>
+                          <Link href={geoLink} className="flex items-center gap-1">
+                            {EVENT_MAIN_LOCATION_NAME}
+                            <ExternalLink size={16} />
+                          </Link>
+                        </ItemDescription>
+                      </ItemContent>
+                    </Item>
+                  )}
+                </div>
               </div>
-              <div className="flex flex-row gap-3">
-                {hasGeoData && (
+            </div>
+            {/** Reservation items */}
+            <div className="reservation-card__items flex flex-col gap-3">
+              <h2 className="font-heading text-l mb-3 font-bold">{t("furpanel.booking.items.included_with_your_ticket")}</h2>
+              <div className="reservation-card__items__container grid-two-cols gap-3">
+                {/** Daily days */}
+                {query.data?.isDaily && (
                   <Item variant="outline">
                     <ItemMedia>
-                      <MapPinned />
+                      <TicketSlash />
                     </ItemMedia>
                     <ItemContent>
-                      <ItemTitle>{t("furpanel.booking.information.convention_venue")}</ItemTitle>
+                      <ItemTitle>{t("furpanel.booking.items.ticket.unformatted.daily_ticket")}</ItemTitle>
                       <ItemDescription>
-                        <Link href={geoLink} className="flex items-center gap-1">
-                          {EVENT_MAIN_LOCATION_NAME}
-                          <ExternalLink size={16} />
-                        </Link>
+                        {t("furpanel.booking.items.daily_days", { days: formattedDailyDays ?? "" })}
                       </ItemDescription>
+                    </ItemContent>
+                  </Item>
+                )}
+                {hasSponsor && (
+                  <Item variant="outline">
+                    <ItemMedia>
+                      <Gift />
+                    </ItemMedia>
+                    <ItemContent>
+                      <ItemTitle>
+                        <span>
+                          {t.rich("furpanel.booking.items.sponsorship_gadgets.title", {
+                            sponsortype: () => translateSponsorship(t, query.data!.order!.sponsorship),
+                          })}
+                        </span>
+                      </ItemTitle>
+                      <ItemDescription>{t("furpanel.booking.items.sponsorship_gadgets.description")}</ItemDescription>
+                    </ItemContent>
+                  </Item>
+                )}
+                {query.data?.hasActiveMembershipForEvent && (
+                  <Item variant="outline">
+                    <ItemMedia>
+                      <IdCard />
+                    </ItemMedia>
+                    <ItemContent>
+                      <ItemTitle>{t("furpanel.booking.items.membership_card")}</ItemTitle>
+                    </ItemContent>
+                  </Item>
+                )}
+                {hasExtraDays && (
+                  <Item variant="outline">
+                    <ItemMedia>
+                      <CalendarPlus />
+                    </ItemMedia>
+                    <ItemContent>
+                      <ItemTitle>{t("furpanel.booking.items.extra_days")}</ItemTitle>
+                      <ItemDescription>{translateExtraDays(t, query.data!.order!.extraDays)}</ItemDescription>
+                    </ItemContent>
+                  </Item>
+                )}
+                {hasRoom && (
+                  <Item variant="outline">
+                    <ItemMedia>
+                      <BedDouble />
+                    </ItemMedia>
+                    <ItemContent>
+                      <ItemTitle>
+                        {translateNullable(query.data!.order!.room.roomTypeNames, locale) ?? t("furpanel.booking.items.room")}
+                      </ItemTitle>
+                      <ItemDescription>
+                        {t("furpanel.booking.items.room_capacity", {
+                          capacity: query.data!.order!.room.roomCapacity,
+                        })}
+                      </ItemDescription>
+                    </ItemContent>
+                  </Item>
+                )}
+                {hasBoard && (
+                  <Item variant="outline">
+                    <ItemMedia>
+                      <Utensils />
+                    </ItemMedia>
+                    <ItemContent>
+                      <ItemTitle>{translateBoard(t, query.data!.order!.board)}</ItemTitle>
                     </ItemContent>
                   </Item>
                 )}
               </div>
             </div>
-            {/** Reservation items */}
-            <div className="reservation-card__items flex flex-col gap-3">
-              <h2 className="font-heading text-l mb-3 font-bold">
-                {t("furpanel.booking.items.included_with_your_ticket")}
-              </h2>
-              {/** Daily days */}
-              {query.data?.isDaily && (
-                <Item variant="outline">
-                  <ItemMedia>
-                    <TicketSlash />
-                  </ItemMedia>
-                  <ItemContent>
-                    <ItemTitle>{t("furpanel.booking.items.daily_ticket")}</ItemTitle>
-                    <ItemDescription>
-                      {t("furpanel.booking.items.daily_days", { days: formattedDailyDays ?? "" })}
-                    </ItemDescription>
-                  </ItemContent>
-                </Item>
-              )}
-              {hasSponsor && (
-                <Item variant="outline">
-                  <ItemMedia>
-                    <Gift />
-                  </ItemMedia>
-                  <ItemContent>
-                    <ItemTitle>
-                      <span>
-                        {t.rich("furpanel.booking.items.sponsorship_gadgets.title", {
-                          sponsortype: () => translateSponsorship(t, query.data!.order!.sponsorship),
-                        })}
-                      </span>
-                    </ItemTitle>
-                    <ItemDescription>{t("furpanel.booking.items.sponsorship_gadgets.description")}</ItemDescription>
-                  </ItemContent>
-                </Item>
-              )}
-              {query.data?.hasActiveMembershipForEvent && (
-                <Item variant="outline">
-                  <ItemMedia>
-                    <IdCard />
-                  </ItemMedia>
-                  <ItemContent>
-                    <ItemTitle>{t("furpanel.booking.items.membership_card")}</ItemTitle>
-                  </ItemContent>
-                </Item>
-              )}
-              {hasExtraDays && (
-                <Item variant="outline">
-                  <ItemMedia>
-                    <CalendarPlus />
-                  </ItemMedia>
-                  <ItemContent>
-                    <ItemTitle>{t("furpanel.booking.items.extra_days")}</ItemTitle>
-                    <ItemDescription>{translateExtraDays(t, query.data!.order!.extraDays)}</ItemDescription>
-                  </ItemContent>
-                </Item>
-              )}
-              {hasRoom && (
-                <Item variant="outline">
-                  <ItemMedia>
-                    <BedDouble />
-                  </ItemMedia>
-                  <ItemContent>
-                    <ItemTitle>
-                      {translateNullable(query.data!.order!.room.roomTypeNames, locale) ??
-                        t("furpanel.booking.items.room")}
-                    </ItemTitle>
-                    <ItemDescription>
-                      {t("furpanel.booking.items.room_capacity", {
-                        capacity: query.data!.order!.room.roomCapacity,
-                      })}
-                    </ItemDescription>
-                  </ItemContent>
-                </Item>
-              )}
-              {hasBoard && (
-                <Item variant="outline">
-                  <ItemMedia>
-                    <Utensils />
-                  </ItemMedia>
-                  <ItemContent>
-                    <ItemTitle>{translateBoard(t, query.data!.order!.board)}</ItemTitle>
-                  </ItemContent>
-                </Item>
-              )}
-            </div>
           </CardContent>
           <CardFooter>
             {/** Transfer order */}
             <div className="grow"></div>
-            <ButtonGroup>
-              {query.data?.exchangeSupported && query.data.canExchange && <TransferOrderModal />}
-            </ButtonGroup>
+            <ButtonGroup>{query.data?.exchangeSupported && query.data.canExchange && <TransferOrderModal />}</ButtonGroup>
           </CardFooter>
         </Card>
       </div>

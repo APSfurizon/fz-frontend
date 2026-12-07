@@ -28,6 +28,7 @@ export default async function LocalizedLayout({ children }: Readonly<{ children:
     <html
       lang={locale}
       className={cn(inter.className, robotoSlab.className, "font-sans", figtree.variable, interHeading.variable)}
+      suppressHydrationWarning
     >
       <body className="vertical-list">
         <NextIntlClientProvider messages={messages} locale={locale}>

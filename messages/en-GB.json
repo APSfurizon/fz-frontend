@@ -496,7 +496,23 @@
       },
       "errors": {},
       "your_fursuits_for_event": "Your {amount, plural, =1 {fursuit} other {fursuits}} for {eventName}",
-      "all_your_fursuits": "All your fursuits"
+      "all_your_fursuits": "All your fursuits",
+      "description": "Upload an image and customize it",
+      "picture": {
+        "title": "Picture"
+      },
+      "details": {
+        "title": "Details",
+        "form": {
+          "fursona": {
+            "label": "Display name"
+          },
+          "locale": {
+            "label": "Country",
+            "placeholder": "Select the display country"
+          }
+        }
+      }
     },
     "debug": {
       "title": "Debug"
@@ -1637,5 +1653,8 @@
       "secondary_login_failed_description": "Security resources not lodead",
       "secondary_login_failed_fetch": "Failed to fetch user Security permission"
     }
+  },
+  "not_found": {
+    "title": "Not found"
   }
 }

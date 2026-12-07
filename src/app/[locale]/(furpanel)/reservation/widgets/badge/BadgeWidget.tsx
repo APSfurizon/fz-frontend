@@ -1,11 +1,23 @@
 "use client";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/common";
-import { GetBadgeStatusAction } from "@/lib/api/badge/badge";
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/common";
+import { GetBadgeStatusAction } from "@/lib/api/badge/rest";
 import { runRequest } from "@/lib/api/networking";
 
 import { useQuery } from "@tanstack/react-query";
-import { IdCard } from "lucide-react";
+import { AlertCircleIcon, IdCard } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useMemo } from "react";
+import BadgeEditForm from "./components/BadgeEditForm";
 import BadgePreview from "./components/BadgePreview";
 
 export default function BadgeWidget() {
@@ -20,6 +32,15 @@ export default function BadgeWidget() {
     staleTime: 10_000,
   });
 
+  const isPastEndDate = useMemo(() => {
+    if (!query.data) return false;
+    const currentDate = new Date();
+    const editEndDate = new Date(query.data.badgeEditingDeadline);
+    return currentDate.getTime() > editEndDate.getTime();
+  }, [query.data]);
+
+  const editLockDate = useMemo(() => (query.data ? new Date(query.data.badgeEditingDeadline) : null), [query.data]);
+
   return (
     <div className="badge-widget" id="badge">
       <Card>
@@ -28,10 +49,35 @@ export default function BadgeWidget() {
             <IdCard />
             {t("furpanel.badge.title")}
           </CardTitle>
-          <CardDescription>Description what a badge is</CardDescription>
+          <CardDescription>{t("furpanel.badge.description")}</CardDescription>
         </CardHeader>
-        <CardContent>
-          <BadgePreview data={query.data} />
+        <CardContent className="grid-r grid gap-3">
+          <div className="grid grid-cols-1 grid-rows-2 gap-3 sm:grid-cols-2 sm:grid-rows-1">
+            <div className="badge-widget__editor">
+              {editLockDate && (
+                <Alert className="mb-3">
+                  <AlertCircleIcon />
+                  <AlertTitle>
+                    {isPastEndDate
+                      ? t("furpanel.badge.messages.badge_edit_deadline_end.title")
+                      : t("furpanel.badge.messages.badge_edit_deadline.title")}
+                  </AlertTitle>
+                  <AlertDescription>
+                    {isPastEndDate
+                      ? t("furpanel.badge.messages.badge_edit_deadline_end.description", {
+                          lockDate: formatter.dateTime(editLockDate),
+                        })
+                      : t("furpanel.badge.messages.badge_edit_deadline.description", {
+                          lockDate: formatter.dateTime(editLockDate),
+                        })}
+                  </AlertDescription>
+                </Alert>
+              )}
+              {/* eslint-disable-next-line @typescript-eslint/no-misused-promises */}
+              <BadgeEditForm data={query.data} onEdit={() => query.refetch()} />
+            </div>
+            <BadgePreview data={query.data} />
+          </div>
         </CardContent>
         <CardFooter></CardFooter>
       </Card>

@@ -496,7 +496,23 @@
       },
       "errors": {},
       "your_fursuits_for_event": "{amount, plural, =1 {La tua} other {Le tue}} fursuit per {eventName}",
-      "all_your_fursuits": "Tutte le tue fursuit"
+      "all_your_fursuits": "Tutte le tue fursuit",
+      "description": "Carica un'immagine e personalizzalo",
+      "picture": {
+        "title": "Immagine"
+      },
+      "details": {
+        "title": "Dettagli",
+        "form": {
+          "fursona": {
+            "label": "Nome visualizzato"
+          },
+          "locale": {
+            "label": "Paese",
+            "placeholder": "Seleziona il paese da visualizzare"
+          }
+        }
+      }
     },
     "debug": {
       "title": "Debug"
@@ -1636,5 +1652,8 @@
       "secondary_login_failed_description": "Risorse Security non caricate",
       "secondary_login_failed_fetch": "Errore recupero dei permessi Security"
     }
+  },
+  "not_found": {
+    "title": "Non trovato"
   }
 }

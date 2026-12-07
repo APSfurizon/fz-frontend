@@ -39,7 +39,7 @@ const eslintConfig = defineConfig([
         },
       ],
       "import/no-deprecated": "warn",
-      "max-len": ["warn", { code: 120 }],
+      "max-len": ["warn", { code: 130 }],
       "@typescript-eslint/no-explicit-any": "off",
       "react-hooks/set-state-in-effect": "off",
       "react-hooks/exhaustive-deps": "off",
@@ -49,7 +49,7 @@ const eslintConfig = defineConfig([
         "error",
         {
           singleQuote: false,
-          printWidth: 120,
+          printWidth: 130,
           tabWidth: 2,
           semi: true,
           trailingComma: "es5",

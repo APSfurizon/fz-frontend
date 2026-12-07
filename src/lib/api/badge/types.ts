@@ -23,3 +23,9 @@ export interface FursuitListResponse {
   canBringFursuitsToEvent: boolean;
   allowEditBringFursuitToEvent: boolean;
 }
+
+export interface ChangeBadgeInfoApiData {
+  userId?: number;
+  fursonaName: string;
+  locale: string;
+}

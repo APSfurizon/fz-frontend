@@ -8,7 +8,7 @@ import {
 } from "@/lib/components/autoInput";
 import { FormApiAction, FormDTOBuilder, getData } from "@/lib/components/dataForm";
 import { buildSearchParams, toError } from "@/lib/utils";
-import { BadgeStatusApiResponse } from "../badge/badge";
+import { BadgeStatusApiResponse } from "../badge/rest";
 import { ConventionEvent } from "../counts";
 import { ExchangeStatusApiResponse } from "../exchange";
 import { runRequest } from "../networking/main";

@@ -7,7 +7,7 @@ import DataForm from "@/components/input/dataForm";
 import FpInput from "@/components/input/fpInput";
 import LoadingPanel from "@/components/loadingPanel";
 import { ChangePasswordFormAction } from "@/lib/api/authentication/recover";
-import { BadgeStatusApiResponse, GetBadgeStatusAction } from "@/lib/api/badge/badge";
+import { BadgeStatusApiResponse, GetBadgeStatusAction } from "@/lib/api/badge/rest";
 import { runRequest } from "@/lib/api/networking/main";
 import { ApiErrorResponse } from "@/lib/api/networking/types";
 import { GetPersonalInfoAction, UserPersonalInfo } from "@/lib/api/user";
@@ -41,17 +41,13 @@ export default function UserPage() {
   const [password, setPassword] = useState<string>("s");
   const [confirmPassword, setConfirmPassword] = useState<string>();
   const passwordMatch = confirmPassword === password;
-  const passwordChangeError = (err: ApiErrorResponse) =>
-    showModal(t("common.error"), <ErrorMessage error={err} />, "ERROR");
+  const passwordChangeError = (err: ApiErrorResponse) => showModal(t("common.error"), <ErrorMessage error={err} />, "ERROR");
 
   // Fursuits logic
   const [badgeLoading, setBadgeLoading] = useState(false);
   const [badgeData, setBadgeData] = useState<BadgeStatusApiResponse | null | undefined>();
   const [now] = useState(() => Date.now());
-  const isEditExpired = useMemo(
-    () => badgeData && new Date(badgeData.badgeEditingDeadline).getTime() - now < 0,
-    [badgeData]
-  );
+  const isEditExpired = useMemo(() => badgeData && new Date(badgeData.badgeEditingDeadline).getTime() - now < 0, [badgeData]);
 
   const refresh = () => {
     setBadgeData(undefined);
