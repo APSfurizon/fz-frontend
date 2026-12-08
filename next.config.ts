@@ -28,6 +28,7 @@ const getImageUrl = (url?: string) => {
 
 const nextConfig: NextConfig = {
   /* config options here */
+  skipTrailingSlashRedirect: true,
   allowedDevOrigins: ALLOWED_DEV_ORIGINS,
   images: {
     dangerouslyAllowLocalIP: isDev,

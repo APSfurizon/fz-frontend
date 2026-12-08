@@ -188,10 +188,7 @@ export default function WebCombobox<T = WebComboboxKey>(props: Readonly<WebCombo
           <ComboboxChips ref={anchor}>
             <ComboboxValue>
               {selectedQuery.data?.map((item) => (
-                <ComboboxChip
-                  key={props.config.itemToValue(item)}
-                  className={cn(props.max == 1 ? "w-full justify-between" : "")}
-                >
+                <ComboboxChip key={props.config.itemToValue(item)} className={cn(props.max == 1 ? "w-full justify-between" : "")}>
                   {props.config.selectionsRenderer(item, locale)}
                 </ComboboxChip>
               ))}
@@ -210,10 +207,7 @@ export default function WebCombobox<T = WebComboboxKey>(props: Readonly<WebCombo
         <ComboboxList>
           {searchQuery.data?.map((item) => (
             // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-            <ComboboxItem
-              key={`${queryBaseKey}_option_${props.config.itemToValue(item)}`}
-              value={props.config.itemToValue(item)}
-            >
+            <ComboboxItem key={`${queryBaseKey}_option_${props.config.itemToValue(item)}`} value={props.config.itemToValue(item)}>
               {props.config.optionsRenderer(item, locale)}
             </ComboboxItem>
           ))}

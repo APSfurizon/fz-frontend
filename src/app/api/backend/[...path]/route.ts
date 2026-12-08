@@ -27,11 +27,7 @@ export async function OPTIONS(req: NextRequest, context: { params: PathParams })
   return await handler("OPTIONS", req, (await context.params)?.path ?? []);
 }
 
-async function handler(
-  method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "OPTIONS",
-  request: NextRequest,
-  paths: string[]
-) {
+async function handler(method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "OPTIONS", request: NextRequest, paths: string[]) {
   // Get cookies
   const headers = new Headers();
   // Real ip
@@ -48,8 +44,7 @@ async function handler(
 
   const allowBody = ["POST", "PUT"].includes(method);
   const body: BodyInit | null = allowBody ? request.body : null;
-  // TODO: remove
-  const addSlash = request.nextUrl.searchParams.has("finalSlash", "true");
+  const addSlash = request.nextUrl.pathname.endsWith("/");
   const url = new URL(paths.join("/") + (addSlash ? "/" : "") + request.nextUrl.search, API_BASE_URL);
 
   try {

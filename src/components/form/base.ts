@@ -33,10 +33,9 @@ import { Select } from "../ui/select";
 import { Switch } from "../ui/switch";
 import { Toggle } from "../ui/toggle";
 import { ToggleGroup } from "../ui/toggle-group";
-import { AutoCombobox } from "./custom/autoCombobox";
+import WebCombobox from "./custom/webCombobox";
 
 export {
-  AutoCombobox,
   Checkbox,
   Combobox,
   ComboboxChip,
@@ -66,4 +65,5 @@ export {
   Switch,
   Toggle,
   ToggleGroup,
+  WebCombobox,
 };

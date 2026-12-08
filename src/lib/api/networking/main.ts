@@ -32,10 +32,8 @@ export function runRequest<U extends ApiResponse | boolean | Response, V extends
       }
     }
 
-    if (data.body instanceof FormData) {
-      headers.append("Content-type", "multipart/form-data");
-    } else {
-      headers.append("Content-type", "application/json");
+    if (!(data.body instanceof FormData)) {
+      headers.append("Content-Type", "application/json");
     }
 
     const adminToken = getCookie(MOBILE_ADMIN_TOKEN_STORAGE_NAME);
@@ -66,10 +64,6 @@ export function runRequest<U extends ApiResponse | boolean | Response, V extends
     endpointUrl += [data.action.urlAction, ...(data.additionalPath ?? [])].join("/");
 
     const searchParams = useSearchParams ? new URLSearchParams(data.searchParams) : new URLSearchParams();
-    // TODO: remove
-    if (data.action.urlAction.endsWith("/")) {
-      searchParams.append("finalSlash", "true");
-    }
     endpointUrl += "?" + searchParams.toString();
     if (data.action.hasPathParams && data.pathParams) {
       endpointUrl = templateReplace(endpointUrl, data.pathParams);

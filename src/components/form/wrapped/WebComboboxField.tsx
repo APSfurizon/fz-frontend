@@ -10,9 +10,7 @@ type TextFieldProps = FormComponentBaseProps & {
 
 const separator = /(?<!\\),/;
 
-export default function WebComboboxField<T extends WebComboboxKey>(
-  props: Readonly<TextFieldProps & WebComboboxProps<T>>
-) {
+export default function WebComboboxField<T extends WebComboboxKey>(props: Readonly<TextFieldProps & WebComboboxProps<T>>) {
   const field = useFieldContext<string>();
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
   const normalizeField = (value: T | T[] | null) => {
