@@ -23,9 +23,9 @@ export default function ErrorMessage({ error }: Readonly<{ error?: ApiErrorRespo
   const requestId = error?.requestId;
 
   return (
-    <span className="flex flex-col gap-2" aria-live="assertive">
+    <span className="flex max-w-full flex-col gap-2" aria-live="assertive">
       {errors.map((err, index) => (
-        <span key={index} className="text-sm">
+        <span key={index} className="max-w-fit text-sm wrap-anywhere">
           {err.message} <kbd>{err.code ? `(${err.code})` : ""}</kbd>
         </span>
       ))}

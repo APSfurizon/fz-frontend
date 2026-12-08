@@ -18,8 +18,8 @@ import { useQuery } from "@tanstack/react-query";
 import { AlertCircleIcon, IdCard } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo } from "react";
-import BadgeEditForm from "./components/BadgeEditForm";
 import BadgePreview from "./components/BadgePreview";
+import BadgeEdit from "./components/edit/BadgeEdit";
 
 export default function BadgeWidget() {
   // Translation functions
@@ -83,7 +83,7 @@ export default function BadgeWidget() {
                 </Alert>
               )}
               {/* eslint-disable-next-line @typescript-eslint/no-misused-promises */}
-              <BadgeEditForm data={query.data} onEdit={onBadgeEdit} />
+              <BadgeEdit data={query.data} onEdit={onBadgeEdit} />
             </div>
             <BadgePreview data={query.data} />
           </div>

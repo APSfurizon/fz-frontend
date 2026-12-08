@@ -130,7 +130,8 @@
         "description": "Any unsaved change will be discarded"
       },
       "reset": "Reset",
-      "select": "Select"
+      "select": "Select",
+      "browse": "Browse file"
     },
     "sponsorships": {
       "sponsor": "Sponsor",
@@ -225,7 +226,8 @@
       }
     },
     "input": {
-      "validation_fail": "Value not valid"
+      "validation_fail": "Value not valid",
+      "field_required": "Field required"
     },
     "table": {
       "filter": {

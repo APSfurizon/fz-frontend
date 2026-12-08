@@ -130,7 +130,8 @@
         "description": "Le modifiche verranno scartate"
       },
       "reset": "Ripristina",
-      "select": "Seleziona"
+      "select": "Seleziona",
+      "browse": "Seleziona file"
     },
     "sponsorships": {
       "sponsor": "Sponsor",
@@ -225,7 +226,8 @@
       }
     },
     "input": {
-      "validation_fail": "Valore non valido"
+      "validation_fail": "Valore non valido",
+      "field_required": "Campo richiesto"
     },
     "table": {
       "filter": {
