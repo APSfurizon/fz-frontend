@@ -8,7 +8,7 @@ export default function MainLayout({ children }: Readonly<{ children: React.Reac
       <Providers>
         <HeaderHolder />
         {children}
-        <div className="spacer"></div>
+        <div className="grow"></div>
         <Footer />
       </Providers>
       <div id="portal-root"></div>

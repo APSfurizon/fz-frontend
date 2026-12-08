@@ -13,9 +13,10 @@ import {
 import { GetBadgeStatusAction } from "@/lib/api/badge/rest";
 import { runRequest } from "@/lib/api/networking";
 
+import { useUser } from "@/components/context/userProvider";
 import { useQuery } from "@tanstack/react-query";
 import { AlertCircleIcon, IdCard } from "lucide-react";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useMemo } from "react";
 import BadgeEditForm from "./components/BadgeEditForm";
 import BadgePreview from "./components/BadgePreview";
@@ -23,8 +24,10 @@ import BadgePreview from "./components/BadgePreview";
 export default function BadgeWidget() {
   // Translation functions
   const t = useTranslations();
-  const locale = useLocale();
+  //const locale = useLocale();
   const formatter = useFormatter();
+
+  const { setUpdateUser } = useUser();
 
   const query = useQuery({
     queryKey: ["badge-widget"],
@@ -40,6 +43,12 @@ export default function BadgeWidget() {
   }, [query.data]);
 
   const editLockDate = useMemo(() => (query.data ? new Date(query.data.badgeEditingDeadline) : null), [query.data]);
+
+  const onBadgeEdit = () => {
+    // eslint-disable-next-line @typescript-eslint/no-floating-promises
+    query.refetch();
+    setUpdateUser(true);
+  };
 
   return (
     <div className="badge-widget" id="badge">
@@ -74,7 +83,7 @@ export default function BadgeWidget() {
                 </Alert>
               )}
               {/* eslint-disable-next-line @typescript-eslint/no-misused-promises */}
-              <BadgeEditForm data={query.data} onEdit={() => query.refetch()} />
+              <BadgeEditForm data={query.data} onEdit={onBadgeEdit} />
             </div>
             <BadgePreview data={query.data} />
           </div>

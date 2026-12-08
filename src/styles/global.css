@@ -28,49 +28,6 @@ body {
   position: relative;
 }
 
-a.hoverable {
-  cursor: pointer;
-  vertical-align: middle;
-}
-
-a.hoverable:hover {
-  background-color: var(--hoverable-bg);
-}
-
-*:disabled {
-  filter: grayscale(0.7) brightness(0.8);
-}
-
-.suppressed-input {
-  max-width: 0px;
-  max-height: 0px;
-  margin: 0;
-  padding: 0px;
-  outline: none;
-  border: none;
-}
-
-/* Scrollbar styles */
-
-::-webkit-scrollbar {
-  width: 0.625em;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: rgba(155, 155, 155, 0.3);
-  border-radius: 0px;
-  border: transparent;
-  transition: background-color 525ms;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(155, 155, 155, 0.7);
-}
-
 /* Utility */
 
 @utility grid-two-cols {
@@ -79,15 +36,6 @@ a.hoverable:hover {
   & > :last-child:nth-child(odd) {
     @apply md:col-span-2;
   }
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
-}
-
-@media screen and (max-width: 480px) {
 }
 
 :root {

@@ -5,7 +5,7 @@ import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "@/compon
 import { UserDisplayResponse } from "@/lib/api/user";
 import { isMobile, UA } from "@/lib/userAgent";
 import { cn } from "@/lib/utils";
-import "@/styles/components/header.css";
+import "@/styles/components/header.scss";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { OSName } from "ua-parser-js/enums";
@@ -95,11 +95,11 @@ export default function Header(props: Readonly<HeaderProps>) {
   }, [newScroll, collapsed]);
 
   return (
-    <header ref={headerRef} className={cn("header z-10", collapsed ? "collapsed" : "")}>
+    <header ref={headerRef} className={cn("header z-10 min-h-12.5", collapsed && "header--collapsed")}>
       <div className="logo-container center">
         <Logo width={150} height={33} alt={t("header.alt_logo")} />
       </div>
-      <NavigationMenu className="mx-auto w-full max-w-7xl">
+      <NavigationMenu className="mx-auto min-h-12.5 w-full max-w-7xl">
         <NavigationMenuList className="flex sm:hidden">
           <div className="flex-1" />
           <NavigationMenuItem>

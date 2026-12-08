@@ -1,4 +1,6 @@
+import { Logo } from "@/components/branding";
 import { Drawer, DrawerClose, DrawerContent, DrawerFooter, DrawerHeader, DrawerTrigger } from "@/components/dialogs";
+import { ThemeSelector } from "@/components/theming";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { UserDisplayResponse } from "@/lib/api/user";
@@ -21,22 +23,12 @@ export default function HeaderDrawer(props: Readonly<{ userData?: UserDisplayRes
 
   return (
     <Drawer swipeDirection="right">
-      <DrawerTrigger className="hamburger-menu" render={<Button variant="secondary" title={t("menu")} />}>
+      <DrawerTrigger className="hamburger-menu" render={<Button variant="ghost" size="icon" title={t("menu")} />}>
         <Menu />
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader className="flex flex-row">
-          <picture className="header-logo">
-            <source srcSet="/images/logo_dark.svg" media="(prefers-color-scheme: dark)" />
-            <Image
-              className="header-logo"
-              src="/images/logo_light.svg"
-              alt={t("header.alt_logo")}
-              width={150}
-              height={33}
-              loading="eager"
-            />
-          </picture>
+          <Logo width={150} height={33} />
           <div className="flex-auto"></div>
           <DrawerClose render={<Button variant="ghost" title={t("close")} />}>
             <X />
@@ -69,6 +61,7 @@ export default function HeaderDrawer(props: Readonly<{ userData?: UserDisplayRes
               <span className="font-heading font-bold">{props.userData?.display?.fursonaName}</span>
             </DrawerClose>
             <div className="flex-auto"></div>
+            <ThemeSelector className="mr-3" />
             <DrawerClose
               nativeButton={false}
               render={

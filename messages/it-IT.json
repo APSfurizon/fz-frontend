@@ -256,6 +256,16 @@
           "rejected": "Rifiutato"
         }
       }
+    },
+    "theming": {
+      "theme_selector": {
+        "title": "Cambia tema",
+        "themes": {
+          "light": "Chiaro",
+          "dark": "Scuro",
+          "system": "Sistema"
+        }
+      }
     }
   },
   "furpanel": {
@@ -512,6 +522,9 @@
             "placeholder": "Seleziona il paese da visualizzare"
           }
         }
+      },
+      "preview": {
+        "title": "Anteprima"
       }
     },
     "debug": {

@@ -5,12 +5,15 @@ import { EMPTY_PROFILE_PICTURE_SRC } from "@/lib/constants";
 import { cn, languageToCountryCode } from "@/lib/utils";
 import BadgeBgDark from "@public/images/widgets/badge/placeholder/dark.svg";
 import BadgeBgLight from "@public/images/widgets/badge/placeholder/light.svg";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 import TiltableBadge from "./TiltableBadge";
 
 export default function BadgePreview({ data }: Readonly<{ data?: BadgeStatusApiResponse }>) {
+  const t = useTranslations();
   return (
     <div className="badge-preview__container">
+      <h2 className="font-heading text-l mb-3 font-bold">{t("furpanel.badge.preview.title")}</h2>
       <TiltableBadge>
         <div className={cn("badge-preview", "relative", "mx-auto", "w-max", "transform-3d", "rounded-2xl")}>
           {/* Background */}

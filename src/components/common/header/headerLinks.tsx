@@ -1,13 +1,6 @@
-import {
-  Button,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/common";
 import { useUser } from "@/components/context/userProvider";
 import Icon from "@/components/icon";
+import { ThemeSelector } from "@/components/theming";
 import {
   NavigationMenuContent,
   NavigationMenuItem,
@@ -18,9 +11,7 @@ import {
 import { Permissions } from "@/lib/api/permission";
 import { UserDisplayResponse } from "@/lib/api/user";
 import { GALLERY_ENABLED, NOSECOUNT_ENABLED, SCHEDULE_ENABLED } from "@/lib/constants";
-import { Moon, Sun } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useTheme } from "next-themes";
 import Link from "next/link";
 import LanguageSelector from "./languageSelector";
 import UserDropDown from "./userDropdown";
@@ -29,7 +20,6 @@ export default function HeaderLinks(props: Readonly<{ userData: UserDisplayRespo
   const t = useTranslations("common");
   const { userDisplay } = useUser();
   const canViewAdminPages = props.userData?.permissions?.includes(Permissions.CAN_SEE_ADMIN_PAGES);
-  const { setTheme } = useTheme();
 
   return (
     <NavigationMenuList className="hidden w-full items-center sm:flex">
@@ -85,22 +75,7 @@ export default function HeaderLinks(props: Readonly<{ userData: UserDisplayRespo
         </NavigationMenuItem>
       )}
       <div className="flex-1" />
-      {/* Theme selector */}
-      <DropdownMenu>
-        <DropdownMenuGroup>
-          <DropdownMenuTrigger render={<Button variant="outline" size="icon" />}>
-            <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-            <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-            <span className="sr-only">Toggle theme</span>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={() => setTheme("light")}>Light</DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setTheme("dark")}>Dark</DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setTheme("system")}>System</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenuGroup>
-      </DropdownMenu>
-      {/* Language selector */}
+      <ThemeSelector />
       <LanguageSelector />
       {/* User dropdown */}
       {userDisplay?.display && <UserDropDown userData={userDisplay?.display} />}

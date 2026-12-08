@@ -256,6 +256,16 @@
           "rejected": "Rejected"
         }
       }
+    },
+    "theming": {
+      "theme_selector": {
+        "title": "Change theme",
+        "themes": {
+          "light": "Light",
+          "dark": "Dark",
+          "system": "System"
+        }
+      }
     }
   },
   "furpanel": {
@@ -512,6 +522,9 @@
             "placeholder": "Select the display country"
           }
         }
+      },
+      "preview": {
+        "title": "Preview"
       }
     },
     "debug": {
