@@ -517,7 +517,11 @@
       "all_your_fursuits": "Tutte le tue fursuit",
       "description": "Carica un'immagine e personalizzalo",
       "picture": {
-        "title": "Immagine"
+        "title": "Immagine",
+        "preview": {
+          "title": "Anteprima",
+          "description": "Salva le modifiche per caricare il badge"
+        }
       },
       "details": {
         "title": "Dettagli",

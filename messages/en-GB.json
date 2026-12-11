@@ -517,7 +517,11 @@
       "all_your_fursuits": "All your fursuits",
       "description": "Upload an image and customize it",
       "picture": {
-        "title": "Picture"
+        "title": "Picture",
+        "preview": {
+          "title": "Preview",
+          "description": "Save changes to upload your badge"
+        }
       },
       "details": {
         "title": "Details",

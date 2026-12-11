@@ -77,11 +77,11 @@ export function ImageInput({
           imageSmoothingQuality: "high",
           fillColor: "#000",
         })
-        .toBlob((b) => (b ? resolve(b) : reject(new Error("unknown"))), "image/jpeg", 1);
+        .toBlob((b) => (b ? resolve(b) : reject(new Error("unknown"))), "image/png", 1);
     })
       .then((b: Blob) => {
-        const toConfirm = new File([b], `${selectedFile?.name ?? "file.jpeg"}`.trim(), {
-          type: selectedFile?.type ?? b.type ?? "image/jpeg",
+        const toConfirm = new File([b], `${selectedFile?.name ?? "file.png"}`.trim(), {
+          type: selectedFile?.type ?? b.type ?? "image/png",
           lastModified: Date.now(),
         });
         confirmValue(toConfirm);
@@ -144,12 +144,14 @@ export function ImageInput({
         <InputGroupAddon>
           <InputGroupButton
             type="button"
+            className="text-xs"
             disabled={props.disabled || props.readOnly}
-            variant="default"
+            variant="secondary"
             title={t("components.image_input.form.browse")}
             onClick={() => inputRef.current?.click()}
           >
             <FolderOpen />
+            {t("components.image_input.form.browse")}
           </InputGroupButton>
         </InputGroupAddon>
         <InputGroupAddon align="inline-end">
@@ -164,7 +166,7 @@ export function ImageInput({
         </InputGroupAddon>
       </InputGroup>
       <Dialog open={cropDialogOpen} onOpenChange={setCropDialogOpen}>
-        <DialogContent>
+        <DialogContent className="w-[90vw] max-w-4xl!">
           <DialogHeader>
             <DialogTitle>{t("components.image_input.form.crop")}</DialogTitle>
           </DialogHeader>

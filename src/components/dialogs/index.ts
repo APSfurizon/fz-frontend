@@ -37,6 +37,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "../ui/drawer";
+import { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from "../ui/popover";
 export {
   AlertDialog,
   AlertDialogAction,
@@ -71,4 +72,10 @@ export {
   DrawerSwipeHandle,
   DrawerTitle,
   DrawerTrigger,
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
 };

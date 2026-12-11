@@ -10,6 +10,12 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
 } from "@/components/dialogs";
 import ErrorMessage from "@/components/errorMessage";
 import { useAppForm } from "@/components/form";
@@ -19,10 +25,11 @@ import { ApiErrorResponse, runRequest } from "@/lib/api/networking";
 import { EMPTY_PROFILE_PICTURE_SRC, FULL_UPLOAD_MAX_HEIGHT, FULL_UPLOAD_MAX_WIDTH } from "@/lib/constants";
 import { useSelector } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
-import { AlertCircleIcon, Save, Trash } from "lucide-react";
+import { cn } from "cn";
+import { AlertCircleIcon, Info, Save, Trash } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export default function BadgeImageUpload({ data, onEdit }: Readonly<{ data?: BadgeStatusApiResponse; onEdit(): void }>) {
   const t = useTranslations();
@@ -60,19 +67,54 @@ export default function BadgeImageUpload({ data, onEdit }: Readonly<{ data?: Bad
     },
   });
 
+  // Image preview
   const fileBlob = useSelector(uploadBadgeImageForm.store, (s) => s.values.image);
+  const [blobSrc, setBlobSrc] = useState<string | null>(null);
 
-  const canUpload = useMemo(
-    () => !uploadBadgeImageMutation.isPending && fileBlob != null,
-    [fileBlob, uploadBadgeImageMutation.isPending]
-  );
+  useEffect(() => {
+    if (!fileBlob) {
+      setBlobSrc(null);
+      return;
+    }
+
+    const objectUrl = URL.createObjectURL(fileBlob);
+    setBlobSrc(objectUrl);
+
+    return () => {
+      URL.revokeObjectURL(objectUrl);
+    };
+  }, [fileBlob]);
+
+  // Can save logic
+  const isDirty = useSelector(uploadBadgeImageForm.store, (s) => s.isDirty);
+
+  const canUpload = useMemo(() => !uploadBadgeImageMutation.isPending && isDirty, [isDirty, uploadBadgeImageMutation.isPending]);
 
   return (
     <div className="badge-editor__image">
       <h2 className="font-heading text-l mb-3 font-bold">{t("furpanel.badge.picture.title")}</h2>
-      <div className="border-border rounded-2xl border bg-black">
+      <div className="border-border relative rounded-2xl border bg-black">
+        <Popover>
+          <PopoverTrigger
+            className={cn("dark absolute right-0 rounded-2xl", !isDirty && "hidden")}
+            render={<Button variant="ghost" />}
+          >
+            <Info className="text-white" />
+          </PopoverTrigger>
+          <PopoverContent align="end" className="w-fit">
+            <PopoverHeader>
+              <PopoverTitle>{t("furpanel.badge.picture.preview.title")}</PopoverTitle>
+              <PopoverDescription>{t("furpanel.badge.picture.preview.description")}</PopoverDescription>
+            </PopoverHeader>
+          </PopoverContent>
+        </Popover>
         <div className="mx-auto w-max">
-          <Image width={250} height={250} alt="" src={data?.mainBadge?.propic?.mediaUrl ?? EMPTY_PROFILE_PICTURE_SRC} />
+          <Image
+            width={250}
+            height={250}
+            alt=""
+            src={blobSrc ?? data?.mainBadge?.propic?.mediaUrl ?? EMPTY_PROFILE_PICTURE_SRC}
+          />
         </div>
       </div>
 
