@@ -1,7 +1,6 @@
 export const EMPTY_PROFILE_PICTURE_SRC = "/images/profile.png";
 export const PUBLIC_URL = process.env.NEXT_PUBLIC_URL ?? "http://localhost:3000";
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:9090/api/v1/";
-export const API_INTERNAL_BASE_URL = process.env.NEXT_PUBLIC_API_INTERNAL_BASE_URL ?? "http://localhost:9090/api/v1/";
 export const API_IMAGE_URL = process.env.NEXT_PUBLIC_IMAGE_BASE_URL;
 export const TOKEN_STORAGE_NAME = "fz-token";
 export const MOBILE_ADMIN_TOKEN_STORAGE_NAME = "fz-mobile-token";
@@ -25,11 +24,7 @@ export const CHANGELOGS_ENABLED = (process.env.NEXT_PUBLIC_CHANGELOGS_ENABLED ??
 /****************/
 
 /**Minimum size allowed to be cropped */
-export const UPLOAD_SELECTOR_MIN_SIZE = parseInt(process.env.NEXT_PUBLIC_UPLOAD_SELECTOR_MIN_SIZE ?? "60");
-/**Maximum size allowed to be cropped */
-export const UPLOAD_SELECTOR_MAX_SIZE = parseInt(process.env.NEXT_PUBLIC_UPLOAD_SELECTOR_MAX_SIZE ?? "4096");
-/**Maximum size for a profile picture, all profile pictures exceeding this will be scaled back */
-export const PROFILE_UPLOAD_MAX_SIZE = parseInt(process.env.NEXT_PUBLIC_PROFILE_UPLOAD_MAX_SIZE ?? "500");
+export const UPLOAD_SELECTOR_MIN_SIZE = parseInt(process.env.NEXT_PUBLIC_UPLOAD_SELECTOR_MIN_SIZE ?? "250");
 /**Maximum width of a full picture, all profile pictures exceeding this will be scaled back */
 export const FULL_UPLOAD_MAX_WIDTH = parseInt(process.env.NEXT_PUBLIC_FULL_UPLOAD_MAX_WIDTH ?? "2500");
 /**Maximum height of a full picture, all profile pictures exceeding this will be scaled back */

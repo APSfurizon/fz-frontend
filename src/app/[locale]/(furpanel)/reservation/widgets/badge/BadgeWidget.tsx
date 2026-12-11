@@ -51,7 +51,7 @@ export default function BadgeWidget() {
   };
 
   return (
-    <div className="badge-widget" id="badge">
+    <div className="badge-widget @container/widget" id="badge">
       <Card>
         <CardHeader>
           <CardTitle className="flex gap-2">
@@ -60,8 +60,8 @@ export default function BadgeWidget() {
           </CardTitle>
           <CardDescription>{t("furpanel.badge.description")}</CardDescription>
         </CardHeader>
-        <CardContent className="grid-r grid gap-3">
-          <div className="grid grid-cols-1 grid-rows-2 gap-3 sm:grid-cols-2 sm:grid-rows-1">
+        <CardContent className="grid-r @container/content grid gap-3">
+          <div className="grid grid-cols-1 grid-rows-2 gap-3 @2xl/content:grid-cols-2 @2xl/content:grid-rows-1">
             <div className="badge-widget__editor">
               {editLockDate && (
                 <Alert className="mb-3">

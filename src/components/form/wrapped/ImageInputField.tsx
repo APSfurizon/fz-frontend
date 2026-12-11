@@ -4,7 +4,7 @@ import { ImageInput, ImageInputProps } from "../custom/imageInput";
 
 type ImageInputFieldProps = FormComponentBaseProps & ImageInputProps;
 export default function ImageInputField(props: Readonly<ImageInputFieldProps>) {
-  const field = useFieldContext<Blob>();
+  const field = useFieldContext<File>();
   const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
 
   return (
@@ -16,6 +16,7 @@ export default function ImageInputField(props: Readonly<ImageInputFieldProps>) {
       )}
       <ImageInput
         {...props}
+        value={field.state.value ?? null}
         onValueChange={(v) => field.handleChange(v)}
         required={props.required}
         readOnly={props.readOnly}

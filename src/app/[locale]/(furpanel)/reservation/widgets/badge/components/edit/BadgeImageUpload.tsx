@@ -13,18 +13,19 @@ import {
 } from "@/components/dialogs";
 import ErrorMessage from "@/components/errorMessage";
 import { useAppForm } from "@/components/form";
+import { FieldGroup } from "@/components/ui/field";
 import { BadgeStatusApiResponse, DeleteBadgeAction, UploadBadgeAction } from "@/lib/api/badge";
 import { ApiErrorResponse, runRequest } from "@/lib/api/networking";
-import { EMPTY_PROFILE_PICTURE_SRC } from "@/lib/constants";
+import { EMPTY_PROFILE_PICTURE_SRC, FULL_UPLOAD_MAX_HEIGHT, FULL_UPLOAD_MAX_WIDTH } from "@/lib/constants";
+import { useSelector } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
 import { AlertCircleIcon, Save, Trash } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 export default function BadgeImageUpload({ data, onEdit }: Readonly<{ data?: BadgeStatusApiResponse; onEdit(): void }>) {
   const t = useTranslations();
-  console.log(data);
   const uploadBadgeImageMutation = useMutation({
     mutationFn: (formData: FormData) =>
       runRequest({
@@ -33,6 +34,7 @@ export default function BadgeImageUpload({ data, onEdit }: Readonly<{ data?: Bad
       }),
     onSuccess: () => {
       onEdit();
+      uploadBadgeImageForm.reset();
     },
   });
 
@@ -57,6 +59,13 @@ export default function BadgeImageUpload({ data, onEdit }: Readonly<{ data?: Bad
       onEdit();
     },
   });
+
+  const fileBlob = useSelector(uploadBadgeImageForm.store, (s) => s.values.image);
+
+  const canUpload = useMemo(
+    () => !uploadBadgeImageMutation.isPending && fileBlob != null,
+    [fileBlob, uploadBadgeImageMutation.isPending]
+  );
 
   return (
     <div className="badge-editor__image">
@@ -95,21 +104,33 @@ export default function BadgeImageUpload({ data, onEdit }: Readonly<{ data?: Bad
             uploadBadgeImageForm.handleSubmit();
           }}
         >
-          <div className="flex">
+          <FieldGroup className="mb-3">
             <uploadBadgeImageForm.AppField
               name="image"
               key="image"
-              children={(field) => <field.ImageInputField required requireCrop />}
-            ></uploadBadgeImageForm.AppField>
-            <uploadBadgeImageForm.AppForm>
+              children={(field) => (
+                <field.ImageInputField
+                  required
+                  requireCrop
+                  aspectRatio={FULL_UPLOAD_MAX_WIDTH / FULL_UPLOAD_MAX_HEIGHT}
+                  maxCropWidth={FULL_UPLOAD_MAX_WIDTH}
+                  maxCropHeight={FULL_UPLOAD_MAX_HEIGHT}
+                />
+              )}
+            />
+          </FieldGroup>
+          <uploadBadgeImageForm.AppForm>
+            <div className="float-end">
               <uploadBadgeImageForm.Button
+                className="mr-1"
                 type="submit"
                 form="badge-upload-form"
-                disabled={uploadBadgeImageMutation.isPending}
+                disabled={!canUpload}
                 title={t("common.CRUD.save")}
               >
                 <Save />
                 {t("common.CRUD.save")}
+                {canUpload ? "*" : ""}
               </uploadBadgeImageForm.Button>
               <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
                 <AlertDialogTrigger
@@ -146,8 +167,8 @@ export default function BadgeImageUpload({ data, onEdit }: Readonly<{ data?: Bad
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>
-            </uploadBadgeImageForm.AppForm>
-          </div>
+            </div>
+          </uploadBadgeImageForm.AppForm>
         </form>
       </div>
     </div>

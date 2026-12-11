@@ -5,6 +5,7 @@ import { FieldGroup } from "@/components/ui/field";
 import { BadgeStatusApiResponse, ChangeBadgeInfoApiAction, ChangeBadgeInfoApiData } from "@/lib/api/badge";
 import { CountriesWebCombobox } from "@/lib/api/geo";
 import { ApiErrorResponse, runRequest } from "@/lib/api/networking";
+import { UpdateMetaOptions, useSelector } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
 import { AlertCircleIcon, Save } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -65,9 +66,16 @@ export default function BadgeEditInfo({
     if (!data) {
       return;
     }
-    badgeDataForm.setFieldValue("fursonaName", data.mainBadge!.fursonaName!);
-    badgeDataForm.setFieldValue("locale", data.mainBadge!.locale!);
+    const options: UpdateMetaOptions = {
+      dontUpdateMeta: true,
+      dontValidate: true,
+      dontRunListeners: true,
+    };
+    badgeDataForm.setFieldValue("fursonaName", data.mainBadge!.fursonaName!, options);
+    badgeDataForm.setFieldValue("locale", data.mainBadge!.locale!, options);
   }, [data]);
+
+  const isDirty = useSelector(badgeDataForm.store, (s) => s.isDirty);
 
   return (
     <div className="badge-editor__info">
@@ -121,6 +129,7 @@ export default function BadgeEditInfo({
             >
               <Save />
               {t("common.CRUD.save")}
+              {isDirty && "*"}
             </badgeDataForm.Button>
           </badgeDataForm.AppForm>
         </div>
