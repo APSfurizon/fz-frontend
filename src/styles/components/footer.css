@@ -12,7 +12,7 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
+.dark {
   img.footer__social-logo {
     filter: invert(1);
   }
