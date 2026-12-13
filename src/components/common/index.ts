@@ -25,6 +25,7 @@ import { Accordion } from "../ui/accordion";
 import { Badge } from "../ui/badge";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../ui/collapsible";
 import { ContextMenu } from "../ui/context-menu";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "../ui/empty";
 import { Kbd } from "../ui/kbd";
 import { Separator } from "../ui/separator";
 import { Toast, toast } from "../ui/toast";
@@ -68,6 +69,12 @@ export {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
   Item,
   ItemActions,
   ItemContent,

@@ -8,6 +8,7 @@ import { getTranslations } from "next-intl/server";
 import { cookies } from "next/headers";
 import { BadgeWidget, ReservationWidget } from "./widgets";
 import Countdown from "./widgets/countdown/countdown";
+import FursuitWidget from "./widgets/fursuit/FursuitWidget";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -36,14 +37,22 @@ export default async function ReservationPage() {
     queryFn: ({ signal }) => runRequest({ action: new GetBadgeStatusAction(), cookieStore, signal }),
     staleTime: 10_000,
   });
+  // Fursuit badge data
+  // eslint-disable-next-line @tanstack/query/exhaustive-deps
+  await queryClient.query({
+    queryKey: ["fursuit-widget"],
+    queryFn: ({ signal }) => runRequest({ action: new GetBadgeStatusAction(), cookieStore, signal }),
+    staleTime: 10_000,
+  });
 
   return (
     <>
       <HydrationBoundary state={dehydrate(queryClient)}>
         <div className="widget-container mx-auto grid w-full max-w-7xl gap-3 p-1">
           <h1 className="font-heading mb-3 text-xl font-bold">{t("furpanel.booking.your_booking")}</h1>
-          {reservationData.hasOrder ? <ReservationWidget /> : <Countdown data={reservationData} />}
+          {reservationData.hasOrder ? <ReservationWidget /> : <Countdown />}
           <BadgeWidget />
+          <FursuitWidget />
         </div>
       </HydrationBoundary>
     </>

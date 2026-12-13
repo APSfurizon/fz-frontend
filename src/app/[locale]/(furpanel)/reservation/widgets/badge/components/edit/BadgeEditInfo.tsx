@@ -31,6 +31,7 @@ export default function BadgeEditInfo({
       }),
     onSuccess: () => {
       onEdit();
+      badgeDataForm.reset();
     },
   });
 

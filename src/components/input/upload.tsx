@@ -5,12 +5,7 @@ import FpButton from "@/components/input/fpButton";
 import Modal from "@/components/modal";
 import { MediaData } from "@/lib/api/media";
 import { scaleBlob, VALID_FILE_TYPES, validateImage } from "@/lib/components/upload";
-import {
-  EMPTY_PROFILE_PICTURE_SRC,
-  FULL_UPLOAD_MAX_HEIGHT,
-  FULL_UPLOAD_MAX_WIDTH,
-  PROFILE_UPLOAD_MAX_SIZE,
-} from "@/lib/constants";
+import { EMPTY_PROFILE_PICTURE_SRC, FULL_UPLOAD_MAX_HEIGHT, FULL_UPLOAD_MAX_WIDTH } from "@/lib/constants";
 import { areEquals } from "@/lib/utils";
 import { imageToBlob } from "@/lib/utils/media";
 import "@/styles/components/userUpload.css";
@@ -146,8 +141,8 @@ export default function Upload({
         const isProfile = cropAspectRatio === "square";
         scaleBlob(
           imageBlob,
-          isProfile ? PROFILE_UPLOAD_MAX_SIZE : FULL_UPLOAD_MAX_WIDTH,
-          isProfile ? PROFILE_UPLOAD_MAX_SIZE : FULL_UPLOAD_MAX_HEIGHT
+          isProfile ? FULL_UPLOAD_MAX_WIDTH : FULL_UPLOAD_MAX_WIDTH,
+          isProfile ? FULL_UPLOAD_MAX_WIDTH : FULL_UPLOAD_MAX_HEIGHT
         )
           .then((scaledBlob) => {
             if (previewUrl) URL.revokeObjectURL(previewUrl);

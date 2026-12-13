@@ -1282,6 +1282,20 @@
     },
     "security": {
       "title": "Security"
+    },
+    "fursuit": {
+      "title": "Fursuit",
+      "your_fursuits": "Your fursuits",
+      "no_fursuit": {
+        "title": "Not bringing a suit?",
+        "description": "Select your fursuits you wish to bring to furizon.\nAdd more in your profile settings."
+      },
+      "select_fursuits": {
+        "title": "Select fursuits"
+      },
+      "add_fursuits": {
+        "title": "Add fursuits"
+      }
     }
   },
   "authentication": {
@@ -1680,6 +1694,10 @@
     }
   },
   "not_found": {
-    "title": "Not found"
+    "title": "Not found",
+    "description": "Page not found"
+  },
+  "errors": {
+    "page_not_found": {}
   }
 }

@@ -1281,6 +1281,20 @@
     },
     "security": {
       "title": "Sicurezza"
+    },
+    "fursuit": {
+      "title": "Fursuit",
+      "your_fursuits": "Le tue fursuit",
+      "no_fursuit": {
+        "title": "Non porti una fursuit?",
+        "description": "Seleziona le fursuit che vuoi portare a furizon.\nAggiungile dalle impostazioni del profilo."
+      },
+      "select_fursuits": {
+        "title": "Seleziona fursuit"
+      },
+      "add_fursuits": {
+        "title": "Aggiungi fursuit"
+      }
     }
   },
   "authentication": {
@@ -1679,6 +1693,10 @@
     }
   },
   "not_found": {
-    "title": "Non trovato"
+    "title": "Non trovato",
+    "description": "Pagina non trovata"
+  },
+  "errors": {
+    "page_not_found": {}
   }
 }
