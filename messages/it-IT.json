@@ -1290,7 +1290,8 @@
         "description": "Seleziona le fursuit che vuoi portare a furizon.\nAggiungile dalle impostazioni del profilo."
       },
       "select_fursuits": {
-        "title": "Seleziona fursuit"
+        "title": "Seleziona fursuit",
+        "description": "Puoi portare {max, plural, =1 {una fursuit} other {fino a # fursuit}}"
       },
       "add_fursuits": {
         "title": "Aggiungi fursuit"

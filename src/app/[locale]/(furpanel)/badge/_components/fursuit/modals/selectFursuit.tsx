@@ -51,14 +51,8 @@ export default function SelectFursuitModal(props: Readonly<SelectFursuitProps>) 
   }, [props.open, badgeData]);
 
   return (
-    <Modal
-      open={props.open}
-      onClose={props.onClose}
-      title={t("common.CRUD.select")}
-      icon="SELECT_CHECK_BOX"
-      busy={props.loading}
-    >
-      <div className="horizontal-list flex-wrap gap-4mm">
+    <Modal open={props.open} onClose={props.onClose} title={t("common.CRUD.select")} icon="SELECT_CHECK_BOX" busy={props.loading}>
+      <div className="horizontal-list gap-4mm flex-wrap">
         {badgeData?.fursuits.fursuits.map((fursuitData: FursuitEventData, index: number) => (
           <FursuitCard
             key={index}

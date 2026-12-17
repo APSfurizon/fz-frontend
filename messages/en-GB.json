@@ -1291,7 +1291,8 @@
         "description": "Select your fursuits you wish to bring to furizon.\nAdd more in your profile settings."
       },
       "select_fursuits": {
-        "title": "Select fursuits"
+        "title": "Select fursuits",
+        "description": "You can bring {max, plural, =1 {# one fursuit} other {up to # fursuits}}"
       },
       "add_fursuits": {
         "title": "Add fursuits"

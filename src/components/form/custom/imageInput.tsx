@@ -67,6 +67,7 @@ export function ImageInput({
   };
 
   const onConfirmCrop = () => {
+    if (!selectedFile) return Promise.reject(new Error("No file"));
     cropperRef.current?.cropper.crop();
     return new Promise<Blob>((resolve, reject) => {
       cropperRef.current?.cropper
@@ -80,8 +81,8 @@ export function ImageInput({
         .toBlob((b) => (b ? resolve(b) : reject(new Error("unknown"))), "image/png", 1);
     })
       .then((b: Blob) => {
-        const toConfirm = new File([b], `${selectedFile?.name ?? "file.png"}`.trim(), {
-          type: selectedFile?.type ?? b.type ?? "image/png",
+        const toConfirm = new File([b], selectedFile.name, {
+          type: selectedFile?.type ?? b.type,
           lastModified: Date.now(),
         });
         confirmValue(toConfirm);

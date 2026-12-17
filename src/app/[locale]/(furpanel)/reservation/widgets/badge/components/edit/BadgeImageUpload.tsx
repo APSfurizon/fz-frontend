@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle, Button } from "@/components/common";
+import { Button } from "@/components/common";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -17,16 +17,16 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/dialogs";
-import ErrorMessage from "@/components/errorMessage";
+import ErrorAlert from "@/components/errors/ErrorAlert";
 import { useAppForm } from "@/components/form";
 import { FieldGroup } from "@/components/ui/field";
 import { BadgeStatusApiResponse, DeleteBadgeAction, UploadBadgeAction } from "@/lib/api/badge";
-import { ApiErrorResponse, runRequest } from "@/lib/api/networking";
+import { runRequest } from "@/lib/api/networking";
 import { EMPTY_PROFILE_PICTURE_SRC, FULL_UPLOAD_MAX_HEIGHT, FULL_UPLOAD_MAX_WIDTH } from "@/lib/constants";
 import { useSelector } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
 import { cn } from "cn";
-import { AlertCircleIcon, Info, Save, Trash } from "lucide-react";
+import { Info, Save, Trash } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
@@ -119,24 +119,8 @@ export default function BadgeImageUpload({ data, onEdit }: Readonly<{ data?: Bad
       </div>
 
       <div className="mt-3">
-        {uploadBadgeImageMutation.error && (
-          <Alert variant="destructive" className="mt-3">
-            <AlertCircleIcon />
-            <AlertTitle>{t("common.error")}</AlertTitle>
-            <AlertDescription>
-              <ErrorMessage error={uploadBadgeImageMutation.error as ApiErrorResponse} />
-            </AlertDescription>
-          </Alert>
-        )}
-        {deleteBadgeImageMutation.error && (
-          <Alert variant="destructive" className="mt-3">
-            <AlertCircleIcon />
-            <AlertTitle>{t("common.error")}</AlertTitle>
-            <AlertDescription>
-              <ErrorMessage error={deleteBadgeImageMutation.error as ApiErrorResponse} />
-            </AlertDescription>
-          </Alert>
-        )}
+        <ErrorAlert error={uploadBadgeImageMutation.error} />
+        <ErrorAlert error={deleteBadgeImageMutation.error} />
         <form
           id="badge-upload-form"
           onSubmit={(e) => {
