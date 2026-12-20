@@ -11,6 +11,7 @@ import {
 import { Permissions } from "@/lib/api/permission";
 import { UserDisplayResponse } from "@/lib/api/user";
 import { GALLERY_ENABLED, NOSECOUNT_ENABLED, SCHEDULE_ENABLED } from "@/lib/constants";
+import { BedDouble, IdCardLanyard, Ticket } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import LanguageSelector from "./languageSelector";
@@ -29,15 +30,15 @@ export default function HeaderLinks(props: Readonly<{ userData: UserDisplayRespo
         <NavigationMenuContent>
           {/* TODO: Check if no ticket <NavigationMenuLink>{t("header.links.reservation.links.manage.title")}</NavigationMenuLink> */}
           <NavigationMenuLink render={<Link href="/reservation" />}>
-            <Icon icon="LOCAL_ACTIVITY" />
+            <Ticket />
             {t("header.links.reservation.links.my_booking.title")}
           </NavigationMenuLink>
-          <NavigationMenuLink render={<Link href="/badge" />}>
-            <Icon icon="PERSON_BOOK" />
+          <NavigationMenuLink render={<Link href="/reservation#badge" />}>
+            <IdCardLanyard />
             {t("header.links.reservation.links.badge.title")}
           </NavigationMenuLink>
-          <NavigationMenuLink render={<Link href="/room" />}>
-            <Icon icon="BED" />
+          <NavigationMenuLink render={<Link href="/reservation#accommodation" />}>
+            <BedDouble />
             {t("header.links.reservation.links.room.title")}
           </NavigationMenuLink>
         </NavigationMenuContent>

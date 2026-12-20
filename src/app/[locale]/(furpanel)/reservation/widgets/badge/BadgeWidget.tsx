@@ -24,7 +24,6 @@ import BadgeEdit from "./components/edit/BadgeEdit";
 export default function BadgeWidget() {
   // Translation functions
   const t = useTranslations();
-  //const locale = useLocale();
   const formatter = useFormatter();
 
   const { setUpdateUser } = useUser();
@@ -35,7 +34,7 @@ export default function BadgeWidget() {
     staleTime: 10_000,
   });
 
-  const isPastEndDate = useMemo(() => {
+  const isPastEditThreshold = useMemo(() => {
     if (!query.data) return false;
     const currentDate = new Date();
     const editEndDate = new Date(query.data.badgeEditingDeadline);
@@ -67,12 +66,12 @@ export default function BadgeWidget() {
                 <Alert className="mb-3">
                   <AlertCircleIcon />
                   <AlertTitle>
-                    {isPastEndDate
+                    {isPastEditThreshold
                       ? t("furpanel.badge.messages.badge_edit_deadline_end.title")
                       : t("furpanel.badge.messages.badge_edit_deadline.title")}
                   </AlertTitle>
                   <AlertDescription>
-                    {isPastEndDate
+                    {isPastEditThreshold
                       ? t("furpanel.badge.messages.badge_edit_deadline_end.description", {
                           lockDate: formatter.dateTime(editLockDate),
                         })

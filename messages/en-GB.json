@@ -543,7 +543,7 @@
       "title": "Debug"
     },
     "room": {
-      "title": "Room",
+      "title": "Accommodation",
       "messages": {
         "room_edit_deadline": {
           "title": "Room editing deadline",
@@ -622,7 +622,6 @@
       "actions": {
         "buy_a_room": "Buy a room",
         "upgrade_room": "Upgrade",
-        "create_a_room": "Create a room",
         "refuse": "Refuse",
         "accept": "Accept",
         "rename": "Rename",
@@ -638,15 +637,24 @@
           "shown": "Shown in nosecount",
           "hidden": "Hidden from nosecount"
         },
-        "exchange_room": "Exchange room",
-        "exchange": "Exchange"
+        "exchange": "Exchange",
+        "transfer_room": {
+          "title": "Exchange room"
+        },
+        "create_room": "Create room"
       },
       "your_room": "Your room",
       "or": "or",
       "or_get_invited": "or get invited",
       "no_order": "Please buy a ticket, before.",
-      "no_room": "You don't have a room, yet.",
-      "can_create": "You bought a room, create it in order to personalize it and invite other guests!",
+      "no_room": {
+        "title": "You don't have a room, yet.",
+        "description": "Try grabbing one from the store, or ask room owners to invite you to a room share"
+      },
+      "can_create": {
+        "title": "You bought a room",
+        "description": "Create it in order to personalize it and invite other guests!"
+      },
       "status_owner": "Owner",
       "status_invited": "Invited",
       "room_number_left": "{size, plural, =0 {Room full} =1 {One spot left} other {# spots left}}",
@@ -671,7 +679,8 @@
       "quota_viewer": {
         "available_types": "Available rooms",
         "description": "These are the current available room types that you can claim once your room is confirmed."
-      }
+      },
+      "description": "Get a room or join a room share"
     },
     "user": {
       "title": "User",
@@ -1296,7 +1305,8 @@
       },
       "add_fursuits": {
         "title": "Add fursuits"
-      }
+      },
+      "description": "All the fursuits you've selected to bring to Furizon"
     }
   },
   "authentication": {

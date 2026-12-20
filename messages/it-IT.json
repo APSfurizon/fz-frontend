@@ -543,7 +543,7 @@
       "title": "Debug"
     },
     "room": {
-      "title": "Stanza",
+      "title": "Alloggio",
       "messages": {
         "room_edit_deadline": {
           "title": "Scadenza modifiche stanze",
@@ -622,7 +622,6 @@
       "actions": {
         "buy_a_room": "Acquista stanza",
         "upgrade_room": "Upgrade",
-        "create_a_room": "Crea una stanza",
         "refuse": "Rifiuta",
         "accept": "Accetta",
         "rename": "Rinomina",
@@ -638,15 +637,24 @@
           "shown": "Pubblicata nel nosecount",
           "hidden": "Nascosta dal nosecount"
         },
-        "exchange_room": "Scambia stanza",
-        "exchange": "Scambia"
+        "exchange": "Scambia",
+        "transfer_room": {
+          "title": "Scambia stanza"
+        },
+        "create_room": "Crea la stanza"
       },
       "your_room": "La tua stanza",
       "or": "oppure",
       "or_get_invited": "oppure fatti invitare",
       "no_order": "Prima acquista un biglietto.",
-      "no_room": "Non sei in una stanza, per ora.",
-      "can_create": "Hai comprato una stanza, creala per poterla personalizzare e invitare altri utenti!",
+      "no_room": {
+        "title": "Non sei in una stanza, per ora.",
+        "description": "Prova ad acquistarla dal negozio, o chiedi ad un proprietario di stanza di invitarti a condividerla"
+      },
+      "can_create": {
+        "title": "Hai comprato una stanza",
+        "description": "Creala per poterla personalizzare e invitare altri utenti!"
+      },
       "status_owner": "Gestore",
       "status_invited": "Invitato",
       "room_number_left": "{size, plural, =0 {Stanza piena} =1 {Un posto rimasto} other {# posti liberi}}",
@@ -671,7 +679,8 @@
       "quota_viewer": {
         "available_types": "Stanze disponibili",
         "description": "Queste sono le stanze disponibili che puoi ottenere, una volta confermata la stanza."
-      }
+      },
+      "description": "Ottieni una stanza o entra in una condivisa"
     },
     "user": {
       "title": "Utente",
@@ -1295,7 +1304,8 @@
       },
       "add_fursuits": {
         "title": "Aggiungi fursuit"
-      }
+      },
+      "description": "Tutte le fursuit che hai selezionato da portare a Furizon"
     }
   },
   "authentication": {

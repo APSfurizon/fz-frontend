@@ -432,7 +432,7 @@ export default function RoomPage() {
               <div className="room-invite actions-panel rounded-m">
                 <span className="title small horizontal-list gap-2mm align-items-center">
                   <Icon icon="BEDROOM_PARENT" />
-                  {data.canCreateRoom ? t("furpanel.room.can_create") : t("furpanel.room.no_room")}
+                  {data.canCreateRoom ? t("furpanel.room.can_create.title") : t("furpanel.room.no_room.title")}
                 </span>
                 <div
                   className="horizontal-list justify-content-center align-items-center gap-4mm flex-wrap"
@@ -441,7 +441,7 @@ export default function RoomPage() {
                   {data.canCreateRoom == true ? (
                     <>
                       <FpButton icon="ADD_CIRCLE" busy={actionLoading} onClick={() => createRoom()}>
-                        {t("furpanel.room.actions.create_a_room")}
+                        {t("furpanel.room.actions.create_room")}
                       </FpButton>
                       <span className="title small">{t("furpanel.room.or")}</span>
                       <FpButton
@@ -505,11 +505,7 @@ export default function RoomPage() {
                         className="actions-container horizontal-list gap-4mm flex-space-between flex-wrap"
                         style={{ flexGrow: "1" }}
                       >
-                        <FpButton
-                          icon="EDIT_SQUARE"
-                          onClick={() => promptRoomRename()}
-                          disabled={!data.allowedModifications}
-                        >
+                        <FpButton icon="EDIT_SQUARE" onClick={() => promptRoomRename()} disabled={!data.allowedModifications}>
                           {t("furpanel.room.actions.rename")}
                         </FpButton>
                         <FpButton
@@ -529,9 +525,7 @@ export default function RoomPage() {
                   {data?.currentRoomInfo.guests.map((guest, key) => (
                     <div
                       key={key}
-                      className={
-                        "guest-container vertical-list gap-2mm" + cssClass({ invited: !!!guest.roomGuest.confirmed })
-                      }
+                      className={"guest-container vertical-list gap-2mm" + cssClass({ invited: !!!guest.roomGuest.confirmed })}
                     >
                       <UserPicture size={64} userData={guest.user} showNickname showFlag />
                       {data.currentRoomInfo.roomOwner.userId === guest.user.userId && (
@@ -579,20 +573,14 @@ export default function RoomPage() {
                     </StatusBox>
                   )}
                   {data.currentRoomInfo.board !== Board.NONE && (
-                    <StatusBox status={"normal"}>
-                      {t(`furpanel.booking.items.board_${data.currentRoomInfo.board}`)}
-                    </StatusBox>
+                    <StatusBox status={"normal"}>{t(`furpanel.booking.items.board_${data.currentRoomInfo.board}`)}</StatusBox>
                   )}
                   <div className="spacer" style={{ flexGrow: "300" }}></div>
                   <div className="horizontal-list flex-space-between gap-4mm" style={{ flexGrow: "1" }}>
                     {data.currentRoomInfo.userIsOwner ? (
                       <>
                         {/* Owner actions */}
-                        <FpButton
-                          icon="PERSON_ADD"
-                          disabled={!data.currentRoomInfo.canInvite}
-                          onClick={() => promptRoomInvite()}
-                        >
+                        <FpButton icon="PERSON_ADD" disabled={!data.currentRoomInfo.canInvite} onClick={() => promptRoomInvite()}>
                           {t("furpanel.room.actions.invite")}
                         </FpButton>
                         {data.currentRoomInfo.confirmationSupported && !data.currentRoomInfo.confirmed && (
@@ -792,12 +780,7 @@ export default function RoomPage() {
               })}
             </span>
             <div className="horizontal-list gap-4mm">
-              <FpButton
-                className="danger"
-                icon="CANCEL"
-                busy={modalLoading}
-                onClick={() => setInviteAcceptModalOpen(false)}
-              >
+              <FpButton className="danger" icon="CANCEL" busy={modalLoading} onClick={() => setInviteAcceptModalOpen(false)}>
                 {t("common.cancel")}
               </FpButton>
               <div className="spacer" />
@@ -834,12 +817,7 @@ export default function RoomPage() {
               })}
             </span>
             <div className="horizontal-list gap-4mm">
-              <FpButton
-                className="danger"
-                icon="CANCEL"
-                busy={modalLoading}
-                onClick={() => setInviteRefuseModalOpen(false)}
-              >
+              <FpButton className="danger" icon="CANCEL" busy={modalLoading} onClick={() => setInviteRefuseModalOpen(false)}>
                 {t("common.cancel")}
               </FpButton>
               <div className="spacer" />
@@ -907,12 +885,7 @@ export default function RoomPage() {
               })}
             </span>
             <div className="horizontal-list gap-4mm">
-              <FpButton
-                className="danger"
-                icon="CANCEL"
-                busy={modalLoading}
-                onClick={() => setInviteCancelModalOpen(false)}
-              >
+              <FpButton className="danger" icon="CANCEL" busy={modalLoading} onClick={() => setInviteCancelModalOpen(false)}>
                 {t("common.cancel")}
               </FpButton>
               <div className="spacer"></div>
@@ -1012,7 +985,7 @@ export default function RoomPage() {
       <Modal
         icon="SEND"
         open={exchangeModalOpen}
-        title={t("furpanel.room.actions.exchange_room")}
+        title={t("furpanel.room.actions.transfer_room.title")}
         onClose={() => setExchangeModalOpen(false)}
         busy={modalLoading}
       >

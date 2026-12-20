@@ -15,6 +15,7 @@ import {
   CardHeader,
   CardTitle,
   Item,
+  ItemActions,
   ItemContent,
   ItemDescription,
   ItemMedia,
@@ -43,6 +44,7 @@ import {
   AlertCircleIcon,
   BedDouble,
   CalendarPlus,
+  ChevronRight,
   ConciergeBell,
   Edit,
   ExternalLink,
@@ -400,6 +402,13 @@ export default function ReservationWidget({}: Readonly<ReservationWidgetProps>) 
                         })}
                       </ItemDescription>
                     </ItemContent>
+                    <ItemActions>
+                      <Link href="#accommodation">
+                        <Button variant="outline">
+                          <ChevronRight />
+                        </Button>
+                      </Link>
+                    </ItemActions>
                   </Item>
                 )}
                 {hasBoard && (

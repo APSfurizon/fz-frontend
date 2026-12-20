@@ -3,6 +3,7 @@ import {
   Button,
   Card,
   CardContent,
+  CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
@@ -53,6 +54,7 @@ export default function FursuitWidget() {
             <RandomIcon />
             {t("furpanel.fursuit.title")}
           </CardTitle>
+          <CardDescription>{t("furpanel.fursuit.description")}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-row flex-wrap justify-center gap-4 @md/fursuit:justify-evenly">
           {noFursuit && (

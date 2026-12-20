@@ -1,12 +1,13 @@
 import { GetBadgeStatusAction } from "@/lib/api/badge/rest";
 import { runRequest } from "@/lib/api/networking/main";
 import { BookingOrderApiAction, calculateReservationData } from "@/lib/api/reservation";
+import { RoomInfoApiAction } from "@/lib/api/room";
 import "@/styles/furpanel/booking.css";
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { cookies } from "next/headers";
-import { BadgeWidget, ReservationWidget } from "./widgets";
+import { AccommodationWidget, BadgeWidget, ReservationWidget } from "./widgets";
 import Countdown from "./widgets/countdown/countdown";
 import FursuitWidget from "./widgets/fursuit/FursuitWidget";
 
@@ -44,6 +45,13 @@ export default async function ReservationPage() {
     queryFn: ({ signal }) => runRequest({ action: new GetBadgeStatusAction(), cookieStore, signal }),
     staleTime: 10_000,
   });
+  // Accommodation data
+  // eslint-disable-next-line @tanstack/query/exhaustive-deps
+  await queryClient.query({
+    queryKey: ["accommodation-widget"],
+    queryFn: ({ signal }) => runRequest({ action: new RoomInfoApiAction(), cookieStore, signal }),
+    staleTime: 10_000,
+  });
 
   return (
     <>
@@ -53,6 +61,7 @@ export default async function ReservationPage() {
           {reservationData.hasOrder ? <ReservationWidget /> : <Countdown />}
           <BadgeWidget />
           <FursuitWidget />
+          <AccommodationWidget />
         </div>
       </HydrationBoundary>
     </>

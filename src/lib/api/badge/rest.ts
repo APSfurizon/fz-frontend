@@ -1,15 +1,7 @@
 import { FormDTOBuilder, getData } from "../../components/dataForm";
 import { MediaData } from "../media";
 import { ApiAction, ApiErrorResponse, ApiResponse, RequestType } from "../networking/types";
-import { UserData } from "../user/main";
-import { ChangeBadgeInfoApiData, FursuitListResponse } from "./types";
-
-export interface BadgeStatusApiResponse extends ApiResponse {
-  badgeEditingDeadline: string;
-  mainBadge?: UserData;
-  allowedModifications: boolean;
-  fursuits: FursuitListResponse;
-}
+import { BadgeStatusApiResponse, ChangeBadgeInfoApiData } from "./types";
 
 export class GetBadgeStatusAction extends ApiAction<BadgeStatusApiResponse, ApiErrorResponse> {
   authenticated = true;

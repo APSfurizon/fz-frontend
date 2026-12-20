@@ -28,9 +28,12 @@ export default async function Footer() {
             <a href="https://furizon.net/join-furizon-staff/" target="_blank" rel="noopener noreferrer external">
               {t("common.footer.organizer.volunteers.title")}
             </a>
-            <a href="https://furizon.net/contact/" target="_blank" rel="noopener noreferrer external">
-              {t("common.footer.organizer.contact_us.title")}
-            </a>
+            {/* Show website contact link for non-registered users */}
+            {!user && (
+              <a href="https://furizon.net/contact/" target="_blank" rel="noopener noreferrer external">
+                {t("common.footer.organizer.contact_us.title")}
+              </a>
+            )}
             {user && <a href="mailto:helpdesk@furizon.net">{t("common.footer.organizer.email_us.title")}</a>}
           </div>
           <div className="flex-1"></div>

@@ -1,5 +1,13 @@
 import { MediaData } from "../media";
-import { SponsorType } from "../user/main";
+import { ApiResponse } from "../networking";
+import { SponsorType, UserData } from "../user/main";
+
+export interface BadgeStatusApiResponse extends ApiResponse {
+  badgeEditingDeadline: string;
+  mainBadge?: UserData;
+  allowedModifications: boolean;
+  fursuits: FursuitListResponse;
+}
 
 export interface FursuitDetails {
   id: number;

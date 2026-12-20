@@ -1,4 +1,4 @@
-import { BadgeStatusApiResponse } from "@/lib/api/badge/rest";
+import { BadgeStatusApiResponse } from "@/lib/api/badge";
 import BadgeEditInfo from "./BadgeEditInfo";
 import BadgeImageUpload from "./BadgeImageUpload";
 

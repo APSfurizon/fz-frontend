@@ -20,14 +20,7 @@ function DrawerLink(props: Readonly<DrawerLinkProps>) {
   return (
     <DrawerClose
       nativeButton={false}
-      render={
-        <Link
-          className="text-base no-underline"
-          style={{ textDecoration: "none" }}
-          title={props.text}
-          href={props.href}
-        />
-      }
+      render={<Link className="text-base no-underline" style={{ textDecoration: "none" }} title={props.text} href={props.href} />}
     >
       <Button variant="ghost">
         {props.icon && <>{props.icon}</>}
@@ -47,11 +40,7 @@ export default function DrawerLinks(props: Readonly<{ userData?: UserDisplayResp
         <AccordionItem value="reservation">
           <AccordionTrigger className="text-lg">{t("header.links.reservation.title")}</AccordionTrigger>
           <AccordionContent className="flex flex-col gap-4">
-            <DrawerLink
-              href="/reservation"
-              icon={<Ticket />}
-              text={t("header.links.reservation.links.my_booking.title")}
-            />
+            <DrawerLink href="/reservation" icon={<Ticket />} text={t("header.links.reservation.links.my_booking.title")} />
             <DrawerLink href="/badge" icon={<IdCardLanyard />} text={t("header.links.reservation.links.badge.title")} />
             <DrawerLink href="/room" icon={<BedDouble />} text={t("header.links.reservation.links.room.title")} />
           </AccordionContent>
@@ -60,25 +49,13 @@ export default function DrawerLinks(props: Readonly<{ userData?: UserDisplayResp
           <AccordionTrigger className="text-lg">{t("header.links.convention.title")}</AccordionTrigger>
           <AccordionContent className="flex flex-col gap-4">
             {SCHEDULE_ENABLED && (
-              <DrawerLink
-                href="/schedule"
-                icon={<Calendar />}
-                text={t("header.links.convention.links.schedule.title")}
-              />
+              <DrawerLink href="/schedule" icon={<Calendar />} text={t("header.links.convention.links.schedule.title")} />
             )}
             {GALLERY_ENABLED && (
-              <DrawerLink
-                href="/gallery/explore"
-                icon={<ImageIcon />}
-                text={t("header.links.convention.links.gallery.title")}
-              />
+              <DrawerLink href="/gallery/explore" icon={<ImageIcon />} text={t("header.links.convention.links.gallery.title")} />
             )}
             {NOSECOUNT_ENABLED && (
-              <DrawerLink
-                href="/nosecount"
-                icon={<UserGroup />}
-                text={t("header.links.convention.links.nosecount.title")}
-              />
+              <DrawerLink href="/nosecount" icon={<UserGroup />} text={t("header.links.convention.links.nosecount.title")} />
             )}
           </AccordionContent>
         </AccordionItem>
