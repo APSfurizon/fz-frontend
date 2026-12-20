@@ -88,12 +88,28 @@ export default function BadgeImageUpload({ data, onEdit }: Readonly<{ data?: Bad
   // Can save logic
   const isDirty = useSelector(uploadBadgeImageForm.store, (s) => s.isDirty);
 
-  const canUpload = useMemo(() => !uploadBadgeImageMutation.isPending && isDirty, [isDirty, uploadBadgeImageMutation.isPending]);
+  const canUpload = useMemo(
+    () => !uploadBadgeImageMutation.isPending && isDirty && data?.allowedModifications,
+    [isDirty, uploadBadgeImageMutation.isPending, data]
+  );
 
   return (
     <div className="badge-editor__image">
-      <h2 className="font-heading text-l mb-3 font-bold">{t("furpanel.badge.picture.title")}</h2>
-      <div className="border-border relative rounded-2xl border bg-black">
+      <h2 className="font-heading text-l mb-3 flex items-center font-bold">
+        {t("furpanel.badge.picture.title")}
+        <Popover>
+          <PopoverTrigger render={<Button variant="ghost" />}>
+            <Info />
+          </PopoverTrigger>
+          <PopoverContent align="end">
+            <PopoverHeader>
+              <PopoverTitle>{t("furpanel.badge.messages.what_to_upload.title")}</PopoverTitle>
+              <PopoverDescription>{t("furpanel.badge.messages.what_to_upload.description")}</PopoverDescription>
+            </PopoverHeader>
+          </PopoverContent>
+        </Popover>
+      </h2>
+      <div className="border-border relative rounded-lg border bg-black">
         <Popover>
           <PopoverTrigger
             className={cn("dark absolute right-0 rounded-2xl", !isDirty && "hidden")}
