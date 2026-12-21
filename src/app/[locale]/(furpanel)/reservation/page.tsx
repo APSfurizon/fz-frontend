@@ -1,4 +1,6 @@
+import ErrorAlert from "@/components/errors/ErrorAlert";
 import { GetBadgeStatusAction } from "@/lib/api/badge/rest";
+import { ApiErrorResponse } from "@/lib/api/networking";
 import { runRequest } from "@/lib/api/networking/main";
 import { BookingOrderApiAction, calculateReservationData } from "@/lib/api/reservation";
 import { RoomInfoApiAction } from "@/lib/api/room";
@@ -7,6 +9,7 @@ import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { cookies } from "next/headers";
+import { ERROR_COOKIE_NAME } from "./link/route";
 import { AccommodationWidget, BadgeWidget, ReservationWidget } from "./widgets";
 import Countdown from "./widgets/countdown/countdown";
 import FursuitWidget from "./widgets/fursuit/FursuitWidget";
@@ -22,6 +25,11 @@ export default async function ReservationPage() {
   const cookieStore = await cookies();
   const queryClient = new QueryClient();
   const t = await getTranslations();
+
+  const linkError =
+    cookieStore.has(ERROR_COOKIE_NAME) && cookieStore.get(ERROR_COOKIE_NAME)?.value
+      ? (JSON.parse(cookieStore.get(ERROR_COOKIE_NAME)!.value) as ApiErrorResponse)
+      : null;
 
   // Reservation data
   // eslint-disable-next-line @tanstack/query/exhaustive-deps
@@ -57,6 +65,7 @@ export default async function ReservationPage() {
     <>
       <HydrationBoundary state={dehydrate(queryClient)}>
         <div className="widget-container mx-auto grid w-full max-w-7xl gap-3 p-1">
+          {linkError && <ErrorAlert error={linkError} />}
           <h1 className="font-heading mb-3 text-xl font-bold">{t("furpanel.booking.your_booking")}</h1>
           {reservationData.hasOrder ? <ReservationWidget /> : <Countdown />}
           <BadgeWidget />

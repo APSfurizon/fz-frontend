@@ -692,16 +692,6 @@
         "sessions": "Sessioni attive",
         "user_fursuits": "Fursuit"
       },
-      "linking": {
-        "title": "Recupero ordine",
-        "description": "Attendi mentre colleghiamo l'ordine al tuo account...",
-        "errors": {
-          "SERVER_ERROR": "Errore con il server. Per favore, riprovare o contatta il supporto se il problema persiste.",
-          "ORDER_SECRET_NOT_MATCH": "Il codice di verifica dell'ordine non è corretto. Sei sicuro che questo sia il tuo ordine?",
-          "ORDER_MULTIPLE_DONE": "Potresti aver effettuato più ordini. Contatta il supporto per sistemare la situazione.",
-          "ORDER_NOT_FOUND": "Ordine non trovato. Contatta il supporto per sistemare la situazione."
-        }
-      },
       "sessions": {
         "actions": {
           "terminate_all_sessions": "Termina tutte",

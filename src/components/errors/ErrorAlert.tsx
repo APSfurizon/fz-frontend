@@ -1,3 +1,4 @@
+"use client";
 import { Alert, AlertDescription, AlertTitle } from "@/components/common";
 import ErrorMessage from "@/components/errorMessage";
 import { ApiErrorResponse } from "@/lib/api/networking";

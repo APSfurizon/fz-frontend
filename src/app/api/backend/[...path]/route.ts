@@ -31,6 +31,7 @@ async function handler(method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "OP
   // Get cookies
   const headers = new Headers();
   // Real ip
+  // TODO: Check if the reverse proxy actually sends this header
   const clientIp = request.headers.get("x-forwarded-for") ?? request.headers.get("x-real-ip");
   if (clientIp) headers.append("X-Forwarded-For", clientIp);
   /** The cookie token */

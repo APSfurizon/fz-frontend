@@ -12,14 +12,7 @@ import { SelectItem } from "../../components/fpSelect";
 import { buildSearchParams, setCookie } from "../../utils";
 import { MediaData } from "../media";
 import { runRequest } from "../networking/main";
-import {
-  ApiAction,
-  ApiErrorResponse,
-  ApiRequest,
-  ApiResponse,
-  RequestType,
-  SimpleApiResponse,
-} from "../networking/types";
+import { ApiAction, ApiErrorResponse, ApiRequest, ApiResponse, RequestType, SimpleApiResponse } from "../networking/types";
 
 export interface UserSearchResult extends Partial<AutoInputSearchResult> {
   propic?: MediaData;
@@ -303,11 +296,7 @@ export class UpdatePersonalInfoDTOBuilder implements FormDTOBuilder<UserPersonal
   };
 }
 
-export class UpdatePersonalInfoAdminFormAction extends FormApiAction<
-  UserPersonalInfo,
-  SimpleApiResponse,
-  ApiErrorResponse
-> {
+export class UpdatePersonalInfoAdminFormAction extends FormApiAction<UserPersonalInfo, SimpleApiResponse, ApiErrorResponse> {
   method = RequestType.POST;
   authenticated = true;
   dtoBuilder = new UpdatePersonalInfoDTOBuilder();
