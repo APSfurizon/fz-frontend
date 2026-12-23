@@ -17,6 +17,7 @@ import { Crown, Hourglass } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useAccommodation } from "../../AccommodationWidget";
 import EditRoomName from "./EditRoomName";
+import InviteRoommate from "./InviteRoommate";
 
 export function Roommate({ data, isOwner = false }: Readonly<{ data: RoomGuestHeader; isOwner?: boolean }>) {
   const t = useTranslations();
@@ -48,7 +49,9 @@ export function Roommate({ data, isOwner = false }: Readonly<{ data: RoomGuestHe
 
 export default function RoomView() {
   const t = useTranslations();
-  const { data } = useAccommodation();
+  const { data, hasRoom } = useAccommodation();
+
+  const canInvite = hasRoom && data!.currentRoomInfo.canInvite;
 
   return (
     <Card>
@@ -61,6 +64,7 @@ export default function RoomView() {
         {data?.currentRoomInfo.guests.map((guest, index) => (
           <Roommate key={index} data={guest} isOwner={guest.user.userId === data.currentRoomInfo.roomOwner.userId} />
         ))}
+        {canInvite && <InviteRoommate />}
       </CardContent>
     </Card>
   );

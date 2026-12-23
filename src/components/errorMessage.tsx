@@ -31,11 +31,11 @@ export default function ErrorMessage({ error }: Readonly<{ error?: ApiErrorRespo
       ))}
       {!isEmpty(requestId) && (
         <>
-          <span className="text-xs">
+          <span className="text-xs select-none">
             {t("common.request_id")}&nbsp;
             <a
               title={t("common.util.hoverable")}
-              className="active:bg-accent rounded-sm p-1 hover:text-black dark:hover:text-white"
+              className="active:bg-accent rounded-sm p-1 select-all hover:text-black dark:hover:text-white"
               onClick={(e) => copyContent(e.currentTarget)}
             >
               {requestId}

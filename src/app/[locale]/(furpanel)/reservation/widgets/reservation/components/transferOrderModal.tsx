@@ -12,17 +12,17 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/dialogs";
-import ErrorMessage from "@/components/errorMessage";
+import ErrorAlert from "@/components/errors/ErrorAlert";
 import { useAppForm } from "@/components/form";
 import { WebComboboxConfig } from "@/components/form/custom/webCombobox";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { FieldGroup } from "@/components/ui/field";
-import { ApiErrorResponse, runRequest } from "@/lib/api/networking";
+import { runRequest } from "@/lib/api/networking";
 import { InitOrderExchangeApiAction, OrderExchangeInitApiData } from "@/lib/api/reservation";
 import { GetUserByIdAction, UserSearchAction, UserSearchResult } from "@/lib/api/user";
 import { buildSearchParams } from "@/lib/utils";
 import { useMutation } from "@tanstack/react-query";
-import { AlertCircleIcon, CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import z from "zod";
@@ -143,15 +143,7 @@ export default function TransferOrderModal() {
             <AlertDescription>{t("furpanel.booking.messages.transfer_invite_sent.description")}</AlertDescription>
           </Alert>
         )}
-        {initTransferRequestMutation.isError && (
-          <Alert variant="destructive">
-            <AlertCircleIcon />
-            <AlertTitle>{t("common.error")}</AlertTitle>
-            <AlertDescription>
-              <ErrorMessage error={initTransferRequestMutation.error as ApiErrorResponse} />
-            </AlertDescription>
-          </Alert>
-        )}
+        {initTransferRequestMutation.isError && <ErrorAlert error={initTransferRequestMutation.error} />}
         <form
           ref={formRef}
           id="init-transfer-form"

@@ -21,7 +21,6 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { createContext, useContext, useMemo } from "react";
 import RoomEmpty from "./components/RoomEmpty";
 import TransferRoomModal from "./components/TransferRoomModal";
-import InviteRoommate from "./components/roomView/InviteRoommate";
 import RoomView from "./components/roomView/RoomView";
 
 interface AccommodationContextData {
@@ -67,7 +66,6 @@ export default function AccommodationWidget() {
   const hasRoom = !!query.data && !!query.data.currentRoomInfo;
   const canTransfer = !!query.data?.exchangeSupported && (query.data?.canCreateRoom || !!query.data?.currentRoomInfo);
   const hasRoomTypeName = hasRoom && Object.keys(query.data.currentRoomInfo.roomData.roomTypeNames).length > 0;
-  const canInvite = hasRoom && query.data.currentRoomInfo.canInvite;
 
   return (
     <div className="accommodation-widget @container/widget" id="accommodation">
@@ -129,7 +127,6 @@ export default function AccommodationWidget() {
               </>
             )}
             <div className="grow"></div>
-            {canInvite && <InviteRoommate />}
             {hasRoom && canTransfer && <TransferRoomModal />}
           </CardFooter>
         </AccommodationContext.Provider>

@@ -1,7 +1,7 @@
 import { Button } from "@/components/common";
-import ErrorMessage from "@/components/errorMessage";
+import ErrorAlert from "@/components/errors/ErrorAlert";
 import { useAppForm } from "@/components/form";
-import { ApiErrorResponse, runRequest } from "@/lib/api/networking";
+import { runRequest } from "@/lib/api/networking";
 import { RoomRenameAction, RoomRenameData } from "@/lib/api/room";
 import { useSelector } from "@tanstack/react-form";
 import { useMutation } from "@tanstack/react-query";
@@ -72,7 +72,7 @@ export default function EditRoomName() {
 
   return (
     <>
-      {editRoomNameMutation.error && <ErrorMessage error={editRoomNameMutation.error as ApiErrorResponse} />}
+      {editRoomNameMutation.error && <ErrorAlert error={editRoomNameMutation.error} />}
       <form
         id="edit-room-name"
         className="flex gap-1"

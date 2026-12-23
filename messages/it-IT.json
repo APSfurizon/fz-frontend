@@ -588,6 +588,10 @@
         "exchange_invite_sent": {
           "description": "Verrete contattati via email per confermare lo scambio.",
           "title": "Invito inviato"
+        },
+        "room_share_invite_sent": {
+          "title": "Invito inviato",
+          "description": "GLi utenti invitati riceveranno una notifica e dovranno accettare l'invito per unirsi alla stanza."
         }
       },
       "errors": {
@@ -628,7 +632,17 @@
         "refuse": "Rifiuta",
         "accept": "Accetta",
         "rename": "Rinomina",
-        "invite": "Invita",
+        "invite": {
+          "title": "Invita",
+          "description": "Seleziona i tuoi amici per invitarli a condividere la stanza. Al momento puoi invitare {num, plural, =1 {una persona} other {# persone}}.",
+          "input": {
+            "user_ids": {
+              "validation": {
+                "empty": "Cerca le persone da invitare nella stanza"
+              }
+            }
+          }
+        },
         "create": "Crea",
         "delete": "Elimina",
         "kick": "Rimuovi ospite",

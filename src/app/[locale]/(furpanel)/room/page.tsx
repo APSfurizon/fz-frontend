@@ -581,7 +581,7 @@ export default function RoomPage() {
                       <>
                         {/* Owner actions */}
                         <FpButton icon="PERSON_ADD" disabled={!data.currentRoomInfo.canInvite} onClick={() => promptRoomInvite()}>
-                          {t("furpanel.room.actions.invite")}
+                          {t("furpanel.room.actions.invite.title")}
                         </FpButton>
                         {data.currentRoomInfo.confirmationSupported && !data.currentRoomInfo.confirmed && (
                           <FpButton
@@ -701,7 +701,7 @@ export default function RoomPage() {
 
       {/* Invite modal */}
       <Modal
-        title={t("furpanel.room.actions.invite")}
+        title={t("furpanel.room.actions.invite.title")}
         icon="PERSON_ADD"
         open={inviteModalOpen}
         onClose={() => setInviteModalOpen(false)}

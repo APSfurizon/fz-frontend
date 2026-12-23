@@ -588,6 +588,10 @@
         "exchange_invite_sent": {
           "description": "You will both be contacted via email to confirm the exchange.",
           "title": "Invite sent"
+        },
+        "room_share_invite_sent": {
+          "title": "Invite sent",
+          "description": "Invited users will receive a notification and must accept the invitation in order to join the room share."
         }
       },
       "errors": {
@@ -628,7 +632,17 @@
         "refuse": "Refuse",
         "accept": "Accept",
         "rename": "Rename",
-        "invite": "Invite",
+        "invite": {
+          "title": "Invite",
+          "description": "Select your friends to invite them to the room share. You can currently invite {num, plural, =1 {one person} other {# people}}.",
+          "input": {
+            "user_ids": {
+              "validation": {
+                "empty": "Search for the people to invite to your room"
+              }
+            }
+          }
+        },
         "create": "Create",
         "delete": "Delete",
         "kick": "Kick user",

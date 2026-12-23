@@ -152,6 +152,12 @@ export class RoomInviteFormAction extends FormApiAction<RoomInviteApiData, RoomI
   urlAction = "room/invite";
 }
 
+export class RoomInviteAction extends ApiAction<RoomInviteResponse, ApiErrorResponse> {
+  method = RequestType.POST;
+  authenticated = true;
+  urlAction = "room/invite";
+}
+
 /**
  * Room invitation management
  */
