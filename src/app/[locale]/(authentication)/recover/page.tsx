@@ -1,40 +1,43 @@
 "use client";
-import { useModalUpdate } from "@/components/context/modalProvider";
-import ErrorMessage from "@/components/errorMessage";
-import useTitle from "@/components/hooks/useTitle";
+import SuccessAlert from "@/components/errors/SuccessAlert";
+import { useAppForm } from "@/components/form";
 import Icon from "@/components/icon";
-import DataForm from "@/components/input/dataForm";
-import FpButton from "@/components/input/fpButton";
-import FpInput from "@/components/input/fpInput";
-import NoticeBox, { NoticeTheme } from "@/components/noticeBox";
-import { RecoverFormAction } from "@/lib/api/authentication/recover";
-import { ApiErrorResponse } from "@/lib/api/networking/types";
+import { FieldGroup } from "@/components/ui/field";
+import { ResetPasswordAction, ResetPasswordApiData } from "@/lib/api/authentication/recover";
+import { runRequest } from "@/lib/api/networking";
 import "@/styles/authentication/login.css";
+import { useMutation } from "@tanstack/react-query";
+import { Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import z from "zod";
 
 export default function Login() {
   const t = useTranslations();
-  const [success, setSuccess] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const { showModal } = useModalUpdate();
   const params = useSearchParams();
 
-  const onLoading = () => {
-    setSuccess(false);
-  };
+  const resetPasswordMutation = useMutation({
+    mutationFn: (data: ResetPasswordApiData) =>
+      runRequest({
+        action: new ResetPasswordAction(),
+        body: data,
+      }),
+  });
 
-  const manageError = (err: ApiErrorResponse) => {
-    showModal(t("common.error"), <ErrorMessage error={err} />, "ERROR");
-  };
-
-  const manageSuccess = () => {
-    setSuccess(true);
-  };
-
-  useTitle(t("authentication.recover.title"));
+  const resetPasswordForm = useAppForm({
+    defaultValues: {
+      email: "",
+    },
+    validators: {
+      onChange: z.object({
+        email: z.email(),
+      }),
+    },
+    onSubmit: ({ value }) => {
+      resetPasswordMutation.mutate(value);
+    },
+  });
 
   return (
     <>
@@ -47,37 +50,52 @@ export default function Login() {
         </span>
       </div>
       <p className="color-subtitle title small">{t("authentication.recover.instruction")}</p>
-      {success && (
-        <NoticeBox theme={NoticeTheme.Success} title={t("authentication.recover.messages.email_success.title")}>
-          {t("authentication.recover.messages.email_success.description")}
-        </NoticeBox>
-      )}
-      <DataForm
-        className="vertical-list login-form"
-        busy={loading}
-        setBusy={setLoading}
-        onSuccess={manageSuccess}
-        action={new RecoverFormAction()}
-        onFail={(err) => manageError(err)}
-        onBeforeSubmit={onLoading}
-        hideSave
-      >
-        <FpInput
-          fieldName="email"
-          required
-          inputType="email"
-          label={t("authentication.recover.input.email.label")}
-          placeholder={t("authentication.login.placeholder_email")}
+      {resetPasswordMutation.isSuccess && (
+        <SuccessAlert
+          className="my-3"
+          title={t("authentication.recover.messages.email_success.title")}
+          description={t("authentication.recover.messages.email_success.description")}
         />
-        <div className="horizontal-list justify-content-center">
-          <FpButton type="submit" icon="MAIL">
-            {t("authentication.recover.actions.send_verification")}
-          </FpButton>
+      )}
+      <form
+        id="reset-password-form"
+
+        onSubmit={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          // eslint-disable-next-line @typescript-eslint/no-floating-promises
+          resetPasswordForm.handleSubmit();
+        }}
+      >
+        <FieldGroup className="mb-6">
+          <resetPasswordForm.AppField
+            name="email"
+            children={(field) => (
+              <field.TextField
+                type="email"
+                autoComplete="email"
+                label={t("authentication.recover.input.email.label")}
+                placeholder={t("authentication.recover.input.email.placeholder")}
+              />
+            )}
+          />
+        </FieldGroup>
+        <div className="flex items-center justify-between">
+          <Link
+            style={{ width: "100%" }}
+            href={`/login?${params.toString()}`}
+            className="suggestion title small color-subtitle underlined"
+          >
+            {t("common.back")}
+          </Link>
+          <resetPasswordForm.AppForm>
+            <resetPasswordForm.Button type="submit" form="reset-password-form" disabled={resetPasswordMutation.isPending}>
+              <Send />
+              {t("authentication.recover.actions.send_verification")}
+            </resetPasswordForm.Button>
+          </resetPasswordForm.AppForm>
         </div>
-      </DataForm>
-      <Link href={`/login?${params.toString()}`} className="suggestion title small center color-subtitle underlined">
-        {t("common.back")}
-      </Link>
+      </form>
     </>
   );
 }

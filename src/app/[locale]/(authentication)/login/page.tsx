@@ -10,6 +10,7 @@ import { runRequest } from "@/lib/api/networking";
 import { PASSWORD_MINIMUM_SIZE } from "@/lib/constants";
 import "@/styles/authentication/login.css";
 import { useMutation } from "@tanstack/react-query";
+import { LogIn } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -124,7 +125,7 @@ export default function Login() {
           </Link>
           <loginForm.AppForm>
             <loginForm.Button type="submit" form="login-form" disabled={loginMutation.isPending}>
-              <Icon icon="KEY" data-icon="inline-end" />
+              <LogIn />
               Login
             </loginForm.Button>
           </loginForm.AppForm>

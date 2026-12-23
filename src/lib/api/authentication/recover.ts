@@ -1,24 +1,13 @@
 import { FormApiAction, FormDTOBuilder, getData } from "../../components/dataForm";
-import { ApiErrorResponse } from "../networking/types";
-import { RequestType } from "../networking/types";
+import { ApiAction, ApiErrorResponse, RequestType } from "../networking/types";
 
-export interface RecoverApiData {
+export interface ResetPasswordApiData {
   email?: string;
 }
 
-export class RecoverDTOBuilder implements FormDTOBuilder<RecoverApiData> {
-  mapToDTO = (data: FormData) => {
-    const toReturn: RecoverApiData = {
-      email: getData(data, "email")?.toString(),
-    };
-    return toReturn;
-  };
-}
-
-export class RecoverFormAction extends FormApiAction<RecoverApiData, boolean, ApiErrorResponse> {
+export class ResetPasswordAction extends ApiAction<boolean, ApiErrorResponse> {
   method = RequestType.POST;
   authenticated = true;
-  dtoBuilder = new RecoverDTOBuilder();
   urlAction = "authentication/pw/reset";
 }
 

@@ -1,4 +1,3 @@
-import Icon from "@/components/icon";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   NavigationMenuContent,
@@ -7,6 +6,7 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 import { UserData } from "@/lib/api/user";
+import { LogOut, User } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 export function getUsernameFallback(name: string) {
@@ -42,11 +42,11 @@ export default function UserDropDown({ userData }: Readonly<{ userData?: UserDat
       </NavigationMenuTrigger>
       <NavigationMenuContent>
         <NavigationMenuLink href="/user">
-          <Icon icon="PERSON" />
+          <User />
           {t("header.links.user.title")}
         </NavigationMenuLink>
         <NavigationMenuLink href="/logout">
-          <Icon icon="LOGOUT" />
+          <LogOut />
           {t("header.links.logout.title")}
         </NavigationMenuLink>
       </NavigationMenuContent>

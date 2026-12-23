@@ -11,7 +11,7 @@ import {
 import { Permissions } from "@/lib/api/permission";
 import { UserDisplayResponse } from "@/lib/api/user";
 import { GALLERY_ENABLED, NOSECOUNT_ENABLED, SCHEDULE_ENABLED } from "@/lib/constants";
-import { BedDouble, IdCardLanyard, Ticket } from "lucide-react";
+import { BedDouble, IdCardLanyard, LogIn, Ticket } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import LanguageSelector from "./languageSelector";
@@ -83,7 +83,7 @@ export default function HeaderLinks(props: Readonly<{ userData: UserDisplayRespo
       {!userDisplay && (
         <NavigationMenuItem>
           <NavigationMenuLink render={<Link href="/login" />}>
-            <Icon icon="KEY" />
+            <LogIn />
             {t("header.links.login.title")}
           </NavigationMenuLink>
         </NavigationMenuItem>
