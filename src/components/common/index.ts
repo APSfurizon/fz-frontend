@@ -19,7 +19,18 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemFooter,
+  ItemGroup,
+  ItemHeader,
+  ItemMedia,
+  ItemSeparator,
+  ItemTitle,
+} from "@/components/ui/item";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Accordion } from "../ui/accordion";
 import { Badge } from "../ui/badge";
@@ -79,7 +90,11 @@ export {
   ItemActions,
   ItemContent,
   ItemDescription,
+  ItemFooter,
+  ItemGroup,
+  ItemHeader,
   ItemMedia,
+  ItemSeparator,
   ItemTitle,
   Kbd,
   Separator,

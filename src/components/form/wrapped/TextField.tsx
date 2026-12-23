@@ -16,6 +16,7 @@ export default function TextField(props: Readonly<TextFieldProps>) {
     <Field data-invalid={isInvalid}>
       {props.label && <FieldLabel htmlFor={field.name}>{props.label}</FieldLabel>}
       <Input
+        className={props.className}
         id={field.name}
         name={field.name}
         value={field.state.value}

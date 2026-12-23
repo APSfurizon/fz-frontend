@@ -118,7 +118,7 @@ export default function BadgeEditInfo({
                 placeholder={t("furpanel.badge.details.form.locale.placeholder")}
               />
             )}
-          ></badgeDataForm.AppField>
+          />
         </FieldGroup>
         <div className="float-end mt-3">
           <badgeDataForm.AppForm>

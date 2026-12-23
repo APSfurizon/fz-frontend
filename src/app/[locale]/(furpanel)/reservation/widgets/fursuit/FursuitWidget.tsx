@@ -50,7 +50,7 @@ export default function FursuitWidget() {
     <div className="fursuit-widget @container/fursuit" id="fursuit">
       <Card>
         <CardHeader>
-          <CardTitle className="flex gap-2">
+          <CardTitle className="font-heading flex gap-2">
             <RandomIcon />
             {t("furpanel.fursuit.title")}
           </CardTitle>

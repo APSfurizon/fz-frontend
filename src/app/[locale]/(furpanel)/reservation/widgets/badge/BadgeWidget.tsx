@@ -53,7 +53,7 @@ export default function BadgeWidget() {
     <div className="badge-widget @container/widget" id="badge">
       <Card>
         <CardHeader>
-          <CardTitle className="flex gap-2">
+          <CardTitle className="font-heading flex gap-2">
             <IdCard />
             {t("furpanel.badge.title")}
           </CardTitle>

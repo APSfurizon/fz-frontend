@@ -217,7 +217,12 @@ export default function NosecountPage({ params }: { params: Promise<{ slug: stri
                           </div>
                           <div key={`rgl-${hi}-${rti}-${ri}`} className="room-guests gap-2mm">
                             {room.guests.map((guest, ui) => (
-                              <NosecountAttendee key={`rgl-${hi}-${rti}-${ri}-${ui}`} data={guest.user} />
+                              <NosecountAttendee
+                                key={`rgl-${hi}-${rti}-${ri}-${ui}`}
+                                data={guest.user}
+                                roleNames={guest.roleNames}
+                                roles={roomsData.roles}
+                              />
                             ))}
                           </div>
                         </div>
@@ -230,7 +235,13 @@ export default function NosecountPage({ params }: { params: Promise<{ slug: stri
           </div>
           <div className="user-list gap-4mm">
             {roomsData.roomlessFurs.map((data, index) => (
-              <NosecountAttendee key={`rf-${index}`} data={data.user} extraDays={data.extraDays} />
+              <NosecountAttendee
+                key={`rf-${index}`}
+                data={data.user}
+                extraDays={data.extraDays}
+                roleNames={data.roleNames}
+                roles={roomsData.roles}
+              />
             ))}
           </div>
           {/* Rendering daily furs */}

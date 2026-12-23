@@ -32,7 +32,10 @@ export interface RoleBaseData {
   displayName?: string | null;
   showInAdminCount: boolean;
   roleAdmincountPriority: number;
+  color: string;
 }
+
+export type NosecountRole = Omit<RoleBaseData, "roleId" | "showInAdminCount" | "roleAdmincountPriority">;
 
 export interface RoleData extends RoleBaseData {
   enabledPermissions: string[];
@@ -115,6 +118,7 @@ export function roleToOutput(view: RoleData): RoleOutputData {
       };
     }),
     roleAdmincountPriority: view.roleAdmincountPriority,
+    color: view.color,
   };
 }
 

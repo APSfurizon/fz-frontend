@@ -1,4 +1,4 @@
-import { BadgeStatusApiResponse } from "@/lib/api/badge/rest";
+import { BadgeStatusApiResponse } from "@/lib/api/badge";
 import { createContext, useContext } from "react";
 
 interface BadgeContextType {

@@ -134,7 +134,7 @@ export default function TransferRoomModal() {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("furpanel.room.actions.transfer_room.title")}</DialogTitle>
-          <DialogDescription>{t("furpanel.booking.messages.transfer_explanation")}</DialogDescription>
+          <DialogDescription>{t("furpanel.room.actions.transfer_room.description")}</DialogDescription>
         </DialogHeader>
         {initTransferRequestMutation.isSuccess && (
           <Alert className="text-green-700 dark:text-green-200">

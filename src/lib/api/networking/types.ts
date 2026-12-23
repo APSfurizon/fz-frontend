@@ -34,11 +34,7 @@ export interface ApiErrorResponse extends ApiResponse, Error {
   errors: ApiError[];
 }
 
-export function createApiErrorResponse(params: {
-  status?: number;
-  requestId?: string;
-  errors: ApiError[];
-}): ApiErrorResponse {
+export function createApiErrorResponse(params: { status?: number; requestId?: string; errors: ApiError[] }): ApiErrorResponse {
   return {
     status: params.status,
     requestId: params.requestId,
@@ -76,10 +72,10 @@ export abstract class ApiAction<U extends ApiResponse | boolean | Response, V ex
 /**
  * Describes an api endpoint to the mobile app server
  */
-export abstract class MobileApiAction<
-  U extends ApiResponse | boolean | Response,
-  V extends ApiErrorResponse,
-> extends ApiAction<U, V> {
+export abstract class MobileApiAction<U extends ApiResponse | boolean | Response, V extends ApiErrorResponse> extends ApiAction<
+  U,
+  V
+> {
   readonly authenticated: boolean = false;
   readonly endpoint = Endpoint.MOBILE;
 }

@@ -227,7 +227,9 @@
     },
     "input": {
       "validation_fail": "Valore non valido",
-      "field_required": "Campo richiesto"
+      "field_required": "Campo richiesto",
+      "max_length": "Il campo può essere di massimo {num, plural, =1 {un carattere} other {# caratteri}}",
+      "min_length": "Il campo deve essere almeno di {num, plural, =1 {un carattere} other {# caratteri}}"
     },
     "table": {
       "filter": {
@@ -354,7 +356,7 @@
           "label": "Destinatario",
           "placeholder": "Cerca un destinatario",
           "validation": {
-            "empty": "Seleziona un destinatario per il trasferimento dell'ordine",
+            "empty": "Seleziona un destinatario per il trasferimento",
             "numeric": "L'id del destinatario deve essere un numero"
           }
         }
@@ -597,7 +599,8 @@
       "input": {
         "rename_new_name": {
           "label": "Nuovo nome",
-          "placeholder": "Inserisci un nuovo nome stanza"
+          "placeholder": "Inserisci un nuovo nome stanza",
+          "regex_fail": "Lunghezza tra 4 e 63 caratteri. Permette lettere, numeri e simboli semplici"
         },
         "invite": {
           "label": "Invita qualcuno in stanza",
@@ -639,7 +642,8 @@
         },
         "exchange": "Scambia",
         "transfer_room": {
-          "title": "Scambia stanza"
+          "title": "Trasferisci stanza",
+          "description": "Puoi cedere la tua stanza a un altro utente, mantenendo il biglietto. Una volta selezionato il destinatario, riceverete un'email per confermare il trasferimento."
         },
         "create_room": "Crea la stanza"
       },

@@ -227,7 +227,9 @@
     },
     "input": {
       "validation_fail": "Value not valid",
-      "field_required": "Field required"
+      "field_required": "Field required",
+      "min_length": "The field must be of at least {num, plural, =1 {one character} other {# characters}}",
+      "max_length": "The field can be of {num, plural, =1 {one character} other {# characters}} max"
     },
     "table": {
       "filter": {
@@ -354,7 +356,7 @@
           "label": "Recipient",
           "placeholder": "Search for a user",
           "validation": {
-            "empty": "Select a recipient for the order transfer",
+            "empty": "Select a recipient for the transfer",
             "numeric": "The recipient's id must be a number"
           }
         }
@@ -597,7 +599,8 @@
       "input": {
         "rename_new_name": {
           "label": "New name",
-          "placeholder": "Enter a new room name"
+          "placeholder": "Enter a new room name",
+          "regex_fail": "Must be between 4 and 63 characters. Only letters, numbers and simple symbols are allowed"
         },
         "invite": {
           "label": "Invite someone in your room",
@@ -639,7 +642,8 @@
         },
         "exchange": "Exchange",
         "transfer_room": {
-          "title": "Exchange room"
+          "title": "Transfer room",
+          "description": "You can give up your room to another user, retaining the registration. Once you've selected a recipient, you will both receive an email to confirm such transfer."
         },
         "create_room": "Create room"
       },

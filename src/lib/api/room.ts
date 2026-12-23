@@ -99,6 +99,12 @@ export class RoomRenameDTOBuilder implements FormDTOBuilder<RoomRenameData> {
   };
 }
 
+export class RoomRenameAction extends ApiAction<ApiResponse, ApiErrorResponse> {
+  method = RequestType.POST;
+  authenticated = true;
+  urlAction = "room/change-name";
+}
+
 export class RoomRenameFormAction extends FormApiAction<RoomRenameData, ApiResponse, ApiErrorResponse> {
   method = RequestType.POST;
   authenticated = true;

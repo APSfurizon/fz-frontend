@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import { TranslatableString } from "../translations";
+import { NosecountRole } from "./admin/role";
 import { FursuitDetails } from "./badge/types";
 import { ApiAction, ApiErrorResponse, ApiResponse, RequestType } from "./networking/types";
 import { RoomData } from "./room";
@@ -31,16 +32,11 @@ export class SponsorCountApiAction extends ApiAction<SponsorCountResponse, ApiEr
   urlAction = "counts/sponsors";
 }
 
-export interface RoomGuestData {
-  user: UserData;
-  extraDays?: ExtraDays;
-}
-
 export interface NoseRoomDetails {
   id: number;
   roomName: string;
   roomExtraDays: ExtraDays;
-  guests: RoomGuestData[];
+  guests: NosecountAttendee[];
 }
 
 export interface NoseRoomHeader {
@@ -54,14 +50,16 @@ export interface HotelData {
   roomTypes: NoseRoomHeader[];
 }
 
-export interface RoomlessFur {
+export interface NosecountAttendee {
   user: UserData;
   extraDays: ExtraDays;
+  roleNames: string[];
 }
 
 export interface NoseCountResponse extends ApiResponse {
+  roles: Record<string, NosecountRole>;
   hotels: HotelData[];
-  roomlessFurs: RoomlessFur[];
+  roomlessFurs: NosecountAttendee[];
   dailyFurs: Record<string, UserData[]>;
 }
 
