@@ -115,9 +115,7 @@ export default function SecurityIncidentsPage() {
         }));
 
         if (history) {
-          setHistoryReports(
-            [...(mappedReports ?? []), ...(mappedDisabled ?? [])].sort((a, b) => (b.data ?? 0) - (a.data ?? 0))
-          );
+          setHistoryReports([...(mappedReports ?? []), ...(mappedDisabled ?? [])].sort((a, b) => (b.data ?? 0) - (a.data ?? 0)));
         } else {
           setReports(mappedReports);
           setDisabledReports(mappedDisabled);
@@ -308,33 +306,29 @@ export default function SecurityIncidentsPage() {
       >
         <div style={{ flex: 1 }}>
           <div className="horizontal-list gap-2mm flex-vertical-center" style={{ flexWrap: "wrap", marginBottom: 4 }}>
-            <span className="title small color-subtitle">{item.textData}</span>
+            <span className="title small text-muted-foreground">{item.textData}</span>
           </div>
           <span className="title normal" style={{ fontWeight: 700, display: "block" }}>
             {item.titolo || t("furpanel.admin.security_management.incidents.untitled")}
           </span>
           {item.from && (
-            <span className="title small color-subtitle" style={{ display: "block", marginTop: 2 }}>
+            <span className="title small text-muted-foreground" style={{ display: "block", marginTop: 2 }}>
               👤 {item.from}
             </span>
           )}
           {item.messaggio && (
-            <span className="title small color-subtitle" style={{ display: "block", marginTop: 2 }}>
+            <span className="title small text-muted-foreground" style={{ display: "block", marginTop: 2 }}>
               {item.messaggio}
             </span>
           )}
         </div>
         <div className="vertical-list gap-2mm" style={{ alignItems: "flex-end", flexShrink: 0 }}>
-          <span className="title small color-subtitle" style={{ whiteSpace: "nowrap" }}>
+          <span className="title small text-muted-foreground" style={{ whiteSpace: "nowrap" }}>
             {t("furpanel.admin.security_management.incidents.messages")} ({messageCount})
           </span>
           <div className="horizontal-list gap-2mm" style={{ justifyContent: "flex-end", flexWrap: "wrap" }}>
-            {item.importante &&
-              !isHistory &&
-              renderBadge(t("furpanel.admin.security_management.incidents.important"), "#f39c12")}
-            {item.sospeso &&
-              !isHistory &&
-              renderBadge(t("furpanel.admin.security_management.incidents.suspended"), "#7f8c8d")}
+            {item.importante && !isHistory && renderBadge(t("furpanel.admin.security_management.incidents.important"), "#f39c12")}
+            {item.sospeso && !isHistory && renderBadge(t("furpanel.admin.security_management.incidents.suspended"), "#7f8c8d")}
             {isHistory && renderBadge(t("furpanel.admin.security_management.incidents.history"), "#8e44ad")}
           </div>
         </div>
@@ -344,8 +338,8 @@ export default function SecurityIncidentsPage() {
 
   const renderReportGroup = (title: string, emptyText: string, list: SecurityIncident[], disabled = false) => (
     <div className="rounded-m vertical-list gap-2mm" style={{ width: "100%", margin: 0, padding: "0.75em" }}>
-      <span className="title normal color-subtitle">{title}</span>
-      {list.length === 0 && <span className="title small color-subtitle">{emptyText}</span>}
+      <span className="title normal text-muted-foreground">{title}</span>
+      {list.length === 0 && <span className="title small text-muted-foreground">{emptyText}</span>}
       {list.map((item) => renderReportCard(item, disabled))}
     </div>
   );
@@ -461,14 +455,13 @@ export default function SecurityIncidentsPage() {
               {item.sospeso &&
                 item.folder !== "cronologia" &&
                 renderBadge(t("furpanel.admin.security_management.incidents.suspended"), "#7f8c8d")}
-              {item.folder === "cronologia" &&
-                renderBadge(t("furpanel.admin.security_management.incidents.history"), "#8e44ad")}
+              {item.folder === "cronologia" && renderBadge(t("furpanel.admin.security_management.incidents.history"), "#8e44ad")}
             </div>
           </div>
-          <span className="title small color-subtitle">
+          <span className="title small text-muted-foreground">
             {t("furpanel.admin.security_management.incidents.reported_by")}: {item.from || "-"}
           </span>
-          <span className="title small color-subtitle" style={{ marginBottom: "0.5em" }}>
+          <span className="title small text-muted-foreground" style={{ marginBottom: "0.5em" }}>
             {item.textData}
           </span>
         </div>
@@ -484,7 +477,7 @@ export default function SecurityIncidentsPage() {
               border: "1px solid #00000030",
             }}
           >
-            <span className="title small color-subtitle">
+            <span className="title small text-muted-foreground">
               {t("furpanel.admin.security_management.incidents.people_involved")}:
             </span>
             <div className="horizontal-list gap-2mm" style={{ flexWrap: "wrap" }}>
@@ -524,7 +517,7 @@ export default function SecurityIncidentsPage() {
                     <span className="title small" style={{ fontWeight: 700 }}>
                       {message.from || "-"}
                     </span>
-                    <span className="title small color-subtitle">{formatReportDate(message.data)}</span>
+                    <span className="title small text-muted-foreground">{formatReportDate(message.data)}</span>
                   </div>
                   {message.messaggio && (
                     <span
@@ -559,7 +552,7 @@ export default function SecurityIncidentsPage() {
             );
           })}
           {(item.messaggi?.length ?? 0) === 0 && (
-            <span className="title small color-subtitle">
+            <span className="title small text-muted-foreground">
               {t("furpanel.admin.security_management.incidents.no_messages")}
             </span>
           )}
@@ -576,7 +569,7 @@ export default function SecurityIncidentsPage() {
                 cropTitle={t("furpanel.admin.security_management.incidents.photo_preview")}
               />
               <div className="vertical-list gap-2mm" style={{ flex: 1 }}>
-                <span className="title small color-subtitle">
+                <span className="title small text-muted-foreground">
                   {t("furpanel.admin.security_management.incidents.add_message")}
                 </span>
                 <textarea
@@ -686,10 +679,7 @@ export default function SecurityIncidentsPage() {
             onChange={(e) => setDetailPeople(e.target.value ?? "")}
             placeholder={t("furpanel.admin.security_management.incidents.people_placeholder")}
           />
-          <label
-            className="horizontal-list gap-2mm flex-vertical-center"
-            style={{ width: "fit-content", marginTop: "0.2em" }}
-          >
+          <label className="horizontal-list gap-2mm flex-vertical-center" style={{ width: "fit-content", marginTop: "0.2em" }}>
             <input
               type="checkbox"
               checked={detailImportant}
@@ -704,10 +694,7 @@ export default function SecurityIncidentsPage() {
             />
             <span className="title small">{t("furpanel.admin.security_management.incidents.mark_important")}</span>
           </label>
-          <label
-            className="horizontal-list gap-2mm flex-vertical-center"
-            style={{ width: "fit-content", marginTop: "0.2em" }}
-          >
+          <label className="horizontal-list gap-2mm flex-vertical-center" style={{ width: "fit-content", marginTop: "0.2em" }}>
             <input
               type="checkbox"
               checked={detailSuspend}
@@ -722,10 +709,7 @@ export default function SecurityIncidentsPage() {
             />
             <span className="title small">{t("furpanel.admin.security_management.incidents.suspend_report")}</span>
           </label>
-          <label
-            className="horizontal-list gap-2mm flex-vertical-center"
-            style={{ width: "fit-content", marginTop: "0.2em" }}
-          >
+          <label className="horizontal-list gap-2mm flex-vertical-center" style={{ width: "fit-content", marginTop: "0.2em" }}>
             <input
               type="checkbox"
               checked={detailHistory}

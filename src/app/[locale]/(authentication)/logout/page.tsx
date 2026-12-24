@@ -1,6 +1,6 @@
 "use client";
-import Icon from "@/components/icon";
 import { useUser } from "@/components/context/userProvider";
+import Icon from "@/components/icon";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -10,7 +10,7 @@ export default function Login() {
   const router = useRouter();
   const { setUserDisplay } = useUser();
   useEffect(() => {
-    setUserDisplay(undefined);
+    setUserDisplay(null);
     router.replace("/login");
   }, []);
 

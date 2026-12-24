@@ -1,8 +1,7 @@
 "use client";
 import { useModalUpdate } from "@/components/context/modalProvider";
 import ErrorMessage from "@/components/errorMessage";
-import useTitle from "@/components/hooks/useTitle";
-import Icon from "@/components/icon";
+import { useAppForm } from "@/components/form";
 import AutoInput from "@/components/input/autoInput";
 import Checkbox from "@/components/input/checkbox";
 import DataForm from "@/components/input/dataForm";
@@ -10,8 +9,8 @@ import FpButton from "@/components/input/fpButton";
 import FpInput from "@/components/input/fpInput";
 import FpSelect from "@/components/input/fpSelect";
 import NoticeBox, { NoticeTheme } from "@/components/noticeBox";
-import { extractPhonePrefix, RegisterFormAction } from "@/lib/api/authentication/register";
-import { AutoInputCountriesManager, AutoInputStatesManager, CountrySearchResult } from "@/lib/api/geo";
+import { checkBirthday, extractPhonePrefix, RegisterFormAction } from "@/lib/api/authentication/register";
+import { AutoInputCountriesManager, AutoInputStatesManager, CountrySearchResult, getAutoInputStates } from "@/lib/api/geo";
 import { ApiErrorResponse } from "@/lib/api/networking/types";
 import { AutoInputGenderManager, AutoInputSexManager, idTypeAnswers, shirtSizeAnswers } from "@/lib/api/user";
 import { AutoInputSearchResult } from "@/lib/components/autoInput";
@@ -19,21 +18,125 @@ import { FormValidationError, getData } from "@/lib/components/dataForm";
 import { inputEntityCodeExtractor, MAX_DATE, MIN_DATE } from "@/lib/components/input";
 import { firstOrUndefined, today } from "@/lib/utils";
 import "@/styles/authentication/register.css";
+import { useSelector } from "@tanstack/react-form";
+import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { redirect, useSearchParams } from "next/navigation";
 import { useCallback, useState } from "react";
+import z from "zod";
 
 const telegramUsernameRegex = /^@?[a-zA-Z0-9_]{5,32}$/i;
 
 export default function Register() {
   const t = useTranslations();
   const [loading, setLoading] = useState(false);
-  const [birthCountry, setBirthCountry] = useState<string | undefined>();
-  const [citizenship, setCitizenship] = useState<string | undefined>();
-  const [residenceCountry, setResidenceCountry] = useState<string>();
   const [phonePrefix, setPhonePrefix] = useState<string>();
   const { showModal } = useModalUpdate();
+
+  const registerForm = useAppForm({
+    defaultValues: {
+      fursonaName: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+      firstName: "",
+      lastName: "",
+      sex: "",
+      gender: "",
+      allergies: "",
+      fiscalCode: null,
+      birthday: "",
+      birthCountry: "",
+      birthRegion: "",
+      birthCity: "",
+      citizenship: "",
+      residenceCountry: "",
+      residenceRegion: "",
+      residenceCity: "",
+      residenceZipCode: "",
+      residenceAddress: "",
+      prefixPhoneNumber: "",
+      phoneNumber: "",
+      telegramUsername: "",
+      idDocumentType: "",
+      idDocumentNumber: "",
+      idDocumentIssuer: "",
+      idDocumentExpiryDate: "",
+      shirtSize: "",
+      tosAccepted: false,
+      privacyAccepted: false,
+    },
+    validators: {
+      onChange: z.object({
+        fursonaName: z
+          .string()
+          .nonempty(t("components.input.field_required"))
+          .regex(/^[\p{L}\p{N}\p{M}_\-/!"'()\[\].,&\\? ]{2,63}$/u, {
+            error: t("authentication.register.form.nickname.regex_fail"),
+          }),
+        email: z.email({ error: t("components.input.email_fail") }),
+        password: z.string().nonempty(t("components.input.field_required")),
+        confirmPassword: z.string().nonempty(t("components.input.field_required")),
+        firstName: z
+          .string()
+          .nonempty(t("components.input.field_required"))
+          .min(2, { error: t("components.input.min_length", { num: 2 }) })
+          .max(128, { error: t("components.input.max_length", { num: 128 }) }),
+        lastName: z
+          .string()
+          .nonempty(t("components.input.field_required"))
+          .min(2, { error: t("components.input.min_length", { num: 2 }) })
+          .max(128, { error: t("components.input.max_length", { num: 128 }) }),
+        sex: z
+          .enum(["M", "m", "F", "f"], { error: t("components.input.validation_fail") })
+          .nonoptional({ error: t("components.input.field_required") }),
+        gender: z
+          .string()
+          .min(4, { error: t("components.input.min_length", { num: 4 }) })
+          .max(64, { error: t("components.input.max_length", { num: 64 }) })
+          .optional(),
+        allergies: z
+          .string()
+          .max(1000, { error: t("components.input.max_length", { num: 1000 }) })
+          .optional(),
+        fiscalCode: z
+          .string()
+          .max(16, { error: t("components.input.max_length", { num: 16 }) })
+          .regex(/^[A-Za-z]{6}\d{2}[A-Za-z]\d{2}[A-Za-z]\d{3}[A-Za-z]$/, {
+            error: t("components.input.validation_fail"),
+          })
+          // TODO: Evaluate in refine
+          .optional(),
+        birthday: z.iso
+          .date({ error: t("components.input.validation_fail") })
+          .nonempty({ error: t("components.input.field_required") })
+          .refine(checkBirthday, {
+            error: t("components.input.validation_fail"),
+          }),
+        tosAccepted: z.boolean().refine((v) => v, { error: t("authentication.register.form.disclaimer_tos.missing") }),
+        privacyAccepted: z
+          .boolean()
+          .refine((v) => v, { error: t("authentication.register.form.disclaimer_data_protection.missing") }),
+      }),
+    },
+  });
+
+  const birthCountry = useSelector(registerForm.store, (s) => s.values.birthCountry);
+  const residenceCountry = useSelector(registerForm.store, (s) => s.values.residenceCountry);
+  const citizenship = useSelector(registerForm.store, (s) => s.values.citizenship);
+
+  const birthRegionQuery = useQuery({
+    queryKey: ["register", "birth", "region", birthCountry],
+    queryFn: () => getAutoInputStates(birthCountry),
+  });
+
+  const residenceRegionQuery = useQuery({
+    queryKey: ["register", "residence", "region", residenceCountry],
+    queryFn: () => getAutoInputStates(residenceCountry),
+  });
+
+  const requiresFiscalCode = [birthCountry, residenceCountry, citizenship].includes("IT");
 
   const params = useSearchParams();
 
@@ -92,18 +195,9 @@ export default function Register() {
 
   const fiscalCodeRequired = [birthCountry, residenceCountry, citizenship].includes("IT");
 
-  useTitle(t("authentication.register.title"));
-
   return (
     <div className="mx-auto w-full max-w-7xl">
-      <div className="horizontal-list gap-4mm justify-content-center">
-        <span className="title-pair">
-          <Icon icon="DESIGN_SERVICES" />
-          <span className="titular bold highlight">furpanel</span>
-          <span> - </span>
-          <span className="titular bold">{t("authentication.register.title").toLowerCase()}</span>
-        </span>
-      </div>
+      <h1 className="font-heading text-md mb-3 font-semibold">{t("authentication.register.title")}</h1>
       <DataForm
         checkFn={checkForm}
         className="vertical-list login-form"
@@ -409,19 +503,13 @@ export default function Register() {
         <Checkbox fieldName="tosAccepted">
           {t.rich("authentication.register.form.disclaimer_tos.label", {
             terms: (chunks) => (
-              <Link
-                target="_blank"
-                href={t("authentication.register.form.disclaimer_tos.link")}
-                className="highlight underlined"
-              >
+              <Link target="_blank" href={t("authentication.register.form.disclaimer_tos.link")} className="highlight underlined">
                 {chunks}
               </Link>
             ),
           })}
         </Checkbox>
-        <Checkbox fieldName="privacyAccepted">
-          {t("authentication.register.form.disclaimer_data_protection.label")}
-        </Checkbox>
+        <Checkbox fieldName="privacyAccepted">{t("authentication.register.form.disclaimer_data_protection.label")}</Checkbox>
         <div className="toolbar-bottom">
           <FpButton type="submit" icon="KEY">
             {t("authentication.register.register")}
@@ -429,7 +517,7 @@ export default function Register() {
         </div>
       </DataForm>
       <div>
-        <Link href={`/login?${params.toString()}`} className="suggestion title small center color-subtitle underlined">
+        <Link href={`/login?${params.toString()}`} className="suggestion title small center text-muted-foreground underlined">
           {t("authentication.register.login_here")}
         </Link>
       </div>

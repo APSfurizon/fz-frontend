@@ -50,18 +50,18 @@ export default function ExchangeConfirm() {
           <Icon className="xx-large" icon="BEDROOM_PARENT" />
           <div className="vertical-list">
             <span className="title horizontal-list align-items-center">{translate(data.roomTypeNames, locale)}</span>
-            <span className="small descriptive color-subtitle">
+            <span className="small descriptive text-muted-foreground">
               {t("furpanel.booking.items.room_capacity", {
                 capacity: data.roomCapacity,
               })}
             </span>
             {extraDays && extraDays !== ExtraDays.NONE && (
-              <span className="small descriptive color-subtitle">
+              <span className="small descriptive text-muted-foreground">
                 {t(`furpanel.booking.items.extra_days_${extraDays}`)}
               </span>
             )}
             {board && board !== Board.NONE && (
-              <span className="small descriptive color-subtitle">{t(`furpanel.booking.items.board_${board}`)}</span>
+              <span className="small descriptive text-muted-foreground">{t(`furpanel.booking.items.board_${board}`)}</span>
             )}
           </div>
         </div>
@@ -210,21 +210,17 @@ export default function ExchangeConfirm() {
                       {ticketData?.isDaily && (
                         <span className="horizontal-list gap-2mm">
                           {t("furpanel.booking.items.daily_days", {
-                            days:
-                              ticketData.dailyDays
-                                ?.map((dt) => formatter.dateTime(dt, { day: "2-digit" }))
-                                .join(", ") ?? "",
+                            days: ticketData.dailyDays?.map((dt) => formatter.dateTime(dt, { day: "2-digit" })).join(", ") ?? "",
                           })}
                         </span>
                       )}
                       {/* Extra days */}
-                      {exchangeData.fullOrderExchange.extraDays &&
-                        exchangeData.fullOrderExchange.extraDays !== "NONE" && (
-                          <span className="horizontal-list gap-2mm">
-                            <Icon icon="CALENDAR_ADD_ON" />
-                            {t(`furpanel.booking.items.extra_days_${exchangeData.fullOrderExchange.extraDays}`)}
-                          </span>
-                        )}
+                      {exchangeData.fullOrderExchange.extraDays && exchangeData.fullOrderExchange.extraDays !== "NONE" && (
+                        <span className="horizontal-list gap-2mm">
+                          <Icon icon="CALENDAR_ADD_ON" />
+                          {t(`furpanel.booking.items.extra_days_${exchangeData.fullOrderExchange.extraDays}`)}
+                        </span>
+                      )}
                       {/* Room */}
                       {exchangeData.fullOrderExchange.room && (
                         <span className="horizontal-list gap-2mm">

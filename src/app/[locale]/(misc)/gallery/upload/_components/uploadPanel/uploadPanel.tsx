@@ -130,7 +130,7 @@ export default function UploadPanel(props: Readonly<UploadPanelProps>) {
                 {option.uploadedCount}
                 {limits.maxUploadsNumberPerEvent ? "/" + limits.maxUploadsNumberPerEvent : ""}
               </span>
-              <Icon icon="IMAGE" className="color-subtitle" containerClassName="margin-left-1mm" />
+              <Icon icon="IMAGE" className="text-muted-foreground" containerClassName="margin-left-1mm" />
             </p>
           )}
         </button>

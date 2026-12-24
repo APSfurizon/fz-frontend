@@ -1,6 +1,6 @@
 import { CountrySearchResult } from "@/lib/api/geo";
 import { FormApiAction, FormDTOBuilder, getData } from "../../components/dataForm";
-import { ApiErrorResponse, ApiResponse, RequestType } from "../networking/types";
+import { ApiAction, ApiErrorResponse, ApiResponse, RequestType } from "../networking/types";
 import { UserPersonalInfo } from "../user/main";
 
 export const extractPhonePrefix = (r?: CountrySearchResult) => {
@@ -66,4 +66,30 @@ export class RegisterFormAction extends FormApiAction<RegisterData, RegisterResp
   authenticated = false;
   dtoBuilder = new RegisterDTOBuilder();
   urlAction = "authentication/register";
+}
+
+export class RegisterAction extends ApiAction<RegisterResponse, ApiErrorResponse> {
+  method = RequestType.POST;
+  authenticated = false;
+  urlAction = "authentication/register";
+}
+
+/**
+ * Checks the current date is:
+ * - Before today
+ * - Not 100 years away
+ * - At least 18 years old
+ * @param date the date string
+ */
+export function checkBirthday(date: string) {
+  const birthDate = new Date(`${date}T00:00:00.000Z`);
+  const today = new Date();
+
+  const minDate = new Date(today);
+  minDate.setUTCFullYear(today.getUTCFullYear() - 100);
+
+  const maxDate = new Date(today);
+  maxDate.setUTCFullYear(today.getUTCFullYear() - 18);
+
+  return birthDate >= minDate && birthDate <= maxDate;
 }

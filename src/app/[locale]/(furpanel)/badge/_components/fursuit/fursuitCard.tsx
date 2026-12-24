@@ -42,7 +42,7 @@ export default function FursuitCard(props: Readonly<FursuitCardProps>) {
         <div className="details vertical-list gap-2mm">
           <div className="vertical-list">
             <span className="title average bold">{props.fursuitEventData.fursuit.name}</span>
-            <span className="title small color-subtitle">{props.fursuitEventData.fursuit.species}</span>
+            <span className="title small text-muted-foreground">{props.fursuitEventData.fursuit.species}</span>
             <hr></hr>
           </div>
           <div className="vertical-list gap-2mm">

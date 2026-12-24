@@ -1,7 +1,7 @@
 // TODO: Check window.history.state
 "use client";
-import { SyntheticEvent, useEffect, useState } from "react";
 import Modal from "@/components/modal";
+import { SyntheticEvent, useEffect, useState } from "react";
 
 type ImagePreviewModalProps = Readonly<{
   imageUrl: string;
@@ -121,7 +121,7 @@ export default function ImagePreviewModal({
               style={{ maxWidth: "100%", maxHeight: "80vh", objectFit: "contain", borderRadius: 8 }}
             />
             {(imageSize || fileSize !== null) && (
-              <span className="title small color-subtitle">
+              <span className="title small text-muted-foreground">
                 {imageSize ? `${imageSize.width} x ${imageSize.height}px` : ""}
                 {imageSize && fileSize !== null ? " • " : ""}
                 {fileSize !== null ? formatFileSize(fileSize) : ""}

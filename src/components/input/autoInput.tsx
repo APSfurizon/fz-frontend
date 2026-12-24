@@ -1,27 +1,13 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 /* TODO: State in effect fixes */
-import {
-  AutoInputChangedParams,
-  AutoInputFilter,
-  AutoInputManager,
-  AutoInputSearchResult,
-} from "@/lib/components/autoInput";
+import { AutoInputChangedParams, AutoInputFilter, AutoInputManager, AutoInputSearchResult } from "@/lib/components/autoInput";
 import { EMPTY_PROFILE_PICTURE_SRC } from "@/lib/constants";
 import { areEquals, isEmpty } from "@/lib/utils";
 import "@/styles/components/autoInput.css";
 import { debounce } from "lodash";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
-import {
-  ChangeEvent,
-  CSSProperties,
-  FocusEvent,
-  HTMLInputTypeAttribute,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from "react";
+import { ChangeEvent, CSSProperties, FocusEvent, HTMLInputTypeAttribute, useEffect, useId, useRef, useState } from "react";
 import Icon from "../icon";
 import { useFormContext } from "./dataForm";
 
@@ -269,10 +255,7 @@ export default function AutoInput({
   }, [isFocused]);
 
   useEffect(() => {
-    if (
-      (initialData !== undefined && (!areEquals(initialData, latestInitialData) || formReset)) ||
-      (waitForParam && param)
-    ) {
+    if ((initialData !== undefined && (!areEquals(initialData, latestInitialData) || formReset)) || (waitForParam && param)) {
       if (!param && paramRequired) {
         setWaitForParam(true);
         return;
@@ -348,9 +331,7 @@ export default function AutoInput({
     );
   };
 
-  const valueToSet: (string | number | undefined)[] = selectedValues.map((value) =>
-    manager.codeOnly ? value.code! : value.id!
-  );
+  const valueToSet: (string | number | undefined)[] = selectedValues.map((value) => (manager.codeOnly ? value.code! : value.id!));
 
   const renderSelected = (element: AutoInputSearchResult, index: number) => {
     const selectedClass =
@@ -371,11 +352,7 @@ export default function AutoInput({
           {element?.getDescription(locale)}
         </span>
         {!readOnly && (
-          <button
-            className="action-delete"
-            title={t("autoinput.action.remove_item")}
-            onClick={() => removeItem(element)}
-          >
+          <button className="action-delete" title={t("autoinput.action.remove_item")} onClick={() => removeItem(element)}>
             <Icon className="medium delete-selection" icon="CANCEL" />
           </button>
         )}
@@ -406,10 +383,7 @@ export default function AutoInput({
           {label}
         </label>
         <div style={{ position: "relative" }}>
-          <div
-            className="input-container horizontal-list align-items-center margin-bottom-1mm rounded-s"
-            style={anchorNameStyle}
-          >
+          <div className="input-container horizontal-list align-items-center margin-bottom-1mm rounded-s" style={anchorNameStyle}>
             {selectedValues?.map((element, index) => renderSelected(element, index))}
             {(selectedIds.length < maxSelections && (
               <input
@@ -437,25 +411,18 @@ export default function AutoInput({
             )}
             {/* Search result */}
             {isFocused && valueToSet.length < maxSelections && (
-              <div
-                className="search-result-container rounded-m"
-                id={id}
-                style={anchorPositionStyle}
-                ref={searchResultRef}
-              >
+              <div className="search-result-container rounded-m" id={id} style={anchorPositionStyle} ref={searchResultRef}>
                 <div className="vertical-list gap-2mm">
                   {searchInput.length < minDecodeSize ? (
-                    <span className="title tiny color-subtitle">
-                      {t("autoinput.guide", { minSize: minDecodeSize })}
-                    </span>
+                    <span className="title tiny text-muted-foreground">{t("autoinput.guide", { minSize: minDecodeSize })}</span>
                   ) : !searchError ? (
                     searchResults.length > 0 ? (
                       searchResults.map((element, index) => renderResult(element, index))
                     ) : (
-                      <span className="title tiny color-subtitle">{t("autoinput.loading_data")}</span>
+                      <span className="title tiny text-muted-foreground">{t("autoinput.loading_data")}</span>
                     )
                   ) : (
-                    <span className="title tiny color-subtitle">{t("autoinput.no_results")}</span>
+                    <span className="title tiny text-muted-foreground">{t("autoinput.no_results")}</span>
                   )}
                 </div>
               </div>
@@ -472,9 +439,7 @@ export default function AutoInput({
           required={forceRequired}
           onChange={checkChange}
         />
-        {helpText && helpText.length > 0 && (
-          <span className="help-text tiny descriptive color-subtitle">{helpText}</span>
-        )}
+        {helpText && helpText.length > 0 && <span className="help-text tiny descriptive text-muted-foreground">{helpText}</span>}
       </div>
     </>
   );

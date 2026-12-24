@@ -87,9 +87,7 @@ export default function RoleMembersEditor() {
     if (entity.users.find((usr) => usr.displayData.userId === toAdd.displayData.userId)) {
       showModal(
         t("furpanel.admin.users.security.roles.messages.duplicate_user.title"),
-        <span className="descriptive">
-          {t("furpanel.admin.users.security.roles.messages.duplicate_user.description")}
-        </span>,
+        <span className="descriptive">{t("furpanel.admin.users.security.roles.messages.duplicate_user.description")}</span>,
         "ERROR"
       );
       return;
@@ -171,12 +169,7 @@ export default function RoleMembersEditor() {
         title={t("furpanel.admin.users.security.roles.input.add_member.label")}
         style={{ minWidth: "400px" }}
       >
-        <DataForm
-          action={new DummyFormAction()}
-          shouldReset={!addMemberOpen}
-          hideSave
-          className="vertical-list gap-2mm"
-        >
+        <DataForm action={new DummyFormAction()} shouldReset={!addMemberOpen} hideSave className="vertical-list gap-2mm">
           <AutoInput
             manager={new AutoInputUsersManager()}
             onChange={selectMember}
@@ -193,7 +186,7 @@ export default function RoleMembersEditor() {
             <Checkbox onClick={setTemporary} initialValue={temporaryUserTemp}>
               {t("furpanel.admin.users.security.roles.input.temporary_member.label")}
             </Checkbox>
-            <span className="descriptive tiny color-subtitle">
+            <span className="descriptive tiny text-muted-foreground">
               {t("furpanel.admin.users.security.roles.input.temporary_member.help")}
             </span>
           </div>
@@ -203,13 +196,7 @@ export default function RoleMembersEditor() {
             {t("common.cancel")}
           </FpButton>
           <div className="spacer"></div>
-          <FpButton
-            type="submit"
-            className="success"
-            icon="CHECK"
-            onClick={() => addMember()}
-            disabled={!!!selectedUserTemp}
-          >
+          <FpButton type="submit" className="success" icon="CHECK" onClick={() => addMember()} disabled={!!!selectedUserTemp}>
             {t("common.confirm")}
           </FpButton>
         </div>

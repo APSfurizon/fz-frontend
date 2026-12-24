@@ -104,7 +104,7 @@ export default function BadgeTable<
           {t("furpanel.admin.events.badges.print.advanced_mode.Search")}
         </FpButton>
       </div>
-      <span className="descriptive tiny color-subtitle">
+      <span className="descriptive tiny text-muted-foreground">
         {t("furpanel.admin.events.badges.print.advanced_mode.search.help")}
       </span>
 

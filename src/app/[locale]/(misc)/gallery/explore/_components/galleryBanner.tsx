@@ -1,7 +1,7 @@
+import { translate } from "@/lib/translations";
+import "@/styles/misc/gallery/explore/galleryBanner.scss";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useExploreFilterData } from "./exploreFilterDataProvider";
-import "@/styles/misc/gallery/explore/galleryBanner.scss";
-import { translate } from "@/lib/translations";
 
 export default function GalleryBanner() {
   const { currentFilterData } = useExploreFilterData();
@@ -21,14 +21,14 @@ export default function GalleryBanner() {
             <div className="gallery-banner__event__overlay">
               <div className="vertical-list gallery-banner__event__name">
                 <span className="title x-large">{translate(currentFilterData.event.event.eventNames, locale)}</span>
-                <span className="descriptive average color-subtitle">
+                <span className="descriptive average text-muted-foreground">
                   {formatter.dateTimeRange(
                     new Date(currentFilterData.event.event.correctDateFrom),
                     new Date(currentFilterData.event.event.correctDateTo),
                     { dateStyle: "medium" }
                   )}
                 </span>
-                <span className="descriptive small color-subtitle">
+                <span className="descriptive small text-muted-foreground">
                   {t("misc.gallery.explore.events.card.photo_count", { count: currentFilterData.event.photoNumber })}
                 </span>
               </div>

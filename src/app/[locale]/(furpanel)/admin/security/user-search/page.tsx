@@ -139,10 +139,7 @@ export default function SecurityUserSearchPage() {
         return { manager: new AutoInputUsersManager(), minDecodeSize: 3 };
       case SearchCriteria.ORDER_SERIAL:
         return {
-          manager: new AutoInputUsersManager(
-            new UserSearchByOrderSerialAction(),
-            UserSearchByOrderSerialAction.getParams
-          ),
+          manager: new AutoInputUsersManager(new UserSearchByOrderSerialAction(), UserSearchByOrderSerialAction.getParams),
           minDecodeSize: 1,
           type: "number",
         };
@@ -276,10 +273,7 @@ export default function SecurityUserSearchPage() {
                     imageUrl={userData.badgeData.mainBadge.propic.mediaUrl}
                     alt={t("furpanel.admin.users.security.user_search.alt.user")}
                     thumbSize={80}
-                    title={
-                      userData.badgeData.mainBadge.fursonaName ||
-                      t("furpanel.admin.users.security.user_search.alt.user")
-                    }
+                    title={userData.badgeData.mainBadge.fursonaName || t("furpanel.admin.users.security.user_search.alt.user")}
                   />
                 ) : (
                   <div style={{ width: 80, height: 80, borderRadius: 12, background: "#2c3e50", flexShrink: 0 }}></div>
@@ -369,9 +363,7 @@ export default function SecurityUserSearchPage() {
                 <FpButton icon="SEND" onClick={() => openTelegram(userData.telegramUsername ?? undefined)}>
                   Telegram
                 </FpButton>
-                <FpButton
-                  onClick={() => openPhone(userData.prefixPhoneNumber ?? undefined, userData.phoneNumber ?? undefined)}
-                >
+                <FpButton onClick={() => openPhone(userData.prefixPhoneNumber ?? undefined, userData.phoneNumber ?? undefined)}>
                   {t("furpanel.admin.users.security.user_search.actions.call")}
                 </FpButton>
               </div>
@@ -401,18 +393,14 @@ export default function SecurityUserSearchPage() {
                   <FpInput
                     label={t("furpanel.admin.users.accounts.view.cards_table.issue_year")}
                     initialValue={
-                      userData.currentMembershipCard.issueYear != null
-                        ? String(userData.currentMembershipCard.issueYear)
-                        : ""
+                      userData.currentMembershipCard.issueYear != null ? String(userData.currentMembershipCard.issueYear) : ""
                     }
                     readOnly
                   />
                   <FpInput
                     label={t("furpanel.admin.users.accounts.view.cards_table.id_in_year")}
                     initialValue={
-                      userData.currentMembershipCard.idInYear != null
-                        ? String(userData.currentMembershipCard.idInYear)
-                        : ""
+                      userData.currentMembershipCard.idInYear != null ? String(userData.currentMembershipCard.idInYear) : ""
                     }
                     readOnly
                   />
@@ -450,9 +438,7 @@ export default function SecurityUserSearchPage() {
                   <FpInput
                     label={t("furpanel.admin.users.accounts.view.orders_table.event_order_serial")}
                     initialValue={
-                      userData.currentOrder.orderSerialInEvent != null
-                        ? String(userData.currentOrder.orderSerialInEvent)
-                        : ""
+                      userData.currentOrder.orderSerialInEvent != null ? String(userData.currentOrder.orderSerialInEvent) : ""
                     }
                     readOnly
                   />
@@ -568,9 +554,7 @@ export default function SecurityUserSearchPage() {
               {/* Guests (excluding self, highlighting owner) */}
               {(userData.currentRoomdata?.currentRoomInfo?.guests?.length ?? 0) > 0 && (
                 <div style={{ marginTop: "0.8em" }}>
-                  <span className="security-data-label">
-                    {t("furpanel.admin.users.security.user_search.fields.guests")}
-                  </span>
+                  <span className="security-data-label">{t("furpanel.admin.users.security.user_search.fields.guests")}</span>
                   <div className="vertical-list gap-2mm" style={{ marginTop: "0.4em" }}>
                     {userData
                       .currentRoomdata!.currentRoomInfo.guests.filter(
@@ -597,9 +581,7 @@ export default function SecurityUserSearchPage() {
                                 title={g.user.fursonaName || ""}
                               />
                             ) : (
-                              <div
-                                style={{ width: 36, height: 36, borderRadius: 8, background: "#2c3e50", flexShrink: 0 }}
-                              />
+                              <div style={{ width: 36, height: 36, borderRadius: 8, background: "#2c3e50", flexShrink: 0 }} />
                             )}
                             <span
                               className="security-data-value"
@@ -643,7 +625,7 @@ export default function SecurityUserSearchPage() {
             <div className="vertical-list gap-2mm">
               {(userData.badgeData?.fursuits.fursuits ?? []).length === 0 && (
                 <SectionCard title={t("furpanel.admin.users.accounts.view.fursuits")}>
-                  <span className="title small color-subtitle">
+                  <span className="title small text-muted-foreground">
                     {t("furpanel.admin.users.security.user_search.values.none")}
                   </span>
                 </SectionCard>
@@ -676,16 +658,10 @@ export default function SecurityUserSearchPage() {
                               title={item.fursuit.name || t("furpanel.admin.users.security.user_search.alt.fursuit")}
                             />
                           ) : (
-                            <div
-                              style={{ width: 80, height: 80, borderRadius: 12, background: "#2c3e50", flexShrink: 0 }}
-                            ></div>
+                            <div style={{ width: 80, height: 80, borderRadius: 12, background: "#2c3e50", flexShrink: 0 }}></div>
                           )}
                           <div className="security-data-grid" style={{ flex: 1 }}>
-                            <FpInput
-                              label="ID"
-                              initialValue={item.fursuit?.id != null ? String(item.fursuit.id) : ""}
-                              readOnly
-                            />
+                            <FpInput label="ID" initialValue={item.fursuit?.id != null ? String(item.fursuit.id) : ""} readOnly />
                             <FpInput
                               label={t("furpanel.admin.users.accounts.view.fursuit_table.name")}
                               initialValue={item.fursuit?.name ?? ""}

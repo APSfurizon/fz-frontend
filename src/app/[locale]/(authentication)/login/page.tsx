@@ -2,7 +2,6 @@
 import { toast } from "@/components/common";
 import { useUser } from "@/components/context/userProvider";
 import { useAppForm } from "@/components/form";
-import Icon from "@/components/icon";
 import NoticeBox, { NoticeTheme } from "@/components/noticeBox";
 import { FieldGroup } from "@/components/ui/field";
 import { AuthenticationCodes, LoginAction, LoginData } from "@/lib/api/authentication/login";
@@ -47,7 +46,7 @@ export default function Login() {
     },
     validators: {
       onChange: z.object({
-        email: z.email(),
+        email: z.email({ error: t("components.input.email_fail") }),
         password: z.string().min(PASSWORD_MINIMUM_SIZE, {
           error: t("authentication.login.errors.validation.password_too_small", { number: PASSWORD_MINIMUM_SIZE }),
         }),
@@ -60,14 +59,7 @@ export default function Login() {
 
   return (
     <>
-      <div className="horizontal-list gap-4mm justify-content-center mb-6">
-        <span className="title-pair">
-          <Icon icon="DESIGN_SERVICES" />
-          <span className="titular bold highlight">furpanel</span>
-          <span> - </span>
-          <span className="titular bold">{t("authentication.login.title").toLowerCase()}</span>
-        </span>
-      </div>
+      <h1 className="font-heading text-md mb-3 font-semibold">{t("authentication.login.title")}</h1>
       {params.get("register") && (
         <NoticeBox theme={NoticeTheme.Success} title={t("authentication.login.messages.register_success.title")}>
           {t("authentication.login.messages.register_success.description")}
@@ -83,7 +75,6 @@ export default function Login() {
       )}
       <form
         id="login-form"
-        className="mb-6"
         onSubmit={(e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -116,11 +107,7 @@ export default function Login() {
           />
         </FieldGroup>
         <div className="flex items-center justify-between">
-          <Link
-            style={{ width: "100%" }}
-            href={`/recover?${params.toString()}`}
-            className="suggestion title small color-subtitle underlined"
-          >
+          <Link href={`/recover?${params.toString()}`} className="suggestion title small text-muted-foreground underlined">
             {t("authentication.login.recover")}
           </Link>
           <loginForm.AppForm>
@@ -131,7 +118,7 @@ export default function Login() {
           </loginForm.AppForm>
         </div>
       </form>
-      <Link href={`/register?${params.toString()}`} className="suggestion title small center color-subtitle underlined">
+      <Link href={`/register?${params.toString()}`} className="suggestion title small center text-muted-foreground underlined">
         {t("authentication.login.create_an_account")}
       </Link>
     </>

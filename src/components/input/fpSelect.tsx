@@ -52,10 +52,7 @@ export default function FpSelect({
   const mappedItems = useMemo(() => getMappedItems(items), [items]);
   const { formReset = false, formDisabled = false, onFormChange, formLoading } = useFormContext();
 
-  const defaultItem = useMemo(
-    () => (required && mappedItems ? [...mappedItems.values()][0] : undefined),
-    [mappedItems]
-  );
+  const defaultItem = useMemo(() => (required && mappedItems ? [...mappedItems.values()][0] : undefined), [mappedItems]);
   const defaultItemValue = useMemo(() => {
     const item = selectedItem ?? defaultItem;
     return item ? (itemExtractor(item) ?? "") : "";
@@ -165,9 +162,7 @@ export default function FpSelect({
           (item.icon || item.imageUrl ? (
             <>
               {item.icon && <Icon style={item.iconCSS} icon={item.icon} />}
-              {item.imageUrl && (
-                <Image alt="" className="rounded-l" unoptimized width={32} height={32} src={item.imageUrl} />
-              )}
+              {item.imageUrl && <Image alt="" className="rounded-l" unoptimized width={32} height={32} src={item.imageUrl} />}
             </>
           ) : (
             <div className="fp-select__filler" style={{ width: 32, height: 32 }}></div>
@@ -181,7 +176,7 @@ export default function FpSelect({
       if (item instanceof SelectGroup) {
         return (
           <div key={index} tabIndex={-1} className="fp-select__group" role="group">
-            <span className="fp-select__group__header title bold average color-subtitle reset">
+            <span className="fp-select__group__header title bold average text-muted-foreground reset">
               {item.getDescription(locale)}
             </span>
             <div className="fp-select__group__items">{item.items.map((item) => renderSelectItem(item))}</div>
@@ -254,22 +249,14 @@ export default function FpSelect({
           {selectedItem && (
             <span className="fp-select__text title small">{selectedItem?.getDescription(locale) ?? placeholder}</span>
           )}
-          {!selectedItem && <span className="fp-select__text title small color-subtitle">{placeholder}</span>}
+          {!selectedItem && <span className="fp-select__text title small text-muted-foreground">{placeholder}</span>}
           <div className="spacer"></div>
           <Icon containerClassName="fp-select__chevron" icon="ARROW_DROP_DOWN" />
         </button>
-        {helpText && <span className="help-text tiny descriptive color-subtitle">{helpText}</span>}
+        {helpText && <span className="help-text tiny descriptive text-muted-foreground">{helpText}</span>}
       </div>
-      <div
-        className="fp-select__list rounded-s"
-        popover="auto"
-        ref={popoverRef}
-        id={selectPopoverId}
-        style={positionAnchorStyle}
-      >
-        {!required && (
-          <div className="rounded-s fp-select__option fp-select__option--empty" onClick={() => onSelect(null)}></div>
-        )}
+      <div className="fp-select__list rounded-s" popover="auto" ref={popoverRef} id={selectPopoverId} style={positionAnchorStyle}>
+        {!required && <div className="fp-select__option fp-select__option--empty rounded-s" onClick={() => onSelect(null)}></div>}
         {/* eslint-disable-next-line react-hooks/refs */}
         {renderSelectList(items)}
       </div>

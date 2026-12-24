@@ -1,11 +1,10 @@
-import { HTMLInputAutoCompleteAttribute, HTMLInputTypeAttribute } from "react";
+import { HTMLInputTypeAttribute } from "react";
 import { FormComponentBaseProps, useFieldContext } from "..";
 import { Field, FieldDescription, FieldError, FieldLabel, Input } from "../base";
 
 type TextFieldProps = FormComponentBaseProps &
   React.ComponentProps<"input"> & {
     type?: HTMLInputTypeAttribute;
-    autocomplete?: HTMLInputAutoCompleteAttribute;
   };
 
 export default function TextField(props: Readonly<TextFieldProps>) {
@@ -23,7 +22,7 @@ export default function TextField(props: Readonly<TextFieldProps>) {
         onBlur={field.handleBlur}
         onChange={(e) => field.handleChange(e.target.value)}
         type={props.type}
-        autoComplete={props.autocomplete}
+        autoComplete={props.autoComplete}
         placeholder={props.placeholder}
         required={props.required}
         readOnly={props.readOnly}

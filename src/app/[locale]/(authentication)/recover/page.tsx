@@ -1,7 +1,7 @@
 "use client";
+import ErrorAlert from "@/components/errors/ErrorAlert";
 import SuccessAlert from "@/components/errors/SuccessAlert";
 import { useAppForm } from "@/components/form";
-import Icon from "@/components/icon";
 import { FieldGroup } from "@/components/ui/field";
 import { ResetPasswordAction, ResetPasswordApiData } from "@/lib/api/authentication/recover";
 import { runRequest } from "@/lib/api/networking";
@@ -31,7 +31,7 @@ export default function Login() {
     },
     validators: {
       onChange: z.object({
-        email: z.email(),
+        email: z.email({ error: t("components.input.email_fail") }),
       }),
     },
     onSubmit: ({ value }) => {
@@ -41,15 +41,8 @@ export default function Login() {
 
   return (
     <>
-      <div className="horizontal-list gap-4mm justify-content-center">
-        <span className="title-pair">
-          <Icon icon="DESIGN_SERVICES" />
-          <span className="titular bold highlight">furpanel</span>
-          <span> - </span>
-          <span className="titular bold">{t("authentication.recover.title").toLowerCase()}</span>
-        </span>
-      </div>
-      <p className="color-subtitle title small">{t("authentication.recover.instruction")}</p>
+      <h1 className="font-heading text-md mb-3 font-semibold">{t("authentication.recover.title")}</h1>
+      <p className="text-muted-foreground title small mb-3">{t("authentication.recover.instruction")}</p>
       {resetPasswordMutation.isSuccess && (
         <SuccessAlert
           className="my-3"
@@ -57,6 +50,7 @@ export default function Login() {
           description={t("authentication.recover.messages.email_success.description")}
         />
       )}
+      {resetPasswordMutation.isError && <ErrorAlert error={resetPasswordMutation.error} />}
       <form
         id="reset-password-form"
 
@@ -84,7 +78,7 @@ export default function Login() {
           <Link
             style={{ width: "100%" }}
             href={`/login?${params.toString()}`}
-            className="suggestion title small color-subtitle underlined"
+            className="suggestion title small text-muted-foreground underlined"
           >
             {t("common.back")}
           </Link>

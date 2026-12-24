@@ -42,7 +42,7 @@ export default function HeaderDrawer(props: Readonly<{ userData?: UserDisplayRes
           {[DEVICE_TYPE.ANDROID, DEVICE_TYPE.APPLE].includes(currentDeviceType) && SHOW_APP_BANNER && (
             <>
               <div className="horizontal-list gap-2mm align-items-center">
-                <span className="color-subtitle font-sans text-sm text-nowrap">{t("header.app_badge")}</span>
+                <span className="text-muted-foreground font-sans text-sm text-nowrap">{t("header.app_badge")}</span>
                 <div className="spacer"></div>
                 <a target="_blank" href={APP_LINKS[deviceTypeLower] ?? ""}>
                   <Image className="app-badge" src={appBadgeSrc} width={135} height={40} alt={t("header.alt_app_badge")}></Image>

@@ -229,7 +229,8 @@
       "validation_fail": "Value not valid",
       "field_required": "Field required",
       "min_length": "The field must be of at least {num, plural, =1 {one character} other {# characters}}",
-      "max_length": "The field can be of {num, plural, =1 {one character} other {# characters}} max"
+      "max_length": "The field can be of {num, plural, =1 {one character} other {# characters}} max",
+      "email_fail": "Invalid email address"
     },
     "table": {
       "filter": {
@@ -1352,7 +1353,10 @@
         },
         "confirm_password": {
           "label": "Confirm new password",
-          "placeholder": "Retype the password"
+          "placeholder": "Retype the password",
+          "validation": {
+            "password_match": "Passwords must match"
+          }
         }
       },
       "errors": {
@@ -1460,7 +1464,8 @@
         "nickname": {
           "help": "Won't be used for log in",
           "label": "Nickname",
-          "placeholder": "Enter your nickname"
+          "placeholder": "Enter your nickname",
+          "regex_fail": "Must be from 2 to 63 characters long. Letters, numbers and simple symbols are allowed."
         },
         "password": {
           "help": "Must be at least 6 characters long",

@@ -1,25 +1,25 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import useTitle from "@/components/hooks/useTitle";
 import { useModalUpdate } from "@/components/context/modalProvider";
-import { runRequest } from "@/lib/api/networking/main";
-import {
-  SecurityLostItem,
-  GetSecurityLostItemsApiAction,
-  CreateSecurityLostItemApiAction,
-  UpdateSecurityLostItemApiAction,
-} from "@/lib/api/admin/security";
+import ErrorMessage from "@/components/errorMessage";
+import useTitle from "@/components/hooks/useTitle";
+import Icon from "@/components/icon";
+import ImagePreviewModal from "@/components/imagePreviewModal";
 import FpButton from "@/components/input/fpButton";
 import FpInput from "@/components/input/fpInput";
 import Upload from "@/components/input/upload";
-import ImagePreviewModal from "@/components/imagePreviewModal";
 import LoadingPanel from "@/components/loadingPanel";
-import ErrorMessage from "@/components/errorMessage";
-import Icon from "@/components/icon";
-import { useRouter } from "next/navigation";
-import { useTranslations, useLocale } from "next-intl";
-import "@/styles/furpanel/admin/security-pages.css";
+import {
+  CreateSecurityLostItemApiAction,
+  GetSecurityLostItemsApiAction,
+  SecurityLostItem,
+  UpdateSecurityLostItemApiAction,
+} from "@/lib/api/admin/security";
 import { ApiErrorResponse } from "@/lib/api/networking";
+import { runRequest } from "@/lib/api/networking/main";
+import "@/styles/furpanel/admin/security-pages.css";
+import { useLocale, useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 const SECURITY_IMAGE_THUMB_SIZE = 108;
 const SECURITY_LIST_PREVIEW_SIZE = 56;
@@ -205,7 +205,7 @@ export default function SecurityLostAndFoundPage() {
 
       <div className="vertical-list gap-2mm table-container title rounded-m">
         {displayed.length === 0 && (
-          <span className="title normal color-subtitle">
+          <span className="title normal text-muted-foreground">
             {t("furpanel.admin.security_management.lost_found.no_items")}
           </span>
         )}
@@ -235,12 +235,12 @@ export default function SecurityLostAndFoundPage() {
                 {item.descrizione || "—"}
               </span>
               {item.luogo_ritrovo && (
-                <span className="title small color-subtitle">
+                <span className="title small text-muted-foreground">
                   <Icon icon="LOCATION_ON" className="medium" /> {item.luogo_ritrovo}
                 </span>
               )}
               {item.found_by && (
-                <span className="title small color-subtitle" style={{ display: "block" }}>
+                <span className="title small text-muted-foreground" style={{ display: "block" }}>
                   <Icon icon="PERSON" className="medium" /> {item.found_by}
                 </span>
               )}
@@ -256,7 +256,7 @@ export default function SecurityLostAndFoundPage() {
                 minWidth: SECURITY_LIST_MEDIA_SLOT_WIDTH,
               }}
             >
-              <span className="title small color-subtitle" style={{ opacity: 0.7 }}>
+              <span className="title small text-muted-foreground" style={{ opacity: 0.7 }}>
                 {item.data ? new Date(item.data).toLocaleDateString() : ""}
               </span>
               <div
@@ -399,17 +399,11 @@ export default function SecurityLostAndFoundPage() {
       [t("furpanel.admin.security_management.lost_found.found_date_label"), formatDateTime(item.data_ritrovo)],
       [t("furpanel.admin.security_management.lost_found.return_date_label"), formatDateTime(item.data_riconsegna)],
       [t("furpanel.admin.security_management.lost_found.inserted_by_label"), item.ricognizione],
-      [
-        t("furpanel.admin.security_management.lost_found.created_at_label"),
-        formatDateTime(item.data_registrazione ?? item.data),
-      ],
+      [t("furpanel.admin.security_management.lost_found.created_at_label"), formatDateTime(item.data_registrazione ?? item.data)],
     ];
     return (
       <div className="vertical-list gap-3mm">
-        <div
-          className="horizontal-list gap-2mm flex-vertical-center security-asset-detail-header"
-          style={{ marginBottom: 6 }}
-        >
+        <div className="horizontal-list gap-2mm flex-vertical-center security-asset-detail-header" style={{ marginBottom: 6 }}>
           <span className="title large" style={{ flex: 1 }}>
             {item.descrizione || "—"}
           </span>
@@ -438,7 +432,7 @@ export default function SecurityLostAndFoundPage() {
                 className="horizontal-list gap-2mm security-asset-detail-row"
                 style={{ borderBottom: "1px solid #ffffff15", paddingBottom: 6 }}
               >
-                <span className="title small color-subtitle security-asset-detail-label" style={{ minWidth: 160 }}>
+                <span className="title small text-muted-foreground security-asset-detail-label" style={{ minWidth: 160 }}>
                   {label}
                 </span>
                 <span className="title small security-asset-detail-value">{value}</span>
@@ -446,7 +440,7 @@ export default function SecurityLostAndFoundPage() {
             ))}
           {(item.immagini?.length ?? 0) > 0 && (
             <div className="vertical-list gap-2mm" style={{ marginTop: 8 }}>
-              <span className="title small color-subtitle security-asset-photo-title">
+              <span className="title small text-muted-foreground security-asset-photo-title">
                 {t("furpanel.admin.security_management.lost_found.photo")} ({item.immagini?.length ?? 0})
               </span>
               <div className="horizontal-list gap-2mm security-asset-photo-gallery" style={{ flexWrap: "wrap" }}>

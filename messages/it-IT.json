@@ -229,7 +229,8 @@
       "validation_fail": "Valore non valido",
       "field_required": "Campo richiesto",
       "max_length": "Il campo può essere di massimo {num, plural, =1 {un carattere} other {# caratteri}}",
-      "min_length": "Il campo deve essere almeno di {num, plural, =1 {un carattere} other {# caratteri}}"
+      "min_length": "Il campo deve essere almeno di {num, plural, =1 {un carattere} other {# caratteri}}",
+      "email_fail": "Indirizzo email non valido"
     },
     "table": {
       "filter": {
@@ -1351,7 +1352,10 @@
         },
         "confirm_password": {
           "label": "Conferma password",
-          "placeholder": "Conferma la tua password"
+          "placeholder": "Conferma la tua password",
+          "validation": {
+            "password_match": "Le password devono corrispondere"
+          }
         }
       },
       "errors": {
@@ -1459,7 +1463,8 @@
         "nickname": {
           "help": "Il nome del tuo fursona principale. Non sarà usato per l'accesso",
           "label": "Nickname",
-          "placeholder": "Es: il nome del tuo fursona"
+          "placeholder": "Es: il nome del tuo fursona",
+          "regex_fail": "Deve essere dai 2 ai 63 caratteri. Sono accettati lettere, numberi e simboli semplici."
         },
         "password": {
           "help": "Deve essere lunga almeno 6 caratteri",

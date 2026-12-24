@@ -1,8 +1,10 @@
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { useModalUpdate } from "@/components/context/modalProvider";
+import { useUser } from "@/components/context/userProvider";
+import ErrorMessage from "@/components/errorMessage";
 import Icon from "@/components/icon";
+import Checkbox from "@/components/input/checkbox";
 import FpButton from "@/components/input/fpButton";
-import { useLocale, useTranslations, useFormatter } from "next-intl";
-import { translate } from "@/lib/translations";
+import NoticeBox, { NoticeTheme } from "@/components/noticeBox";
 import {
   getRemainingRoomType,
   RoomBuyApiData,
@@ -13,13 +15,11 @@ import {
 } from "@/lib/api/flows/roomOrderFlow";
 import { runRequest } from "@/lib/api/networking/main";
 import { ApiErrorResponse } from "@/lib/api/networking/types";
-import ErrorMessage from "@/components/errorMessage";
-import { useModalUpdate } from "@/components/context/modalProvider";
-import NoticeBox, { NoticeTheme } from "@/components/noticeBox";
 import { EVENT_CURRENCY } from "@/lib/constants";
-import Checkbox from "@/components/input/checkbox";
-import { useUser } from "@/components/context/userProvider";
+import { translate } from "@/lib/translations";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import LoadingPanel from "../loadingPanel";
 
 enum STEPS {
@@ -130,11 +130,7 @@ export default function RoomOrderFlow({
             {/* Room type selection */}
             {roomsData?.rooms?.map((roomInfo, index) => (
               <a
-                className={`
-                  room-type-container horizontal-list gap-2mm
-                  align-items-center rounded-m
-                  ${selectedType?.data.roomPretixItemId === roomInfo.data.roomPretixItemId ? "selected" : ""}
-                `}
+                className={`room-type-container horizontal-list gap-2mm align-items-center rounded-m ${selectedType?.data.roomPretixItemId === roomInfo.data.roomPretixItemId ? "selected" : ""} `}
                 key={index}
                 onClick={() => selectRoomType(roomInfo)}
               >
@@ -149,28 +145,21 @@ export default function RoomOrderFlow({
                       currency: EVENT_CURRENCY,
                     })}
                   </span>
-                  <span className="descriptive color-subtitle">
+                  <span className="descriptive text-muted-foreground">
                     {t("furpanel.room.order_flow.quota_left", { size: getRemainingRoomType(roomInfo) })}
                   </span>
                 </div>
               </a>
             ))}
             {!roomsData?.rooms ||
-              (roomsData?.rooms?.length == 0 && (
-                <span className="title">{t("furpanel.room.order_flow.no_room_type")}</span>
-              ))}
+              (roomsData?.rooms?.length == 0 && <span className="title">{t("furpanel.room.order_flow.no_room_type")}</span>)}
           </div>
           <div className="horizontal-list gap-4mm">
             <FpButton className="danger" icon="CANCEL" busy={modalLoading} onClick={() => close()}>
               {t("common.cancel")}
             </FpButton>
             <div className="spacer" />
-            <FpButton
-              icon="ARROW_FORWARD"
-              disabled={!selectedType}
-              busy={modalLoading}
-              onClick={() => setStep(step + 1)}
-            >
+            <FpButton icon="ARROW_FORWARD" disabled={!selectedType} busy={modalLoading} onClick={() => setStep(step + 1)}>
               {t("common.next")}
             </FpButton>
           </div>
@@ -187,12 +176,12 @@ export default function RoomOrderFlow({
                 <div className="vertical-list">
                   <span className="title">{translate(selectedType.data.roomTypeNames, locale)}</span>
                   <span>
-                    {formatter.number(
-                      parseFloat(selectedType.price) - parseFloat(roomsData?.priceOfCurrentRoom ?? "0"),
-                      { style: "currency", currency: EVENT_CURRENCY }
-                    )}
+                    {formatter.number(parseFloat(selectedType.price) - parseFloat(roomsData?.priceOfCurrentRoom ?? "0"), {
+                      style: "currency",
+                      currency: EVENT_CURRENCY,
+                    })}
                   </span>
-                  <span className="descriptive color-subtitle">
+                  <span className="descriptive text-muted-foreground">
                     {t("furpanel.room.order_flow.quota_left", { size: getRemainingRoomType(selectedType) })}
                   </span>
                 </div>

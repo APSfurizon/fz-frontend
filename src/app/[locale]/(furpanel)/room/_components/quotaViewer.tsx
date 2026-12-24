@@ -2,11 +2,7 @@ import { useModalUpdate } from "@/components/context/modalProvider";
 import ErrorMessage from "@/components/errorMessage";
 import FpButton from "@/components/input/fpButton";
 import NoticeBox, { NoticeTheme } from "@/components/noticeBox";
-import {
-  getRemainingRoomType,
-  RoomStoreItemsApiAction,
-  RoomStoreItemsApiResponse,
-} from "@/lib/api/flows/roomOrderFlow";
+import { getRemainingRoomType, RoomStoreItemsApiAction, RoomStoreItemsApiResponse } from "@/lib/api/flows/roomOrderFlow";
 import { ApiErrorResponse } from "@/lib/api/networking";
 import { runRequest } from "@/lib/api/networking/main";
 import { translate } from "@/lib/translations";
@@ -61,7 +57,7 @@ export default function QuotaViewer({
               <a className="room-type-container horizontal-list gap-2mm align-items-center rounded-m">
                 <div className="vertical-list">
                   <span className="title">{translate(roomInfo.data.roomTypeNames, locale)}</span>
-                  <span className="descriptive color-subtitle">
+                  <span className="descriptive text-muted-foreground">
                     {t("furpanel.room.order_flow.quota_left", { size: getRemainingRoomType(roomInfo) })}
                   </span>
                 </div>

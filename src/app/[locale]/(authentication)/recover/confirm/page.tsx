@@ -1,84 +1,117 @@
 "use client";
-import { useModalUpdate } from "@/components/context/modalProvider";
-import ErrorMessage from "@/components/errorMessage";
-import useTitle from "@/components/hooks/useTitle";
-import Icon from "@/components/icon";
-import DataForm from "@/components/input/dataForm";
-import FpButton from "@/components/input/fpButton";
-import FpInput from "@/components/input/fpInput";
-import { ChangePasswordFormAction } from "@/lib/api/authentication/recover";
-import { ApiErrorResponse } from "@/lib/api/networking/types";
+import ErrorAlert from "@/components/errors/ErrorAlert";
+import { useAppForm } from "@/components/form";
+import { FieldGroup } from "@/components/ui/field";
+import { ChangePasswordAction, ChangePasswordApiData } from "@/lib/api/authentication/recover";
+import { runRequest } from "@/lib/api/networking";
+import { PASSWORD_MINIMUM_SIZE } from "@/lib/constants";
 import "@/styles/authentication/login.css";
+import { useMutation } from "@tanstack/react-query";
+import { Save } from "lucide-react";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import z from "zod";
 
 export default function RecoverConfirm() {
   const t = useTranslations();
-  const [loading, setLoading] = useState(false);
-  const [password, setPassword] = useState<string>("s");
-  const [confirmPassword, setConfirmPassword] = useState<string>();
-  const { showModal } = useModalUpdate();
   const router = useRouter();
   const params = useSearchParams();
 
-  const manageError = (err: ApiErrorResponse) => {
-    showModal(t("common.error"), <ErrorMessage error={err} />, "ERROR");
-  };
+  const changePasswordMutation = useMutation({
+    mutationFn: (data: ChangePasswordApiData) =>
+      runRequest({
+        action: new ChangePasswordAction(),
+        body: data,
+      }),
+    onSuccess: () => router.push("/login"),
+  });
 
-  const manageSuccess = () => {
-    router.replace("/login");
-  };
-
-  useTitle(t("authentication.recover_confirm.title"));
-
-  const passwordMatch = confirmPassword === password;
+  const changePasswordForm = useAppForm({
+    defaultValues: {
+      resetPwId: params.get("id") ?? "",
+      password: "",
+      confirmPassword: "",
+    },
+    validators: {
+      onChange: z
+        .object({
+          password: z.string().min(PASSWORD_MINIMUM_SIZE, {
+            error: t("authentication.login.errors.validation.password_too_small", { number: PASSWORD_MINIMUM_SIZE }),
+          }),
+          confirmPassword: z.string().min(PASSWORD_MINIMUM_SIZE, {
+            error: t("authentication.login.errors.validation.password_too_small", { number: PASSWORD_MINIMUM_SIZE }),
+          }),
+          resetPwId: z.string(),
+        })
+        .refine(
+          (values) => {
+            return values.password === values.confirmPassword;
+          },
+          {
+            error: t("authentication.recover_confirm.input.confirm_password.validation.password_match"),
+            path: ["confirmPassword"],
+          }
+        ),
+    },
+    onSubmit: ({ value }) => {
+      changePasswordMutation.mutate({
+        password: value.password,
+        resetPwId: value.resetPwId,
+      });
+    },
+  });
 
   return (
     <>
-      <div className="horizontal-list gap-4mm justify-content-center">
-        <span className="title-pair">
-          <Icon icon="DESIGN_SERVICES" />
-          <span className="titular bold highlight">furpanel</span>
-          <span> - </span>
-          <span className="titular bold">{t("authentication.recover_confirm.title").toLowerCase()}</span>
-        </span>
-      </div>
-
-      <DataForm
-        className="vertical-list login-form"
-        busy={loading}
-        setBusy={setLoading}
-        action={new ChangePasswordFormAction()}
-        onFail={(err) => manageError(err)}
-        onSuccess={manageSuccess}
-        hideSave
+      <h1 className="font-heading text-md font-semibold">{t("authentication.recover_confirm.title")}</h1>
+      {changePasswordMutation.isError && <ErrorAlert error={changePasswordMutation.error} />}
+      <form
+        id="change-password-form"
+        className="mt-6"
+        onSubmit={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          // eslint-disable-next-line @typescript-eslint/no-floating-promises
+          changePasswordForm.handleSubmit();
+        }}
       >
-        <input type="hidden" name="resetPwId" value={params.get("id") ?? ""} />
-        <FpInput
-          fieldName="password"
-          required
-          inputType="password"
-          busy={loading}
-          label={t("authentication.recover_confirm.input.new_password.label")}
-          placeholder={t("authentication.recover_confirm.input.new_password.placeholder")}
-          helpText={t("authentication.recover_confirm.input.new_password.help")}
-          onChange={(e) => setPassword(e.currentTarget.value)}
-        />
-        <FpInput
-          required
-          inputType="password"
-          busy={loading}
-          label={t("authentication.recover_confirm.input.confirm_password.label")}
-          placeholder={t("authentication.recover_confirm.input.confirm_password.placeholder")}
-          onChange={(e) => setConfirmPassword(e.currentTarget.value)}
-        />
-        <div className="horizontal-list justify-content-center">
-          <FpButton type="submit" icon="SAVE" disabled={!passwordMatch}>
-            {t("common.CRUD.save")}
-          </FpButton>
+        <FieldGroup className="mb-6">
+          <changePasswordForm.AppField
+            name="password"
+            children={(field) => (
+              <field.TextField
+                type="password"
+                label={t("authentication.recover_confirm.input.new_password.label")}
+                placeholder={t("authentication.recover_confirm.input.new_password.placeholder")}
+                autoComplete="new-password"
+              />
+            )}
+          />
+          <changePasswordForm.AppField
+            name="confirmPassword"
+            children={(field) => (
+              <field.TextField
+                type="password"
+                label={t("authentication.recover_confirm.input.confirm_password.label")}
+                placeholder={t("authentication.recover_confirm.input.confirm_password.placeholder")}
+                autoComplete="new-password"
+              />
+            )}
+          />
+        </FieldGroup>
+        <div className="flex items-center justify-between">
+          <Link style={{ width: "100%" }} href={`/login}`} className="suggestion title small text-muted-foreground underlined">
+            {t("common.back")}
+          </Link>
+          <changePasswordForm.AppForm>
+            <changePasswordForm.Button type="submit" form="change-password-form" disabled={changePasswordMutation.isPending}>
+              <Save />
+              {t("common.CRUD.save")}
+            </changePasswordForm.Button>
+          </changePasswordForm.AppForm>
         </div>
-      </DataForm>
+      </form>
     </>
   );
 }

@@ -243,7 +243,7 @@ export default function SecurityAssetManagerPage() {
       {/* List */}
       <div className="vertical-list gap-2mm table-container title rounded-m">
         {filtered.length === 0 && (
-          <span className="title normal color-subtitle">{t("furpanel.admin.security_management.assets.no_items")}</span>
+          <span className="title normal text-muted-foreground">{t("furpanel.admin.security_management.assets.no_items")}</span>
         )}
         {filtered.map((a) => (
           <div
@@ -285,9 +285,9 @@ export default function SecurityAssetManagerPage() {
               <span className="title normal" style={{ fontWeight: 700 }}>
                 {[a.device_tipo, a.device_modello].filter(Boolean).join(" — ")}
               </span>
-              <span className="title small color-subtitle">S/N: {a.device_serial_number}</span>
+              <span className="title small text-muted-foreground">S/N: {a.device_serial_number}</span>
               {a.utilizzatore_attuale && (
-                <span className="title small color-subtitle">
+                <span className="title small text-muted-foreground">
                   <Icon icon="PERSON" className="medium" /> {a.utilizzatore_attuale}
                 </span>
               )}
@@ -317,9 +317,7 @@ export default function SecurityAssetManagerPage() {
                 }}
               >
                 {(a.foto?.length ?? 0) > 1 && (
-                  <span
-                    style={{ background: "#1f6feb", color: "#fff", padding: "3px 8px", borderRadius: 8, fontSize: 12 }}
-                  >
+                  <span style={{ background: "#1f6feb", color: "#fff", padding: "3px 8px", borderRadius: 8, fontSize: 12 }}>
                     <Icon icon="PHOTO_CAMERA" className="small" /> {a.foto!.length}
                   </span>
                 )}
@@ -438,10 +436,7 @@ export default function SecurityAssetManagerPage() {
           {[a.tag, a.device_modello].filter(Boolean).join(" — ") ||
             t("furpanel.admin.security_management.assets.detail_fallback")}
         </span>
-        <span
-          className="security-asset-state-badge"
-          style={{ ...SECURITY_BADGE_STYLE, background: STATO_COLOR[a.stato] }}
-        >
+        <span className="security-asset-state-badge" style={{ ...SECURITY_BADGE_STYLE, background: STATO_COLOR[a.stato] }}>
           {STATO_LABEL[a.stato]}
         </span>
       </div>
@@ -463,13 +458,13 @@ export default function SecurityAssetManagerPage() {
           .filter(([, v]) => !!v)
           .map(([label, value]) => (
             <div key={label} className="horizontal-list gap-2mm security-asset-detail-row">
-              <span className="title small color-subtitle security-asset-detail-label">{label}</span>
+              <span className="title small text-muted-foreground security-asset-detail-label">{label}</span>
               <span className="title small security-asset-detail-value">{value}</span>
             </div>
           ))}
         {(a.foto?.length ?? 0) > 0 && (
           <div className="vertical-list gap-2mm">
-            <span className="title small color-subtitle security-asset-photo-title">
+            <span className="title small text-muted-foreground security-asset-photo-title">
               {t("furpanel.admin.security_management.assets.photo")} ({a.foto!.length})
             </span>
             <div className="horizontal-list gap-2mm security-asset-photo-gallery">
@@ -511,7 +506,7 @@ export default function SecurityAssetManagerPage() {
       </span>
       {logsLoading && <LoadingPanel />}
       {!logsLoading && logs.length === 0 && (
-        <span className="title normal color-subtitle">{t("furpanel.admin.security_management.assets.no_logs")}</span>
+        <span className="title normal text-muted-foreground">{t("furpanel.admin.security_management.assets.no_logs")}</span>
       )}
       {logs.map((l, idx) => (
         <div key={l.id ?? idx} className="stretch-page rounded-m security-asset-log-card">
@@ -529,7 +524,7 @@ export default function SecurityAssetManagerPage() {
             >
               {STATO_LABEL[l.stato]}
             </span>
-            <span className="title small color-subtitle" style={{ marginLeft: "auto" }}>
+            <span className="title small text-muted-foreground" style={{ marginLeft: "auto" }}>
               {l.data_aggiornamento ? new Date(l.data_aggiornamento).toLocaleString() : ""}
             </span>
           </div>
@@ -553,7 +548,7 @@ export default function SecurityAssetManagerPage() {
             </span>
           </div>
           {l.note && (
-            <span className="title small color-subtitle">
+            <span className="title small text-muted-foreground">
               {t("furpanel.admin.security_management.assets.notes_label")}: {l.note}
             </span>
           )}
@@ -639,9 +634,7 @@ export default function SecurityAssetManagerPage() {
                     key={s}
                     className="button rounded-m"
                     onClick={() => setTStato(s)}
-                    style={
-                      tStato === s ? { background: STATO_COLOR[s], borderColor: STATO_COLOR[s], color: "#fff" } : {}
-                    }
+                    style={tStato === s ? { background: STATO_COLOR[s], borderColor: STATO_COLOR[s], color: "#fff" } : {}}
                   >
                     {STATO_LABEL[s]}
                   </button>
@@ -649,13 +642,7 @@ export default function SecurityAssetManagerPage() {
               </div>
             </div>
             <div className="bottom-toolbar" style={{ marginTop: 10 }}>
-              <FpButton
-                type="button"
-                className="danger"
-                icon="CANCEL"
-                busy={loading}
-                onClick={() => setTransferOpen(false)}
-              >
+              <FpButton type="button" className="danger" icon="CANCEL" busy={loading} onClick={() => setTransferOpen(false)}>
                 {t("common.cancel")}
               </FpButton>
               <div className="spacer"></div>

@@ -192,7 +192,7 @@ export default function ReservationWidget({}: Readonly<ReservationWidgetProps>) 
               ) : (
                 <>
                   <div className="flex items-center gap-4">
-                    <p className="drop-shadow-l text-l xs:text-xl font-medium text-white sm:text-2xl">
+                    <p className="drop-shadow-l text-l xs:text-xl font-heading font-medium text-white sm:text-2xl">
                       {translateTicket(query.data?.ticketType ?? "NONE")}
                     </p>
                     <Badge variant={mapOrderStatusToBadgeVariant(query.data.order.orderStatus)}>

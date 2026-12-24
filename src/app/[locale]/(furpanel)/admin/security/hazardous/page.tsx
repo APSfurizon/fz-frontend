@@ -75,10 +75,7 @@ export default function SecurityHazardousRegisterPage() {
     runRequest({ action: new GetSecurityHazardsApiAction() })
       .then((res) => setHazards(res.hazards ?? []))
       .catch((err) =>
-        showModal(
-          t("furpanel.admin.security_management.hazard.error"),
-          <ErrorMessage error={err as ApiErrorResponse} />
-        )
+        showModal(t("furpanel.admin.security_management.hazard.error"), <ErrorMessage error={err as ApiErrorResponse} />)
       )
       .finally(() => setLoading(false));
   };
@@ -204,11 +201,7 @@ export default function SecurityHazardousRegisterPage() {
               key={l}
               className="button rounded-m"
               onClick={() => setFilterLivello(filterLivello === l ? null : l)}
-              style={
-                filterLivello === l
-                  ? { background: LIVELLO_COLOR[l], borderColor: LIVELLO_COLOR[l], color: "#fff" }
-                  : {}
-              }
+              style={filterLivello === l ? { background: LIVELLO_COLOR[l], borderColor: LIVELLO_COLOR[l], color: "#fff" } : {}}
             >
               <span className="title normal">
                 {LIVELLO_LABEL[l]} ({count})
@@ -220,9 +213,7 @@ export default function SecurityHazardousRegisterPage() {
 
       <div className="vertical-list gap-2mm table-container title rounded-m">
         {filtered.length === 0 && (
-          <span className="title normal color-subtitle">
-            {t("furpanel.admin.security_management.hazard.no_reports")}
-          </span>
+          <span className="title normal text-muted-foreground">{t("furpanel.admin.security_management.hazard.no_reports")}</span>
         )}
         {filtered.map((h) => (
           <div
@@ -247,10 +238,7 @@ export default function SecurityHazardousRegisterPage() {
             }}
           >
             <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-              <div
-                className="horizontal-list gap-2mm flex-vertical-center"
-                style={{ marginBottom: 4, flexWrap: "wrap" }}
-              >
+              <div className="horizontal-list gap-2mm flex-vertical-center" style={{ marginBottom: 4, flexWrap: "wrap" }}>
                 <span
                   style={{
                     background: LIVELLO_COLOR[h.livello],
@@ -268,12 +256,12 @@ export default function SecurityHazardousRegisterPage() {
                 </span>
               </div>
               {h.descrizione && (
-                <span className="title small color-subtitle" style={{ display: "block", marginTop: 2 }}>
+                <span className="title small text-muted-foreground" style={{ display: "block", marginTop: 2 }}>
                   {h.descrizione}
                 </span>
               )}
               {h.trovato_da && (
-                <span className="title small color-subtitle" style={{ display: "block", marginTop: 8 }}>
+                <span className="title small text-muted-foreground" style={{ display: "block", marginTop: 8 }}>
                   <Icon icon="PERSON" className="medium" /> {h.trovato_da}
                 </span>
               )}
@@ -289,7 +277,7 @@ export default function SecurityHazardousRegisterPage() {
                 minWidth: SECURITY_LIST_MEDIA_SLOT_WIDTH,
               }}
             >
-              <span className="title small color-subtitle">{h.data ? new Date(h.data).toLocaleDateString() : ""}</span>
+              <span className="title small text-muted-foreground">{h.data ? new Date(h.data).toLocaleDateString() : ""}</span>
               <div
                 style={{
                   display: "flex",
@@ -300,9 +288,7 @@ export default function SecurityHazardousRegisterPage() {
                 }}
               >
                 {(h.foto?.length ?? 0) > 1 && (
-                  <span
-                    style={{ background: "#1f6feb", color: "#fff", padding: "3px 8px", borderRadius: 8, fontSize: 12 }}
-                  >
+                  <span style={{ background: "#1f6feb", color: "#fff", padding: "3px 8px", borderRadius: 8, fontSize: 12 }}>
                     📷 {h.foto!.length}
                   </span>
                 )}
@@ -388,9 +374,7 @@ export default function SecurityHazardousRegisterPage() {
               key={l}
               className="button rounded-m"
               onClick={() => setFLivello(l)}
-              style={
-                fLivello === l ? { background: LIVELLO_COLOR[l], borderColor: LIVELLO_COLOR[l], color: "#fff" } : {}
-              }
+              style={fLivello === l ? { background: LIVELLO_COLOR[l], borderColor: LIVELLO_COLOR[l], color: "#fff" } : {}}
             >
               {LIVELLO_LABEL[l]}
             </button>
@@ -415,10 +399,7 @@ export default function SecurityHazardousRegisterPage() {
 
   const renderDetail = (h: SecurityHazard) => (
     <div className="vertical-list gap-3mm">
-      <div
-        className="horizontal-list gap-2mm flex-vertical-center security-asset-detail-header"
-        style={{ marginBottom: 6 }}
-      >
+      <div className="horizontal-list gap-2mm flex-vertical-center security-asset-detail-header" style={{ marginBottom: 6 }}>
         <span className="title large" style={{ flex: 1 }}>
           {h.titolo}
         </span>
@@ -452,7 +433,7 @@ export default function SecurityHazardousRegisterPage() {
               className="horizontal-list gap-2mm security-asset-detail-row"
               style={{ borderBottom: "1px solid #ffffff15", paddingBottom: 6 }}
             >
-              <span className="title small color-subtitle security-asset-detail-label" style={{ minWidth: 160 }}>
+              <span className="title small text-muted-foreground security-asset-detail-label" style={{ minWidth: 160 }}>
                 {label}
               </span>
               <span className="title small security-asset-detail-value">{value}</span>
@@ -460,7 +441,7 @@ export default function SecurityHazardousRegisterPage() {
           ))}
         {(h.foto?.length ?? 0) > 0 && (
           <div className="vertical-list gap-2mm">
-            <span className="title small color-subtitle security-asset-photo-title">
+            <span className="title small text-muted-foreground security-asset-photo-title">
               {t("furpanel.admin.security_management.hazard.photo")} ({h.foto!.length})
             </span>
             <div className="horizontal-list gap-2mm security-asset-photo-gallery" style={{ flexWrap: "wrap" }}>

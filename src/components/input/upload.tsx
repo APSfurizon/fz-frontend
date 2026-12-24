@@ -260,7 +260,7 @@ export default function Upload({
           {children}
         </div>
       </div>
-      {helpText && helpText.length > 0 && <span className="help-text tiny descriptive color-subtitle">{helpText}</span>}
+      {helpText && helpText.length > 0 && <span className="help-text tiny descriptive text-muted-foreground">{helpText}</span>}
 
       {/* Form data */}
       <div className="suppressed-input">

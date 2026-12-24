@@ -35,6 +35,12 @@ export class ChangePasswordFormAction extends FormApiAction<ChangePasswordApiDat
   urlAction = "authentication/pw/change";
 }
 
+export class ChangePasswordAction extends ApiAction<boolean, ApiErrorResponse> {
+  method = RequestType.POST;
+  authenticated = true;
+  urlAction = "authentication/pw/change";
+}
+
 export interface ChangeEmailApiData {
   targetUserId?: number;
   email: string;

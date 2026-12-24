@@ -310,10 +310,6 @@
   --badge-fursuit-border: #afafaf;
 }
 
-.color-subtitle {
-  color: var(--text-subtitle);
-}
-
 .color-link {
   color: var(--text-link);
 }

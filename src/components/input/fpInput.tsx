@@ -152,10 +152,10 @@ export default function FpInput({
           </label>
         )}
         <div
-          className="input-container horizontal-list align-items-center rounded-s margin-bottom-1mm"
+          className="input-container horizontal-list align-items-center margin-bottom-1mm rounded-s"
           onClick={() => inputRef.current?.focus()}
         >
-          {prefix && <span className="title small color-subtitle">{prefix}</span>}
+          {prefix && <span className="title small text-muted-foreground">{prefix}</span>}
           {icon && <Icon style={{ marginLeft: "0.25em", marginRight: "0" }} className="average" icon={icon} />}
           <input
             readOnly={readOnly}
@@ -193,9 +193,7 @@ export default function FpInput({
             )}
           </span>
         </div>
-        {helpText && helpText.length > 0 && (
-          <span className="help-text tiny descriptive color-subtitle">{helpText}</span>
-        )}
+        {helpText && helpText.length > 0 && <span className="help-text tiny descriptive text-muted-foreground">{helpText}</span>}
       </div>
     </>
   );
