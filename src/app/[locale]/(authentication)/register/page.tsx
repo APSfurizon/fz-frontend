@@ -48,6 +48,8 @@ export default function Register() {
       }),
   });
 
+  const handleFormClear = (value, fieldApi) => {};
+
   const registerForm = useAppForm({
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
     defaultValues: {
@@ -301,7 +303,7 @@ export default function Register() {
           registerForm.handleSubmit();
         }}
       >
-        <FieldGroup>
+        <FieldGroup className="grid grid-cols-1 xl:grid-cols-2">
           <registerForm.AppField
             name="fursonaName"
             key="fursonaName"
@@ -351,7 +353,9 @@ export default function Register() {
               />
             )}
           />
-          <h2 className="form-heading text-sm font-semibold">{t("authentication.register.form.section.personal_info")}</h2>
+          <h2 className="form-heading text-sm font-semibold xl:col-span-2">
+            {t("authentication.register.form.section.personal_info")}
+          </h2>
           <registerForm.AppField
             name="firstName"
             key="firstName"
@@ -433,6 +437,9 @@ export default function Register() {
           <registerForm.AppField
             name="birthCountry"
             key="birthCountry"
+            listeners={{
+              onChange: () => registerForm.setFieldValue("birthRegion", null),
+            }}
             children={(field) => (
               <field.WebComboboxField
                 multiple
@@ -452,6 +459,7 @@ export default function Register() {
               <field.SelectField
                 label={t("authentication.register.form.birth_region.label")}
                 placeholder={t("authentication.register.form.birth_region.placeholder")}
+                disabled={!birthRegionQuery.data?.length}
                 items={birthRegionQuery.data}
               >
                 <SelectContent>
@@ -471,8 +479,13 @@ export default function Register() {
               />
             )}
           />
-          <h2 className="form-heading text-sm font-semibold">{t("authentication.register.form.section.residence_data")}</h2>
+          <h2 className="form-heading text-sm font-semibold xl:col-span-2">
+            {t("authentication.register.form.section.residence_data")}
+          </h2>
           <registerForm.AppField
+            listeners={{
+              onChange: () => registerForm.setFieldValue("residenceRegion", null),
+            }}
             name="residenceCountry"
             key="residenceCountry"
             children={(field) => (
@@ -492,6 +505,7 @@ export default function Register() {
             validators={{ onChange: residenceRegionRequired }}
             children={(field) => (
               <field.SelectField
+                disabled={!residenceRegionQuery.data?.length}
                 label={t("authentication.register.form.residence_region.label")}
                 placeholder={t("authentication.register.form.residence_region.placeholder")}
                 items={residenceRegionQuery.data}
@@ -564,7 +578,7 @@ export default function Register() {
               />
             )}
           />
-          <h2 className="form-heading flex items-center text-sm font-semibold">
+          <h2 className="form-heading flex items-center text-sm font-semibold xl:col-span-2">
             {t("authentication.register.form.section.identity_data")}
             <div className="grow"></div>
             <Popover>

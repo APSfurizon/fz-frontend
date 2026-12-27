@@ -11,7 +11,7 @@ export default function CheckboxField({ className, ...props }: Readonly<Checkbox
 
   return (
     <Field data-invalid={isInvalid}>
-      <div className="flex flex-row items-center gap-2">
+      <div className="grid grid-cols-[min-content_auto] gap-2">
         <Checkbox
           {...props}
           onCheckedChange={field.handleChange}
