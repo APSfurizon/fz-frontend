@@ -2,12 +2,11 @@
 import { toast } from "@/components/common";
 import { useUser } from "@/components/context/userProvider";
 import { useAppForm } from "@/components/form";
-import NoticeBox, { NoticeTheme } from "@/components/noticeBox";
+import NoticeBox from "@/components/noticeBox";
 import { FieldGroup } from "@/components/ui/field";
 import { AuthenticationCodes, LoginAction, LoginData } from "@/lib/api/authentication/login";
 import { runRequest } from "@/lib/api/networking";
 import { PASSWORD_MINIMUM_SIZE } from "@/lib/constants";
-import "@/styles/authentication/login.css";
 import { useMutation } from "@tanstack/react-query";
 import { LogIn } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -60,11 +59,6 @@ export default function Login() {
   return (
     <>
       <h1 className="font-heading text-md mb-3 font-semibold">{t("authentication.login.title")}</h1>
-      {params.get("register") && (
-        <NoticeBox theme={NoticeTheme.Success} title={t("authentication.login.messages.register_success.title")}>
-          {t("authentication.login.messages.register_success.description")}
-        </NoticeBox>
-      )}
       {Object.keys(AuthenticationCodes).includes(params.get("status") ?? "") && (
         <NoticeBox
           theme={AuthenticationCodes[params.get("status") ?? "UNKNOWN"]}

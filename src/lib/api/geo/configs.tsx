@@ -33,3 +33,19 @@ export class CountriesWebCombobox extends WebComboboxConfig<CountrySearchResult,
     );
   }
 }
+
+export class PhonePrefixWebCombobox extends CountriesWebCombobox {
+  public searchFn(): (query: string, signal: AbortSignal, locale: string) => Promise<CountrySearchResult[]> {
+    return (query: string, _signal: AbortSignal, locale: string) =>
+      getAutoInputCountries(true).then((result) => filterSearchResult(query, SearchType.RANKED, result, locale));
+  }
+
+  public inquiringFn(): (values: string[], signal: AbortSignal) => Promise<CountrySearchResult[]> {
+    return (values: string[]) =>
+      getAutoInputCountries(true).then((result) => values.map((v) => result.find((r) => r.phonePrefix === v)).filter((u) => !!u));
+  }
+
+  public itemToValue(option: CountrySearchResult): string {
+    return option.phonePrefix!;
+  }
+}

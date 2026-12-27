@@ -5,10 +5,11 @@ import { Leastwise } from "../utils/types";
 
 const HUNDRED_DAYS_IN_SECONDS = 3155760000;
 /*** 100 years up to today */
-export const HUNDRED_YEARS_BEFORE_TODAY = new Date((new Date().getTime() / 1000 - HUNDRED_DAYS_IN_SECONDS) * 1000);
-export const HUNDRED_YEARS_AFTER_TODAY = new Date((new Date().getTime() / 1000 + HUNDRED_DAYS_IN_SECONDS) * 1000);
-export const MIN_DATE = dateToParam(HUNDRED_YEARS_BEFORE_TODAY);
-export const MAX_DATE = dateToParam(HUNDRED_YEARS_AFTER_TODAY);
+export const TODAY = new Date();
+export const MIN_DATE = new Date((TODAY.getTime() / 1000 - HUNDRED_DAYS_IN_SECONDS) * 1000);
+export const MAX_DATE = new Date((TODAY.getTime() / 1000 + HUNDRED_DAYS_IN_SECONDS) * 1000);
+export const MIN_DATE_STR = dateToParam(MIN_DATE);
+export const MAX_DATE_STR = dateToParam(MAX_DATE);
 
 type InputEntityCode = Leastwise<{ code: string; id: number }>;
 export type InputEntityInit = InputEntityCode & {
@@ -35,14 +36,7 @@ export class InputEntity {
   public getDescription(): string {
     return this.description ?? this.id?.toString() ?? this.code ?? "";
   }
-  constructor(
-    id?: number,
-    code?: string,
-    description?: string,
-    icon?: MaterialIcon,
-    imageUrl?: string,
-    iconCSS?: CSSProperties
-  ) {
+  constructor(id?: number, code?: string, description?: string, icon?: MaterialIcon, imageUrl?: string, iconCSS?: CSSProperties) {
     this.id = id;
     this.code = code;
     this.description = description;

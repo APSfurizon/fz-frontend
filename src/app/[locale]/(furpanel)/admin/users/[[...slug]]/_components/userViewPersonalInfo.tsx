@@ -17,7 +17,7 @@ import {
   UpdatePersonalInfoFormAction,
   UserPersonalInfo,
 } from "@/lib/api/user";
-import { inputEntityCodeExtractor, MAX_DATE, MIN_DATE } from "@/lib/components/input";
+import { inputEntityCodeExtractor, MAX_DATE_STR, MIN_DATE_STR } from "@/lib/components/input";
 import { firstOrUndefined, stripProperties, today } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { useMemo, useRef, useState } from "react";
@@ -143,7 +143,7 @@ export default function UserViewPersonalInfo({
             fieldName="birthday"
             required
             inputType="date"
-            min={MIN_DATE}
+            min={MIN_DATE_STR}
             max={today()}
             label={t("authentication.register.form.birthday.label")}
             initialValue={personalInformation?.birthday}
@@ -217,8 +217,8 @@ export default function UserViewPersonalInfo({
             fieldName="idExpiry"
             required
             inputType="date"
-            min={MIN_DATE}
-            max={MAX_DATE}
+            min={MIN_DATE_STR}
+            max={MAX_DATE_STR}
             label={t("authentication.register.form.id_expiry.label")}
             placeholder={t("authentication.register.form.id_expiry.placeholder")}
             initialValue={personalInformation?.idExpiry}

@@ -1,7 +1,7 @@
 /**
  * Defines all the base form components
  */
-import Checkbox from "../input/checkbox";
+import { Checkbox } from "../ui/checkbox";
 import {
   Combobox,
   ComboboxChip,

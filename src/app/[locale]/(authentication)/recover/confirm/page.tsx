@@ -5,7 +5,6 @@ import { FieldGroup } from "@/components/ui/field";
 import { ChangePasswordAction, ChangePasswordApiData } from "@/lib/api/authentication/recover";
 import { runRequest } from "@/lib/api/networking";
 import { PASSWORD_MINIMUM_SIZE } from "@/lib/constants";
-import "@/styles/authentication/login.css";
 import { useMutation } from "@tanstack/react-query";
 import { Save } from "lucide-react";
 import { useTranslations } from "next-intl";

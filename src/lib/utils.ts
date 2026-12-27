@@ -80,13 +80,7 @@ export function buildSearchParams(init: Record<string, string | string[]>): URLS
   return params;
 }
 
-export function setCookie(
-  cookieName: string,
-  value: string,
-  expiry: Date,
-  path: string = "/",
-  sameSite: string = "lax"
-) {
+export function setCookie(cookieName: string, value: string, expiry: Date, path: string = "/", sameSite: string = "lax") {
   document.cookie = `${cookieName}=${value};expires=${expiry.toUTCString()};path=${path};sameSite=${sameSite}`;
 }
 
@@ -200,9 +194,7 @@ export function today() {
 
 export function dateToParam(date: Date) {
   return (
-    `${date.getFullYear()}-` +
-    `${String(date.getMonth() + 1).padStart(2, "0")}-` +
-    `${String(date.getDate()).padStart(2, "0")}`
+    `${date.getFullYear()}-` + `${String(date.getMonth() + 1).padStart(2, "0")}-` + `${String(date.getDate()).padStart(2, "0")}`
   );
 }
 
@@ -265,10 +257,7 @@ function parseDateWithoutTimeZone(value: string): Date | null {
   );
 }
 
-export function parseDateForTimeZone(
-  value?: string | null,
-  timeZone: string = SCHEDULE_DEFAULT_TIME_ZONE
-): Date | null {
+export function parseDateForTimeZone(value?: string | null, timeZone: string = SCHEDULE_DEFAULT_TIME_ZONE): Date | null {
   const raw = value?.trim();
   if (!raw) {
     return null;
@@ -308,9 +297,7 @@ export function humanFileSize(bytes: number, si = false, dp = 2) {
     return bytes + " B";
   }
 
-  const units = si
-    ? ["kB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"]
-    : ["KiB", "MiB", "GiB", "TiB", "PiB", "EiB", "ZiB", "YiB"];
+  const units = si ? ["kB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"] : ["KiB", "MiB", "GiB", "TiB", "PiB", "EiB", "ZiB", "YiB"];
   let u = -1;
   const r = 10 ** dp;
 

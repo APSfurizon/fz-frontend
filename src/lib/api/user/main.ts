@@ -56,34 +56,34 @@ export type CompleteUserData = {
 };
 
 export interface UserPersonalInfo {
-  id?: number;
-  firstName?: string;
-  lastName?: string;
-  sex?: string;
-  gender?: string;
-  allergies?: string;
-  fiscalCode?: string;
-  birthCity?: string;
-  birthRegion?: string;
-  birthCountry?: string;
-  birthday?: string;
-  citizenship?: string;
-  residenceAddress?: string;
-  residenceZipCode?: string;
-  residenceCity?: string;
-  residenceRegion?: string;
-  residenceCountry?: string;
-  prefixPhoneNumber?: string;
-  phoneNumber?: string;
-  lastUpdatedEventId?: number;
-  userId?: number;
-  note?: string;
-  telegramUsername?: string;
-  idType?: string;
-  idNumber?: string;
-  idExpiry?: string;
-  idIssuer?: string;
-  shirtSize?: string;
+  id?: number | null;
+  firstName: string | null;
+  lastName: string | null;
+  sex: string | null;
+  gender: string | null;
+  allergies: string | null;
+  fiscalCode: string | null;
+  birthCity: string | null;
+  birthRegion: string | null;
+  birthCountry: string | null;
+  birthday: string | null;
+  citizenship: string | null;
+  residenceAddress: string | null;
+  residenceZipCode: string | null;
+  residenceCity: string | null;
+  residenceRegion: string | null;
+  residenceCountry: string | null;
+  prefixPhoneNumber: string | null;
+  phoneNumber: string | null;
+  lastUpdatedEventId?: number | null;
+  userId?: number | null;
+  note?: string | null;
+  telegramUsername: string | null;
+  idType: string | null;
+  idNumber: string | null;
+  idExpiry: string | null;
+  idIssuer: string | null;
+  shirtSize: string | null;
 }
 
 export interface UserDisplayResponse extends ApiResponse {
@@ -330,6 +330,7 @@ export class UserOrderLinkingAction extends ApiAction<boolean, ApiErrorResponse>
   urlAction = "orders-workflow/link-order";
 }
 
+// TODO: delete
 export function getAutoInputSexes() {
   return new Promise<AutoInputSearchResult[]>((resolve) => {
     resolve([
@@ -346,7 +347,7 @@ export function getAutoInputSexes() {
     ]);
   });
 }
-
+// Todo: Delete
 export function getAutoInputGenders() {
   return new Promise<AutoInputSearchResult[]>((resolve) => {
     resolve([
@@ -414,6 +415,7 @@ export function getAutoInputGenders() {
   });
 }
 
+// TODO: delete
 export const idTypeAnswers = [
   new SelectItem(undefined, "id_card", "Id card", "ID_CARD", undefined, undefined, {
     "it-it": "Carta d'identità",
@@ -429,10 +431,12 @@ export const idTypeAnswers = [
   }),
 ];
 
+// TODO: Delete
 export const shirtSizeAnswers = ["xs", "s", "m", "l", "xl", "xxl", "3xl"].map(
   (sz) => new SelectItem(undefined, sz, sz.toUpperCase(), undefined, undefined, undefined, undefined)
 );
 
+// TODO: delete
 export class AutoInputSexManager implements AutoInputManager {
   codeOnly: boolean = true;
 
@@ -466,6 +470,7 @@ export class AutoInputSexManager implements AutoInputManager {
   }
 }
 
+// TODO: delete
 export class AutoInputGenderManager implements AutoInputManager {
   codeOnly: boolean = true;
 

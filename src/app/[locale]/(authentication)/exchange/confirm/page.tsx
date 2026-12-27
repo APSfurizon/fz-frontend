@@ -19,7 +19,6 @@ import { ExtraDays, UserData } from "@/lib/api/user";
 import { translate } from "@/lib/translations";
 import { buildSearchParams } from "@/lib/utils";
 import "@/styles/authentication/exchangeConfirm.css";
-import "@/styles/authentication/login.css";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";

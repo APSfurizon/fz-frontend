@@ -5,7 +5,7 @@ import { ComboboxRoot, ComboboxRootProps } from "@base-ui/react";
 import { useThrottledValue } from "@tanstack/react-pacer";
 import { useQuery } from "@tanstack/react-query";
 import { cn } from "cn";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
 import {
   Combobox,
@@ -69,6 +69,7 @@ export type WebComboboxProps<T = WebComboboxKey> = Omit<ComboboxRootProps<T, boo
 
 export default function WebCombobox<T = WebComboboxKey>(props: Readonly<WebComboboxProps<T>>) {
   const locale = useLocale();
+  const t = useTranslations();
   const [queryBaseKey] = useState(generateQueryKey());
   const [query, setQuery] = useState("");
   const [values, setValues] = useState<ComboboxValues>();
@@ -203,7 +204,7 @@ export default function WebCombobox<T = WebComboboxKey>(props: Readonly<WebCombo
         </>
       )}
       <ComboboxContent className={cn(shouldHideInput ? "hidden" : "")} anchor={anchor}>
-        <ComboboxEmpty>No items found</ComboboxEmpty>
+        <ComboboxEmpty>{t("components.autoinput.no_results")}</ComboboxEmpty>
         <ComboboxList>
           {searchQuery.data?.map((item) => (
             // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment

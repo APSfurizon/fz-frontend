@@ -187,6 +187,43 @@
           }
         }
       }
+    },
+    "user": {
+      "sex": {
+        "male": "Male",
+        "female": "Female"
+      },
+      "id_type": {
+        "id_card": "Identity Card",
+        "driver_license": "Driver's license",
+        "passport": "Passport"
+      },
+      "gender": {
+        "cis_man": "cis Man",
+        "cis_woman": "cis Woman",
+        "trans_man": "trans Man",
+        "trans_woman": "trans Woman",
+        "agender": "Agender",
+        "bi_gender": "Bigender",
+        "genderfluid": "Genderfluid",
+        "questioning": "Questioning",
+        "queer": "Queer",
+        "non_binary": "Non-binary",
+        "demi_boy": "Demiboy",
+        "demi_girl": "Demigirl",
+        "intersex": "Intersex",
+        "noi_answer": "I prefer not to say",
+        "not_listed": "Not in this list"
+      },
+      "shirt_size": {
+        "xs": "Extra Small (XS)",
+        "s": "Small (S)",
+        "m": "Medium (M)",
+        "l": "Large (L)",
+        "xl": "Extra Large (XL)",
+        "xxl": "Double Extra Large (XXL)",
+        "3xl": "Triple Extra Large (3XL)"
+      }
     }
   },
   "components": {
@@ -277,6 +314,9 @@
         "browse": "Browse...",
         "crop": "Crop"
       }
+    },
+    "date_picker": {
+      "select_date": "Select date"
     }
   },
   "furpanel": {
@@ -1425,7 +1465,7 @@
         },
         "birth_region": {
           "label": "Birth region",
-          "placeholder": "Enter the region you were born in"
+          "placeholder": "Select the region you were born in"
         },
         "birthday": {
           "label": "Birthday"
@@ -1443,11 +1483,6 @@
         "email": {
           "label": "Email",
           "placeholder": "example@fur.com"
-        },
-        "confirm_email": {
-          "label": "Confirm email",
-          "placeholder": "example@fur.com",
-          "mismatch": "Emails don't match"
         },
         "first_name": {
           "label": "First name",
@@ -1468,7 +1503,6 @@
           "regex_fail": "Must be from 2 to 63 characters long. Letters, numbers and simple symbols are allowed."
         },
         "password": {
-          "help": "Must be at least 6 characters long",
           "label": "Password",
           "placeholder": "Enter a password"
         },
@@ -1486,7 +1520,7 @@
         },
         "residence_city": {
           "label": "City",
-          "placeholder": "Enter the city you're living in"
+          "placeholder": "Enter the city you currently live in"
         },
         "residence_country": {
           "label": "Country",
@@ -1501,7 +1535,6 @@
           "placeholder": "Enter the city's zip code"
         },
         "section": {
-          "birth_data": "Birth data",
           "personal_info": "Personal info",
           "residence_data": "Residential data",
           "contact_data": "Contact data",
@@ -1517,7 +1550,7 @@
           "missing": "You must accept the privacy policy"
         },
         "sex": {
-          "label": "ID sex",
+          "label": "Sex",
           "placeholder": "Enter your sex",
           "helptext": "Enter your sex as shown on your ID"
         },
@@ -1545,7 +1578,8 @@
         },
         "id_expiry": {
           "label": "Document expiry",
-          "placeholder": "Enter the document expiry date"
+          "placeholder": "Enter the document expiry date",
+          "not_valid": "The document must not have expired more than one year ago."
         },
         "shirt_size": {
           "placeholder": "Select your shirt size",

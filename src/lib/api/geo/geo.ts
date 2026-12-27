@@ -60,7 +60,7 @@ export function getAutoInputCountries(showNumber?: boolean): Promise<CountrySear
   });
 }
 
-export function getAutoInputStates(countryCode?: string): Promise<AutoInputSearchResult[]> {
+export function getAutoInputStates(countryCode: string | null): Promise<AutoInputSearchResult[]> {
   return new Promise<AutoInputSearchResult[]>((resolve, reject) => {
     CACHED_STATES.get(countryCode)
       .then((data) => {

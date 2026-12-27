@@ -26,6 +26,7 @@ export default function TextField(props: Readonly<TextFieldProps>) {
         placeholder={props.placeholder}
         required={props.required}
         readOnly={props.readOnly}
+        disabled={props.disabled}
       />
       {isInvalid && <FieldError errors={field.state.meta.errors} />}
       {props.helpText && <FieldDescription>{props.helpText}</FieldDescription>}

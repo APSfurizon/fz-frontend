@@ -41,6 +41,7 @@ export default function WebComboboxField<T extends WebComboboxKey>(props: Readon
           max={props.max}
           required={props.required}
           readOnly={props.readOnly}
+          placeholder={props.placeholder}
         />
       ) : (
         <WebCombobox
@@ -54,6 +55,7 @@ export default function WebComboboxField<T extends WebComboboxKey>(props: Readon
           }}
           required={props.required}
           readOnly={props.readOnly}
+          placeholder={props.placeholder}
         />
       )}
 

@@ -187,6 +187,43 @@
           }
         }
       }
+    },
+    "user": {
+      "sex": {
+        "male": "Maschio",
+        "female": "Femmina"
+      },
+      "id_type": {
+        "id_card": "Carta d'identità",
+        "driver_license": "Patente",
+        "passport": "Passaporto"
+      },
+      "gender": {
+        "cis_man": "Uomo cis",
+        "cis_woman": "Donna cis",
+        "trans_man": "Uomo trans",
+        "trans_woman": "Donna trans",
+        "agender": "Agender",
+        "bi_gender": "Bigender",
+        "genderfluid": "Genderfluid",
+        "questioning": "Questioning",
+        "queer": "Queer",
+        "non_binary": "Non binario",
+        "demi_boy": "Demiboy",
+        "demi_girl": "Demigirl",
+        "intersex": "Intersex",
+        "noi_answer": "Preferisco non rispondere",
+        "not_listed": "Non in lista"
+      },
+      "shirt_size": {
+        "xs": "Extra piccola (XS)",
+        "s": "Piccola (S)",
+        "m": "Media (M)",
+        "l": "Grande (L)",
+        "xl": "Extra grande (XL)",
+        "xxl": "Doppia extra grande (XXL)",
+        "3xl": "Tripla extra grande (3XL)"
+      }
     }
   },
   "components": {
@@ -277,6 +314,9 @@
         "browse": "Sfoglia...",
         "crop": "Ritaglia"
       }
+    },
+    "date_picker": {
+      "select_date": "Scegli una data"
     }
   },
   "furpanel": {
@@ -1424,7 +1464,7 @@
         },
         "birth_region": {
           "label": "Provincia di nascita",
-          "placeholder": "Es: Bari"
+          "placeholder": "Seleziona la provincia di nascita"
         },
         "birthday": {
           "label": "Data di nascita"
@@ -1443,11 +1483,6 @@
           "label": "Email",
           "placeholder": "esempio@furroso.com"
         },
-        "confirm_email": {
-          "label": "Conferma email",
-          "placeholder": "esempio@furroso.com",
-          "mismatch": "Le email non corrispondono"
-        },
         "first_name": {
           "label": "Nome",
           "placeholder": "Inserisci il tuo nome"
@@ -1464,16 +1499,15 @@
           "help": "Il nome del tuo fursona principale. Non sarà usato per l'accesso",
           "label": "Nickname",
           "placeholder": "Es: il nome del tuo fursona",
-          "regex_fail": "Deve essere dai 2 ai 63 caratteri. Sono accettati lettere, numberi e simboli semplici."
+          "regex_fail": "Deve essere dai 2 ai 63 caratteri. Sono accettate lettere, numberi e simboli semplici."
         },
         "password": {
-          "help": "Deve essere lunga almeno 6 caratteri",
           "label": "Password",
           "placeholder": "Inserisci una password"
         },
         "phone_prefix": {
           "label": "Prefisso telefonico",
-          "placeholder": "Esempio: Italy (+39)"
+          "placeholder": "Esempio: Italia (+39)"
         },
         "phone_number": {
           "label": "Telefono",
@@ -1485,7 +1519,7 @@
         },
         "residence_city": {
           "label": "Città",
-          "placeholder": "Esempio: Roma"
+          "placeholder": "Inserisci il comune in cui vivi"
         },
         "residence_country": {
           "label": "Paese",
@@ -1500,7 +1534,6 @@
           "placeholder": "Esempio: 70122"
         },
         "section": {
-          "birth_data": "Dati di nascita",
           "personal_info": "Dati personali",
           "residence_data": "Dati di residenza",
           "contact_data": "Dati di contatto",
@@ -1516,7 +1549,7 @@
           "missing": "Devi accettare la privacy policy"
         },
         "sex": {
-          "label": "Sesso (Documento di identità)",
+          "label": "Sesso",
           "placeholder": "Inserisci il tuo sesso",
           "helptext": "Inserisci il tuo sesso come indicato sul tuo documento di identità"
         },
@@ -1527,7 +1560,7 @@
         "telegram_username": {
           "label": "Nome utente Telegram",
           "placeholder": "Inserisci il tuo nome utente di telegram",
-          "help": "Abbiamo bisogno del tuo @nomeutente per contattarti, se necessario",
+          "help": "Per contattarti se necessario",
           "not_valid": "Il nome utente telegram non è valido"
         },
         "id_type": {
@@ -1544,7 +1577,8 @@
         },
         "id_expiry": {
           "label": "Scadenza documento",
-          "placeholder": "Inserisci la data scadenza documento"
+          "placeholder": "Inserisci la data scadenza documento",
+          "not_valid": "Il documento non può essere scaduto da oltre un anno."
         },
         "shirt_size": {
           "placeholder": "Seleziona la dimensione maglietta",

@@ -22,7 +22,11 @@ import { Select } from "../ui/select";
 import { Switch } from "../ui/switch";
 import { Toggle } from "../ui/toggle";
 import { ToggleGroup } from "../ui/toggle-group";
+import CheckboxField from "./wrapped/CheckboxField";
+import { DatePickerField } from "./wrapped/DatePickerField";
 import ImageInputField from "./wrapped/ImageInputField";
+import InputGroupField from "./wrapped/InputGroupField";
+import SelectField from "./wrapped/SelectField";
 import TextField from "./wrapped/TextField";
 import WebComboboxField from "./wrapped/WebComboboxField";
 
@@ -66,6 +70,10 @@ export const { useAppForm } = createFormHook({
     TextField,
     WebComboboxField,
     ImageInputField,
+    SelectField,
+    DatePickerField,
+    InputGroupField,
+    CheckboxField,
   },
   formComponents: {
     Button,

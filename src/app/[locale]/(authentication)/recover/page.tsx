@@ -5,7 +5,6 @@ import { useAppForm } from "@/components/form";
 import { FieldGroup } from "@/components/ui/field";
 import { ResetPasswordAction, ResetPasswordApiData } from "@/lib/api/authentication/recover";
 import { runRequest } from "@/lib/api/networking";
-import "@/styles/authentication/login.css";
 import { useMutation } from "@tanstack/react-query";
 import { Send } from "lucide-react";
 import { useTranslations } from "next-intl";
