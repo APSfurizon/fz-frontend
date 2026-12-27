@@ -48,8 +48,6 @@ export default function Register() {
       }),
   });
 
-  const handleFormClear = (value, fieldApi) => {};
-
   const registerForm = useAppForm({
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
     defaultValues: {
@@ -190,10 +188,15 @@ export default function Register() {
             .boolean()
             .refine((v) => v, { error: t("authentication.register.form.disclaimer_data_protection.missing") }),
         })
-        .refine((values) => values.password === values.confirmPassword, {
-          error: t("authentication.register.form.confirm_password.mismatch"),
-          path: ["confirmPassword"],
-        }),
+        .refine(
+          (values) => {
+            return values.password === values.confirmPassword;
+          },
+          {
+            error: t("authentication.register.form.confirm_password.mismatch"),
+            path: ["confirmPassword"],
+          }
+        ),
     },
     onSubmit: ({ value }) => {
       const toSend: RegisterData = {
@@ -206,7 +209,7 @@ export default function Register() {
           sex: value.sex,
           gender: value.gender,
           allergies: value.allergies,
-          fiscalCode: value.fiscalCode,
+          fiscalCode: (value.fiscalCode?.length ?? 0) == 0 ? null : value.fiscalCode,
           birthday: value.birthday ? format(value.birthday, "yyyy-MM-dd") : value.birthday,
           birthCountry: value.birthCountry,
           birthRegion: value.birthRegion,
