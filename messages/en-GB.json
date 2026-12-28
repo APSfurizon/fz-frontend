@@ -674,7 +674,7 @@
         "accept": "Accept",
         "rename": "Rename",
         "invite": {
-          "title": "Invite",
+          "title": "Invite a guest",
           "description": "Select your friends to invite them to the room share. You can currently invite {num, plural, =1 {one person} other {# people}}.",
           "input": {
             "user_ids": {
@@ -692,6 +692,7 @@
         "unconfirm_room": "Unconfirm room",
         "leave": "Leave",
         "show_in_nosecount": {
+          "title": "Show in nosecount",
           "shown": "Shown in nosecount",
           "hidden": "Hidden from nosecount"
         },

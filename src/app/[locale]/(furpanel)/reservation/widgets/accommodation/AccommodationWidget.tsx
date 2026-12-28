@@ -20,8 +20,9 @@ import { AlertCircleIcon, BedDouble } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { createContext, useContext, useMemo } from "react";
 import RoomEmpty from "./components/RoomEmpty";
-import TransferRoomModal from "./components/TransferRoomModal";
 import RoomView from "./components/roomView/RoomView";
+import RoomVisibility from "./components/RoomVisibility";
+import TransferRoomModal from "./components/TransferRoomModal";
 
 interface AccommodationContextData {
   data?: RoomInfoResponse;
@@ -64,6 +65,7 @@ export default function AccommodationWidget() {
   }, [query.data]);
 
   const hasRoom = !!query.data && !!query.data.currentRoomInfo;
+  const isOwner = hasRoom && query.data.currentRoomInfo.userIsOwner;
   const canTransfer = !!query.data?.exchangeSupported && (query.data?.canCreateRoom || !!query.data?.currentRoomInfo);
   const hasRoomTypeName = hasRoom && Object.keys(query.data.currentRoomInfo.roomData.roomTypeNames).length > 0;
 
@@ -127,6 +129,7 @@ export default function AccommodationWidget() {
               </>
             )}
             <div className="grow"></div>
+            {isOwner && <RoomVisibility />}
             {hasRoom && canTransfer && <TransferRoomModal />}
           </CardFooter>
         </AccommodationContext.Provider>

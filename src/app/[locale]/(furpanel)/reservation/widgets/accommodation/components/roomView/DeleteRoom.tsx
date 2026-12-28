@@ -37,6 +37,7 @@ export default function DeleteRoom() {
 
   const onClick = (e: MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
+    e.preventDefault();
   };
 
   return (
@@ -51,6 +52,7 @@ export default function DeleteRoom() {
             onClick={onClick}
           />
         }
+        onClick={onClick}
       >
         <Trash />
       </AlertDialogTrigger>
@@ -63,7 +65,7 @@ export default function DeleteRoom() {
           <AlertDialogDescription>
             {t.rich("furpanel.room.messages.confirm_delete.description", {
               roomName: data!.currentRoomInfo.roomName,
-              room: (chunks) => <b className="highlight">{chunks}</b>,
+              room: (chunks) => <b className="text-primary">{chunks}</b>,
             })}
           </AlertDialogDescription>
         </AlertDialogHeader>

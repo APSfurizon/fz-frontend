@@ -674,7 +674,7 @@
         "accept": "Accetta",
         "rename": "Rinomina",
         "invite": {
-          "title": "Invita",
+          "title": "Invita un ospite",
           "description": "Seleziona i tuoi amici per invitarli a condividere la stanza. Al momento puoi invitare {num, plural, =1 {una persona} other {# persone}}.",
           "input": {
             "user_ids": {
@@ -692,6 +692,7 @@
         "unconfirm_room": "Revoca conferma stanza",
         "leave": "Lascia",
         "show_in_nosecount": {
+          "title": "Mostra nel nosecount",
           "shown": "Pubblicata nel nosecount",
           "hidden": "Nascosta dal nosecount"
         },

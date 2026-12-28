@@ -11,9 +11,8 @@ import { useTranslations } from "next-intl";
 import { MouseEvent, useState } from "react";
 import z from "zod";
 import { useAccommodation } from "../../AccommodationWidget";
-import DeleteRoom from "./DeleteRoom";
 
-export default function EditRoomName() {
+export default function EditRoomName({ className }: Readonly<{ className?: string }>) {
   const t = useTranslations();
   const { data, refreshData, isPastEditThreshold } = useAccommodation();
   const [isEditing, setEditing] = useState(false);
@@ -75,7 +74,7 @@ export default function EditRoomName() {
       {editRoomNameMutation.error && <ErrorAlert error={editRoomNameMutation.error} />}
       <form
         id="edit-room-name"
-        className="flex gap-1"
+        className={cn("flex gap-1", className)}
         onSubmit={(e) => {
           e.preventDefault();
           e.stopPropagation();
@@ -118,7 +117,6 @@ export default function EditRoomName() {
         <Button type="button" variant="secondary" className={cn(isEditing && "hidden")} title={t("furpanel.room.actions.rename")}>
           <Edit />
         </Button>
-        <DeleteRoom />
       </form>
     </>
   );

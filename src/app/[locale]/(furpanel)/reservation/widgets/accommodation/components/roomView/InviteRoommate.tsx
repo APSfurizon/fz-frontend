@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle, Button, Item, ItemActions, ItemContent, ItemTitle } from "@/components/common";
+import { Button, Item, ItemActions, ItemContent, ItemTitle } from "@/components/common";
 import { getUsernameFallback } from "@/components/common/header/userDropdown";
 import {
   Dialog,
@@ -11,6 +11,7 @@ import {
   DialogTrigger,
 } from "@/components/dialogs";
 import ErrorAlert from "@/components/errors/ErrorAlert";
+import SuccessAlert from "@/components/errors/SuccessAlert";
 import { useAppForm } from "@/components/form";
 import { WebComboboxConfig } from "@/components/form/custom/webCombobox";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -20,7 +21,7 @@ import { RoomInviteAction, RoomInviteApiData } from "@/lib/api/room";
 import { GetUserByIdAction, UserSearchAction, UserSearchResult } from "@/lib/api/user";
 import { buildSearchParams } from "@/lib/utils";
 import { useMutation } from "@tanstack/react-query";
-import { CheckCircle2, UserPlus } from "lucide-react";
+import { UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import z from "zod";
@@ -153,11 +154,10 @@ export default function InviteRoommate() {
           <DialogDescription>{t("furpanel.room.actions.invite.description", { num: maxInvitable })}</DialogDescription>
         </DialogHeader>
         {inviteRoommatesMutation.isSuccess && (
-          <Alert className="text-green-700 dark:text-green-200">
-            <CheckCircle2 />
-            <AlertTitle>{t("furpanel.room.messages.room_share_invite_sent.title")}</AlertTitle>
-            <AlertDescription>{t("furpanel.room.messages.room_share_invite_sent.description")}</AlertDescription>
-          </Alert>
+          <SuccessAlert
+            title={t("furpanel.room.messages.room_share_invite_sent.title")}
+            description={t("furpanel.room.messages.room_share_invite_sent.description")}
+          />
         )}
         {inviteRoommatesMutation.isError && <ErrorAlert error={inviteRoommatesMutation.error} />}
         <form

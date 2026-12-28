@@ -12,7 +12,7 @@ export default function SuccessAlert({
 }: Readonly<{ title?: string; description?: string; props?: React.ComponentProps<typeof Alert>; className?: string }>) {
   const t = useTranslations();
   return (
-    <Alert {...props} className={cn("text-green-700 dark:text-green-200", className)}>
+    <Alert {...props} variant="success" className={cn(className)}>
       <CheckCircle2 />
       <AlertTitle>{title ?? t("common.success")}</AlertTitle>
       {description && <AlertDescription>{description}</AlertDescription>}

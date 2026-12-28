@@ -1,5 +1,4 @@
 import { CountrySearchResult } from "@/lib/api/geo";
-import { FormApiAction } from "../../components/dataForm";
 import { ApiAction, ApiErrorResponse, ApiResponse, RequestType } from "../networking/types";
 import { UserPersonalInfo } from "../user/main";
 
@@ -20,11 +19,6 @@ export interface RegisterData {
 
 export interface RegisterResponse extends ApiResponse {
   success: boolean;
-}
-export class RegisterFormAction extends FormApiAction<RegisterData, RegisterResponse, ApiErrorResponse> {
-  method = RequestType.POST;
-  authenticated = false;
-  urlAction = "authentication/register";
 }
 
 export class RegisterAction extends ApiAction<RegisterResponse, ApiErrorResponse> {

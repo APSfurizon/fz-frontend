@@ -16,6 +16,7 @@ import { RoomGuestHeader } from "@/lib/api/room";
 import { Crown, Hourglass } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useAccommodation } from "../../AccommodationWidget";
+import DeleteRoom from "./DeleteRoom";
 import EditRoomName from "./EditRoomName";
 import InviteRoommate from "./InviteRoommate";
 
@@ -56,8 +57,9 @@ export default function RoomView() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>
-          <EditRoomName />
+        <CardTitle className="flex">
+          <EditRoomName className="mr-1 grow" />
+          <DeleteRoom />
         </CardTitle>
       </CardHeader>
       <CardContent className="grid grid-cols-1 gap-3 @lg/widget:grid-cols-2 @2xl/widget:grid-cols-3 @4xl/widget:grid-cols-4">

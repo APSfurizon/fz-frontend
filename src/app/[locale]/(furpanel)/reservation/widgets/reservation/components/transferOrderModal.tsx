@@ -1,5 +1,5 @@
 "use client";
-import { Alert, AlertDescription, AlertTitle, Button } from "@/components/common";
+import { Button } from "@/components/common";
 import { getUsernameFallback } from "@/components/common/header/userDropdown";
 import { useUser } from "@/components/context/userProvider";
 import {
@@ -13,6 +13,7 @@ import {
   DialogTrigger,
 } from "@/components/dialogs";
 import ErrorAlert from "@/components/errors/ErrorAlert";
+import SuccessAlert from "@/components/errors/SuccessAlert";
 import { useAppForm } from "@/components/form";
 import { WebComboboxConfig } from "@/components/form/custom/webCombobox";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -22,7 +23,7 @@ import { InitOrderExchangeApiAction, OrderExchangeInitApiData } from "@/lib/api/
 import { GetUserByIdAction, UserSearchAction, UserSearchResult } from "@/lib/api/user";
 import { buildSearchParams } from "@/lib/utils";
 import { useMutation } from "@tanstack/react-query";
-import { CheckCircle2, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import z from "zod";
@@ -137,11 +138,10 @@ export default function TransferOrderModal() {
           <DialogDescription>{t("furpanel.booking.messages.transfer_explanation")}</DialogDescription>
         </DialogHeader>
         {initTransferRequestMutation.isSuccess && (
-          <Alert className="text-green-700 dark:text-green-200">
-            <CheckCircle2 />
-            <AlertTitle>{t("furpanel.booking.messages.transfer_invite_sent.title")}</AlertTitle>
-            <AlertDescription>{t("furpanel.booking.messages.transfer_invite_sent.description")}</AlertDescription>
-          </Alert>
+          <SuccessAlert
+            title={t("furpanel.booking.messages.transfer_invite_sent.title")}
+            description={t("furpanel.booking.messages.transfer_invite_sent.description")}
+          />
         )}
         {initTransferRequestMutation.isError && <ErrorAlert error={initTransferRequestMutation.error} />}
         <form
