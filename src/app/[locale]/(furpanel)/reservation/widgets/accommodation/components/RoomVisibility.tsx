@@ -1,5 +1,6 @@
 import { Button } from "@/components/common";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/dialogs";
+import ErrorAlert from "@/components/errors/ErrorAlert";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { runRequest } from "@/lib/api/networking";
@@ -19,7 +20,7 @@ export default function RoomVisibility() {
     setInputValue(null);
   }, [data]);
 
-  const setRoomVisibility = useMutation({
+  const roomVisibilityMutation = useMutation({
     mutationFn: (data: boolean) =>
       runRequest({
         action: new RoomSetShowInNosecountApiAction(),
@@ -34,24 +35,34 @@ export default function RoomVisibility() {
 
   const onCheckChange = (checked: boolean) => {
     setInputValue(checked);
-    setRoomVisibility.mutate(checked);
+    roomVisibilityMutation.mutate(checked);
+  };
+
+  const onOpenChange = (open: boolean) => {
+    if (!open) {
+      roomVisibilityMutation.reset();
+    }
   };
 
   return (
-    <Popover>
+    <Popover onOpenChange={onOpenChange}>
       <PopoverTrigger render={<Button type="button" variant="secondary" />}>
         {data?.currentRoomInfo.showInNosecount ? <Eye /> : <EyeOff />}
         {data?.currentRoomInfo.showInNosecount
           ? t("furpanel.room.actions.show_in_nosecount.shown")
           : t("furpanel.room.actions.show_in_nosecount.hidden")}
       </PopoverTrigger>
-      <PopoverContent initialFocus={false} align="end" className="flex flex-row items-center">
-        <Switch
-          id="show-in-nosecount"
-          checked={inputValue ?? data?.currentRoomInfo.showInNosecount}
-          onCheckedChange={onCheckChange}
-        />
-        <Label htmlFor="show-in-nosecount">{t("furpanel.room.actions.show_in_nosecount.title")}</Label>
+      <PopoverContent initialFocus={false} align="end">
+        {roomVisibilityMutation.isError && <ErrorAlert error={roomVisibilityMutation.error} />}
+        <div className="flex flex-row items-center">
+          <Switch
+            aria-invalid={roomVisibilityMutation.isError}
+            id="show-in-nosecount"
+            checked={inputValue ?? data?.currentRoomInfo.showInNosecount}
+            onCheckedChange={onCheckChange}
+          />
+          <Label htmlFor="show-in-nosecount">{t("furpanel.room.actions.show_in_nosecount.title")}</Label>
+        </div>
       </PopoverContent>
     </Popover>
   );
